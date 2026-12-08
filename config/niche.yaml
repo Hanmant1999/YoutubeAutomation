@@ -1,0 +1,100 @@
+# Niche configuration: edit freely. The research engine reads everything from here.
+
+channel:
+  name: Finance Talk
+  handle: "@financetalk-ft"   # shown on every frame
+  upload_privacy: public      # default for `ytauto upload` (private | unlisted | public)
+  language: hi          # relevanceLanguage for YouTube search (hi = Hindi)
+  region: IN            # regionCode for trending + search
+
+research:
+  lookback_days: 7            # only look at videos published in the last N days
+  results_per_keyword: 25     # max 50
+  max_keywords_per_run: 20    # each keyword search costs 100 of your 10,000 daily API units
+  idea_max_subs: 1000000      # leave big media channels out of topic ideas (still counted in demand)
+  # Trending charts to pull (1 unit each). null = all categories.
+  # 25 = News & Politics, 27 = Education, 28 = Science & Technology
+  trending_categories: [null, 25, 27, 28]
+  keywords:
+    - share market news today
+    - stock market hindi
+    - nifty prediction tomorrow
+    - best stocks to buy now
+    - ipo review hindi
+    - swing trading strategy hindi
+    - option trading hindi
+    - intraday trading strategy
+    - breakout stocks today
+    - stock market for beginners hindi
+    - mutual fund sip hindi
+    - multibagger stocks
+    - dividend stocks india
+    - share market crash
+    - gold price prediction
+    - backtesting trading strategy
+    - fii dii data
+    - budget 2027 stock market
+    - penny stocks india
+    - personal finance hindi
+
+market:
+  enabled: true
+  top_n: 5
+  # NSE symbol (without .NS) -> name used on screen and in the voiceover.
+  # Edit to match the current Nifty 50, or later feed in your own screener's output.
+  universe:
+    "RELIANCE": "Reliance Industries"
+    "TCS": "TCS"
+    "HDFCBANK": "HDFC Bank"
+    "ICICIBANK": "ICICI Bank"
+    "INFY": "Infosys"
+    "BHARTIARTL": "Bharti Airtel"
+    "ITC": "ITC"
+    "SBIN": "State Bank of India"
+    "LT": "Larsen and Toubro"
+    "HINDUNILVR": "Hindustan Unilever"
+    "KOTAKBANK": "Kotak Mahindra Bank"
+    "AXISBANK": "Axis Bank"
+    "BAJFINANCE": "Bajaj Finance"
+    "MARUTI": "Maruti Suzuki"
+    "SUNPHARMA": "Sun Pharma"
+    "HCLTECH": "HCL Technologies"
+    "M&M": "Mahindra and Mahindra"
+    "TITAN": "Titan"
+    "ULTRACEMCO": "UltraTech Cement"
+    "NTPC": "NTPC"
+    "ASIANPAINT": "Asian Paints"
+    "POWERGRID": "Power Grid"
+    "TATASTEEL": "Tata Steel"
+    "ONGC": "ONGC"
+    "WIPRO": "Wipro"
+    "NESTLEIND": "Nestle India"
+    "ADANIENT": "Adani Enterprises"
+    "ADANIPORTS": "Adani Ports"
+    "JSWSTEEL": "JSW Steel"
+    "COALINDIA": "Coal India"
+    "BAJAJFINSV": "Bajaj Finserv"
+    "TECHM": "Tech Mahindra"
+    "GRASIM": "Grasim"
+    "HINDALCO": "Hindalco"
+    "CIPLA": "Cipla"
+    "DRREDDY": "Dr Reddy's"
+    "SBILIFE": "SBI Life"
+    "HDFCLIFE": "HDFC Life"
+    "BRITANNIA": "Britannia"
+    "EICHERMOT": "Eicher Motors"
+    "APOLLOHOSP": "Apollo Hospitals"
+    "TATACONSUM": "Tata Consumer"
+    "BAJAJ-AUTO": "Bajaj Auto"
+    "HEROMOTOCO": "Hero MotoCorp"
+    "SHRIRAMFIN": "Shriram Finance"
+    "TRENT": "Trent"
+    "BEL": "Bharat Electronics"
+    "JIOFIN": "Jio Financial"
+    "ETERNAL": "Eternal"
+    "INDUSINDBK": "IndusInd Bank"
+
+trends:
+  enabled: true
+  geo: IN
+  seeds: [share market, stock market, nifty, ipo, mutual fund]   # max 5 per request

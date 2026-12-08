@@ -1,0 +1,73 @@
+import argparse
+import sys
+
+
+def main() -> None:
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")  # Hindi titles on the Windows console
+
+    p = argparse.ArgumentParser(prog="ytauto", description="YouTube automation pipeline")
+    sub = p.add_subparsers(dest="cmd", required=True)
+
+    sub.add_parser("check", help="verify the YouTube API key works (costs 1 unit)")
+
+    r = sub.add_parser("research", help="run the daily research engine")
+    r.add_argument("--no-search", action="store_true", help="skip keyword search (saves ~2,000 units)")
+    r.add_argument("--keywords", type=int, help="limit number of keywords searched this run")
+
+    sh = sub.add_parser("short", help="build a daily market Short (no API key needed)")
+    sh.add_argument("kind", choices=["gainers", "losers", "wrap", "gold", "ipo"], nargs="?", default="gainers",
+                    help="gainers/losers: top 3 Nifty movers | wrap: why the market moved | gold: gold & silver "
+                         "rates | ipo: IPO GMP")
+    sh.add_argument("--sme", action="store_true", help="ipo: include SME IPOs")
+    sh.add_argument("--voice", default="hi-IN-MadhurNeural", help="e.g. hi-IN-SwaraNeural (female)")
+    sh.add_argument("--handle", default=None, help="override the handle from niche.yaml")
+
+    up = sub.add_parser("upload", help="upload rendered video folder(s) to YouTube")
+    up.add_argument("dirs", nargs="+", help="e.g. data/output/2026-12-08_gainers")
+    up.add_argument("--privacy", choices=["private", "unlisted", "public"], default=None,
+                    help="default: channel.upload_privacy in niche.yaml")
+    up.add_argument("--publish-at", help="schedule, ISO time e.g. 2026-12-09T12:30:00Z (forces private until then)")
+    up.add_argument("--force", action="store_true", help="upload again even if already uploaded")
+
+    sub.add_parser("whoami", help="sign in and show which YouTube channel uploads will go to")
+
+    args = p.parse_args()
+
+    if args.cmd == "check":
+        from ytauto.config import load_niche, youtube_api_key
+        from ytauto.research.youtube import YouTubeResearch
+        vids = YouTubeResearch(youtube_api_key()).trending(load_niche()["channel"]["region"], max_results=3)
+        print("API key OK. Trending now:" if vids else "API responded but returned no videos.")
+        for v in vids:
+            print(f"  - {v['title']} ({v['views']:,} views)")
+    elif args.cmd == "research":
+        from ytauto.research.pipeline import run_research
+        run_research(skip_search=args.no_search, max_keywords=args.keywords)
+    elif args.cmd == "short":
+        if args.kind in ("gainers", "losers"):
+            from ytauto.shorts.market_movers import make_short
+            make_short(args.kind, voice=args.voice, handle=args.handle)
+        elif args.kind == "wrap":
+            from ytauto.shorts.market_wrap import make_short
+            make_short(voice=args.voice)
+        elif args.kind == "gold":
+            from ytauto.shorts.gold_silver import make_short
+            make_short(voice=args.voice)
+        elif args.kind == "ipo":
+            from ytauto.shorts.ipo_gmp import make_short
+            make_short(voice=args.voice, include_sme=args.sme)
+    elif args.cmd == "whoami":
+        from ytauto.publish.uploader import channel_info
+        info = channel_info()
+        print(f"Signed in. Uploads go to: {info.get('title')} ({info.get('customUrl')})" if info
+              else "Signed in, but this Google account has no YouTube channel.")
+    elif args.cmd == "upload":
+        from pathlib import Path
+        from ytauto.publish.uploader import ensure_right_channel, upload
+        ensure_right_channel()
+        if args.privacy is None:
+            from ytauto.config import load_niche
+            args.privacy = load_niche()["channel"].get("upload_privacy", "private")
+        for d in args.dirs:
+            upload(Path(d), privacy=args.privacy, publish_at=args.publish_at, force=args.force)
