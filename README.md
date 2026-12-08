@@ -1,0 +1,77 @@
+# YouTube Automation: Hindi stock-market channel
+
+Pipeline: **research → script → assets → assemble → review → publish → analytics**, all on free tools.
+
+| Stage | Status |
+|---|---|
+| 1. Research engine (YouTube trends, keyword outliers, NSE movers, Google Trends) | ✅ built |
+| 2. Daily Shorts: gainers, losers, market wrap, gold/silver, IPO GMP (charts, Hindi voice, captions, metadata) | ✅ built |
+| 3. LLM scripts for research-driven topics (free tier) | ⏳ next |
+| 4. Long 16:9 videos | ⏳ |
+| 5. Review dashboard (FastAPI) | ⏳ |
+| 6. Upload (YouTube Data API, OAuth) | ✅ built · analytics feedback ⏳ |
+
+## Setup (Windows, with uv)
+
+```powershell
+# uv installs Python 3.12 and every dependency, including a bundled ffmpeg
+uv sync
+copy .env.example .env   # then add your YouTube API key (see below)
+```
+
+No separate Python or FFmpeg install is needed.
+
+### Get a free YouTube Data API key
+
+1. Go to https://console.cloud.google.com/ and create a project (e.g. `yt-automation`).
+2. **APIs & Services → Library** → enable **YouTube Data API v3**.
+3. **APIs & Services → Credentials → Create credentials → API key**.
+4. Restrict the key to *YouTube Data API v3*, then paste it into `.env` as `YOUTUBE_API_KEY=...`.
+
+(Uploading later needs an **OAuth client**, not an API key. We'll set that up in stage 6.)
+
+## Run
+
+```powershell
+uv run ytauto short gainers             # Top 3 Nifty gainers   (NSE data via yfinance)
+uv run ytauto short losers              # Top 3 Nifty losers
+uv run ytauto short wrap                # "Why did the market rise/fall/stay flat today?" (sectors, heavyweights, global cues)
+uv run ytauto short gold                # Gold & silver rates   (official IBJA rates, 3-month chart)
+uv run ytauto short ipo                 # IPO GMP: top 3 open/upcoming mainboard IPOs (add --sme to include SME)
+uv run ytauto upload data/output/<folder> [--privacy private|unlisted|public] [--publish-at 2026-12-09T12:30:00Z]
+uv run ytauto check                     # verify the YouTube key (1 unit)
+uv run ytauto research --keywords 3     # cheap test run (~310 units)
+uv run ytauto research                  # full daily run (~2,100 units)
+```
+
+Shorts are written to `data/output/<date>_<kind>/`: `short.mp4` (1080x1920, ~40s) plus `metadata.json`
+(title, description, tags, synthetic-media flag) ready for upload. Run them after the 3:30 PM market close.
+
+Output:
+- `data/reports/YYYY-MM-DD_runN.md`: keyword demand table, top outlier Shorts and long videos (topic ideas), NSE movers, rising Google searches, what India is watching.
+- `data/ytauto.db`: SQLite history of every run, for spotting trends over time.
+
+## How topics are scored
+
+- **Outlier** = views ÷ channel subscribers. A small channel getting huge views means the *topic* is hot.
+- **Velocity** = views per hour since publish.
+- **Score** = 0.5·log(outlier) + 0.4·log(velocity) + 0.1·engagement.
+
+Edit `config/niche.yaml` to change keywords, region, language or the stock universe.
+
+## Quota budget (10,000 units/day, free)
+
+| Action | Units |
+|---|---|
+| Keyword search | 100 each |
+| Video/channel details, trending | 1 per 50 |
+| **Upload a video** | **~1,600** |
+
+A full research run (~2,100) leaves room for about 4–5 uploads a day.
+
+## Rules this project follows
+
+- Every video adds original value (our data, charts, analysis), which keeps it clear of YouTube's "inauthentic content" policy.
+- A person reviews every video before it is published.
+- Disclose altered or synthetic content when uploading.
+- Finance content is **educational only, never buy/sell tips** (SEBI).
