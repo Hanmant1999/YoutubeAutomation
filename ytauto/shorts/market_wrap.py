@@ -13,8 +13,9 @@ import yfinance as yf
 from ytauto.assets import charts
 from ytauto.assets.voice import DEFAULT_VOICE
 from ytauto.config import DATA_DIR, load_niche
-from ytauto.research.market import fetch_history, stock_stats
-from ytauto.shorts.common import DISCLAIMER_SPOKEN, ShortPlan, build, channel, spoken, work_dir
+from ytauto.research.market import download_daily, fetch_history, stock_stats
+from ytauto.runtime import retry
+from ytauto.shorts.common import DISCLAIMER_SPOKEN, ShortPlan, build, channel, require_today, spoken, work_dir
 
 LABEL = "MARKET WRAP"
 INDICES = {"^NSEI": "Nifty 50", "^BSESN": "Sensex", "^NSEBANK": "Bank Nifty", "^INDIAVIX": "India VIX"}
@@ -25,15 +26,17 @@ MCAP_CACHE = DATA_DIR / "cache" / "mcap.json"
 
 
 def _closes(symbols: list[str]) -> dict:
-    df = yf.download(symbols, period="1mo", interval="1d", group_by="ticker", auto_adjust=True, progress=False)
-    out = {}
-    for s in symbols:
-        try:
-            c = df[s]["Close"].dropna()
-        except KeyError:
-            continue
-        if len(c) >= 2:
-            out[s] = c
+    out = retry(_closes_once, symbols, what="index download")
+    if "^NSEI" not in out:
+        raise RuntimeError("Nifty 50 (^NSEI) data missing")
+    return out
+
+
+def _closes_once(symbols: list[str]) -> dict:
+    data = download_daily(symbols, "1mo")
+    out = {s: d["Close"] for s, d in data.items() if len(d) >= 2}
+    if not out:
+        raise RuntimeError("no index data returned")
     return out
 
 
@@ -81,10 +84,12 @@ def sector_line(best: str, bp: float, worst: str, wp: float) -> str:
     return f"{first}, {second}।"
 
 
-def make_short(voice: str = DEFAULT_VOICE) -> Path:
+def make_short(voice: str = DEFAULT_VOICE, only_today: bool = False) -> Path:
     print("> Fetching index, sector and global data")
     closes = _closes([*INDICES, *SECTORS, *GLOBAL])
     nifty, n_p, d = _pct(closes["^NSEI"])
+    if only_today:
+        require_today(d, "Nifty")
     sensex, s_p, _ = _pct(closes["^BSESN"])
     bank, b_p, _ = _pct(closes["^NSEBANK"])
     vix, v_p, _ = _pct(closes["^INDIAVIX"]) if "^INDIAVIX" in closes else (None, 0.0, d)

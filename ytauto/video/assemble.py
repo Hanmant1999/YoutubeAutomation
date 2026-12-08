@@ -12,11 +12,11 @@ from pathlib import Path
 
 from ytauto.assets.voice import SAMPLE_RATE, Word
 from ytauto.media import ffmpeg_exe
+from ytauto.runtime import caption_font
 
 FPS = 30
 PAUSE_S = 0.2
 WORDS_PER_CAPTION = 3
-FONT_FILES = [Path("C:/Windows/Fonts/Nirmala.ttf"), Path("C:/Windows/Fonts/NirmalaB.ttf")]
 
 
 @dataclass
@@ -51,14 +51,14 @@ def _ass_time(t: float) -> str:
     return f"{h}:{m:02d}:{s:02d}.{cs:02d}"
 
 
-def _write_captions(segments: list[Segment], out: Path, width: int, height: int) -> None:
+def _write_captions(segments: list[Segment], out: Path, width: int, height: int, font: str) -> None:
     lines = [
         "[Script Info]", "ScriptType: v4.00+", f"PlayResX: {width}", f"PlayResY: {height}", "WrapStyle: 0", "",
         "[V4+ Styles]",
         "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, "
         "Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, "
         "MarginL, MarginR, MarginV, Encoding",
-        "Style: Cap,Nirmala UI,86,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,-1,0,0,0,100,100,0,0,1,7,3,2,"
+        f"Style: Cap,{font},86,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,-1,0,0,0,100,100,0,0,1,7,3,2,"
         f"60,60,{int(height * 0.215)},1",
         "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
     ]
@@ -106,12 +106,12 @@ def render(segments: list[Segment], out_mp4: Path, width: int = 1080, height: in
 
     # 2. narration + captions
     _concat_audio(segments, work / "narration.wav")
-    _write_captions(segments, work / "captions.ass", width, height)
+    font_name, font_files = caption_font()
+    _write_captions(segments, work / "captions.ass", width, height, font_name)
     fonts = work / "fonts"
     fonts.mkdir(exist_ok=True)
-    for f in FONT_FILES:
-        if f.exists():
-            shutil.copy2(f, fonts / f.name)
+    for f in font_files:
+        shutil.copy2(f, fonts / f.name)
 
     # 3. final encode (run inside work/ so filter paths need no Windows escaping)
     _run(["-f", "concat", "-safe", "0", "-i", "clips.txt", "-i", "narration.wav",

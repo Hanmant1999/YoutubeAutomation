@@ -6,7 +6,7 @@ from pathlib import Path
 
 from ytauto.assets import charts
 from ytauto.assets.voice import DEFAULT_VOICE
-from ytauto.shorts.common import DISCLAIMER_SPOKEN, ShortPlan, build, channel, inr, spoken, work_dir
+from ytauto.shorts.common import DISCLAIMER_SPOKEN, ShortPlan, build, channel, inr, require_today, spoken, work_dir
 from ytauto.sources.web import ibja_rates
 
 LABEL = "GOLD & SILVER · IBJA RATES"
@@ -25,10 +25,12 @@ def _move_hi(delta: float, fem: bool = False) -> str:
     return f"कल से {spoken(abs(delta), 0)} रुपये {word}"
 
 
-def make_short(voice: str = DEFAULT_VOICE) -> Path:
+def make_short(voice: str = DEFAULT_VOICE, only_today: bool = False) -> Path:
     print("> Fetching IBJA rates")
     r = ibja_rates()
     d = r["dates"][-1]
+    if only_today:
+        require_today(d, "IBJA")
     pretty = d.strftime("%d %b %Y")
     slug = f"{d.isoformat()}_gold"
     work = work_dir(slug)

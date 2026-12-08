@@ -51,6 +51,32 @@ Output:
 - `data/reports/YYYY-MM-DD_runN.md`: keyword demand table, top outlier Shorts and long videos (topic ideas), NSE movers, rising Google searches, what India is watching.
 - `data/ytauto.db`: SQLite history of every run, for spotting trends over time.
 
+## Automation: GitHub Actions (runs with your laptop off)
+
+`.github/workflows/daily-shorts.yml` runs `ytauto daily` every weekday at **4:15 PM IST** on GitHub's servers:
+build wrap, gainers, losers, gold and IPO Shorts, then upload each one. No Claude or other AI involved: it's plain Python.
+
+- **Holidays:** a format is skipped (not failed) when its data isn't from today, e.g. NSE holidays or IBJA closed.
+- **No duplicates:** titles already on the channel are skipped, so re-running a day is safe.
+- **One failure never blocks the rest.** The run is marked ❌ (GitHub emails you) only if something actually failed.
+- **Results:** each run page shows a summary table with links, plus the videos as a downloadable artifact (kept 7 days).
+- **Manual run:** Actions → Daily Shorts → *Run workflow* (choose formats, untick *upload* for a dry run).
+- **Cost:** ~10-15 min per run, ~300 of the 2,000 free private-repo minutes a month.
+
+### One-time setup
+
+1. **Google Cloud → Google Auth Platform → Audience → Publish app** (switch "Testing" to "In production").
+   While in Testing, Google expires the sign-in every 7 days and the automation would stop.
+   No verification is needed for your own use; you'll just see the "unverified app" screen once.
+2. **Get a fresh long-lived sign-in** (after step 1): delete `token.json`, run `uv run ytauto whoami`,
+   choose the **Finance Talk** channel. It must print `@financetalk-ft`.
+3. **GitHub → repo → Settings → Secrets and variables → Actions → New repository secret**
+   - Name: `YT_TOKEN_JSON`
+   - Value: the entire contents of `token.json` (it includes the refresh token and OAuth client).
+4. **Actions tab → Daily Shorts → Run workflow** once, with *upload* unticked, and check the artifact videos.
+
+If a run ever fails with "sign-in expired", repeat steps 2 and 3.
+
 ## How topics are scored
 
 - **Outlier** = views ÷ channel subscribers. A small channel getting huge views means the *topic* is hot.

@@ -30,6 +30,12 @@ def main() -> None:
     up.add_argument("--publish-at", help="schedule, ISO time e.g. 2026-12-09T12:30:00Z (forces private until then)")
     up.add_argument("--force", action="store_true", help="upload again even if already uploaded")
 
+    dl = sub.add_parser("daily", help="build + upload all daily Shorts (what GitHub Actions runs)")
+    dl.add_argument("--formats", help="comma list, e.g. wrap,gold (default: daily.formats in niche.yaml)")
+    dl.add_argument("--no-upload", action="store_true", help="build only (dry run)")
+    dl.add_argument("--any-date", action="store_true", help="don't skip when data isn't from today (testing)")
+    dl.add_argument("--privacy", choices=["private", "unlisted", "public"], default=None)
+
     sub.add_parser("whoami", help="sign in and show which YouTube channel uploads will go to")
 
     args = p.parse_args()
@@ -57,6 +63,11 @@ def main() -> None:
         elif args.kind == "ipo":
             from ytauto.shorts.ipo_gmp import make_short
             make_short(voice=args.voice, include_sme=args.sme)
+    elif args.cmd == "daily":
+        from ytauto.daily import run_daily
+        fmts = [f.strip() for f in args.formats.split(",") if f.strip()] if args.formats else None
+        sys.exit(run_daily(fmts, upload_videos=not args.no_upload, privacy=args.privacy,
+                           only_today=not args.any_date))
     elif args.cmd == "whoami":
         from ytauto.publish.uploader import channel_info
         info = channel_info()

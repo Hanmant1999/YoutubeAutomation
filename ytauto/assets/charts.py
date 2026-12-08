@@ -17,11 +17,13 @@ W, H, DPI = 1080, 1920, 100
 BG, PANEL, FG, MUTED = "#0b0f19", "#141a29", "#f5f7fb", "#8a93a6"
 UP, DOWN, ACCENT = "#22c55e", "#ef4444", "#facc15"
 
-_FONT_FILES = [Path("C:/Windows/Fonts/Nirmala.ttf"), Path("C:/Windows/Fonts/NirmalaB.ttf")]
-for _f in _FONT_FILES:
-    if _f.exists():
-        font_manager.fontManager.addfont(str(_f))
-plt.rcParams["font.family"] = ["Nirmala UI", "DejaVu Sans"]  # Nirmala has the ₹ glyph
+from ytauto.runtime import chart_font_files  # noqa: E402
+
+for _f in chart_font_files():
+    font_manager.fontManager.addfont(str(_f))
+# Nirmala UI (Windows) or Noto Sans (Linux CI) both have the ₹ glyph; DejaVu is the last resort.
+_installed = {f.name for f in font_manager.fontManager.ttflist}
+plt.rcParams["font.family"] = [f for f in ("Nirmala UI", "Noto Sans") if f in _installed] + ["DejaVu Sans"]
 
 
 def _canvas():

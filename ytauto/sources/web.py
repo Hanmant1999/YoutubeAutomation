@@ -6,14 +6,18 @@ from datetime import date, datetime
 
 import requests
 
+from ytauto.runtime import retry, today_ist
+
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
                     "Chrome/131.0 Safari/537.36", "Accept-Language": "en-US,en;q=0.9"}
 
 
 def _get(url: str) -> str:
-    r = requests.get(url, headers=UA, timeout=20)
-    r.raise_for_status()
-    return r.text
+    def once():
+        r = requests.get(url, headers=UA, timeout=20)
+        r.raise_for_status()
+        return r.text
+    return retry(once, what=url)
 
 
 def _text(fragment: str) -> str:
@@ -64,7 +68,7 @@ def _day(cell: str, today: date) -> date | None:
 
 def ipo_gmp(today: date | None = None) -> list[dict]:
     """Open (O), upcoming (U) and just-closed (C) IPOs with their GMP. Listed ones are skipped."""
-    today = today or date.today()
+    today = today or today_ist()
     page = _get(GMP_URL)
     table = page[page.find("<table"):]
     table = table[:table.find("</table>")]

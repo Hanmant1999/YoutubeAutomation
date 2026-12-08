@@ -7,7 +7,8 @@ from pathlib import Path
 
 from ytauto.assets import charts
 from ytauto.assets.voice import DEFAULT_VOICE
-from ytauto.shorts.common import DISCLAIMER_SPOKEN, ShortPlan, build, channel, spoken, work_dir
+from ytauto.runtime import today_ist
+from ytauto.shorts.common import DISCLAIMER_SPOKEN, ShortPlan, Skip, build, channel, spoken, work_dir
 from ytauto.sources.web import GMP_URL, ipo_gmp
 
 LABEL = "IPO WATCH · GMP"
@@ -47,12 +48,12 @@ def short_name(name: str, limit: int = 13) -> str:
     return out
 
 
-def make_short(voice: str = DEFAULT_VOICE, include_sme: bool = False) -> Path:
+def make_short(voice: str = DEFAULT_VOICE, include_sme: bool = False, only_today: bool = False) -> Path:
     print("> Fetching IPO GMP")
-    today = date.today()
+    today = today_ist()
     picks = pick_ipos(ipo_gmp(today), include_sme=include_sme)
     if not picks:
-        raise SystemExit("No open/upcoming IPOs with a GMP right now; skip this format today.")
+        raise Skip("no open/upcoming IPOs with a GMP right now")
     pretty = today.strftime("%d %b %Y")
     slug = f"{today.isoformat()}_ipo"
     work = work_dir(slug)

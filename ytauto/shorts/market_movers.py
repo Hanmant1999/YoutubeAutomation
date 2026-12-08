@@ -10,7 +10,7 @@ from ytauto.assets import charts
 from ytauto.assets.voice import DEFAULT_VOICE
 from ytauto.config import load_niche
 from ytauto.research.market import fetch_history, stock_stats
-from ytauto.shorts.common import DISCLAIMER_SPOKEN, ShortPlan, build, spoken, work_dir
+from ytauto.shorts.common import DISCLAIMER_SPOKEN, ShortPlan, build, require_today, spoken, work_dir
 
 KINDS = {
     "gainers": {
@@ -39,7 +39,8 @@ def stock_line(rank: int, name: str, s: dict, move_tmpl: str) -> str:
     return text
 
 
-def make_short(kind: str = "gainers", voice: str = DEFAULT_VOICE, handle: str | None = None) -> Path:
+def make_short(kind: str = "gainers", voice: str = DEFAULT_VOICE, handle: str | None = None,
+               only_today: bool = False) -> Path:
     spec = KINDS[kind]
     cfg = load_niche()
     universe: dict = cfg["market"]["universe"]
@@ -49,6 +50,8 @@ def make_short(kind: str = "gainers", voice: str = DEFAULT_VOICE, handle: str | 
     stats = sorted((stock_stats(s, d) for s, d in history.items()),
                    key=lambda s: s["pct_change"], reverse=(kind == "gainers"))[:3]
     market_date = stats[0]["date"]
+    if only_today:
+        require_today(date.fromisoformat(market_date), "NSE")
     pretty_date = date.fromisoformat(market_date).strftime("%d %b %Y")
     slug = f"{market_date}_{kind}"
     work = work_dir(slug)

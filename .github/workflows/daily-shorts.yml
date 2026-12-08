@@ -1,0 +1,79 @@
+name: Daily Shorts
+
+on:
+  schedule:
+    # 10:45 UTC = 4:15 PM IST, Monday-Friday (45 min after NSE close).
+    # GitHub may start scheduled runs 5-30 min late; that's fine for an after-close Short.
+    - cron: "45 10 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      formats:
+        description: "Comma list (blank = daily.formats in config/niche.yaml): wrap,gainers,losers,gold,ipo"
+        required: false
+        default: ""
+      upload:
+        description: "Upload to YouTube (untick for a dry run: videos are kept as a downloadable artifact)"
+        type: boolean
+        default: true
+      any_date:
+        description: "Build even if today's data isn't out (testing only; may upload yesterday's numbers)"
+        type: boolean
+        default: false
+
+concurrency:
+  group: daily-shorts          # never run two at once (prevents duplicate uploads)
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  shorts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install ffmpeg + Hindi fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends ffmpeg fonts-noto-core
+          ffmpeg -hide_banner -filters | grep -q subtitles || { echo "ffmpeg lacks libass"; exit 1; }
+          fc-list | grep -q NotoSansDevanagari || { echo "Noto Devanagari font missing"; exit 1; }
+
+      - uses: astral-sh/setup-uv@v10
+        with:
+          enable-cache: true
+
+      - name: Install Python + dependencies
+        run: uv sync --frozen
+
+      - name: Build and upload
+        env:
+          YT_TOKEN_JSON: ${{ secrets.YT_TOKEN_JSON }}
+          IN_FORMATS: ${{ inputs.formats }}
+          IN_UPLOAD: ${{ inputs.upload }}
+          IN_ANY_DATE: ${{ inputs.any_date }}
+          PYTHONIOENCODING: utf-8
+          PYTHONUNBUFFERED: "1"
+        run: |
+          # Scheduled runs have no inputs: everything below falls back to the defaults.
+          args=()
+          if [ -n "$IN_FORMATS" ]; then args+=(--formats "$IN_FORMATS"); fi
+          if [ "$IN_UPLOAD" = "false" ]; then args+=(--no-upload); fi
+          if [ "$IN_ANY_DATE" = "true" ]; then args+=(--any-date); fi
+          if [ "$IN_UPLOAD" != "false" ] && [ -z "$YT_TOKEN_JSON" ]; then
+            echo "::error::Secret YT_TOKEN_JSON is not set (Settings > Secrets and variables > Actions)"; exit 1
+          fi
+          uv run ytauto daily "${args[@]}"
+
+      - name: Keep videos for 7 days
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: shorts-${{ github.run_id }}
+          path: |
+            data/output/*/short.mp4
+            data/output/*/metadata.json
+          retention-days: 7
+          if-no-files-found: ignore

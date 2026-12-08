@@ -12,6 +12,16 @@ DISCLAIMER_TEXT = ("Educational content only, not investment advice. We are not 
                    "Please do your own research or consult a registered adviser.")
 
 
+class Skip(Exception):
+    """Not an error: nothing to publish today (market holiday, no IPOs, stale data)."""
+
+
+def require_today(data_date, what: str) -> None:
+    from ytauto.runtime import today_ist
+    if data_date != today_ist():
+        raise Skip(f"latest {what} data is from {data_date}, not today ({today_ist()}): holiday or not published yet")
+
+
 @dataclass
 class ShortPlan:
     slug: str                          # folder name, e.g. 2026-12-08_wrap

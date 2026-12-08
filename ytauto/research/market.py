@@ -2,20 +2,65 @@
 import pandas as pd
 import yfinance as yf
 
+from ytauto.runtime import retry
 
-def fetch_history(symbols: list[str], period: str = "3mo") -> dict[str, pd.DataFrame]:
-    """Daily OHLCV per NSE symbol (without the .NS suffix)."""
-    tickers = [f"{s}.NS" for s in symbols]
+
+def download_daily(tickers: list[str], period: str) -> dict[str, pd.DataFrame]:
+    """Daily OHLCV per Yahoo ticker.
+
+    Yahoo sometimes leaves the latest daily candle blank (NaN) for hours after the close. When that
+    happens, the missing session is rebuilt from its 5-minute bars so a real trading day is never
+    mistaken for a holiday. (Rebuilt closes can differ from NSE's official close by a few tenths of
+    a percent: NSE's close is a 30-minute weighted average.)
+    """
     df = yf.download(tickers, period=period, interval="1d", group_by="ticker",
                      auto_adjust=True, progress=False, threads=True)
     out = {}
-    for sym, tk in zip(symbols, tickers):
+    for tk in tickers:
         try:
             d = df[tk].dropna(subset=["Close"])
         except KeyError:
             continue
-        if len(d) >= 3:
-            out[sym] = d
+        if len(d):
+            out[tk] = d[["Open", "High", "Low", "Close", "Volume"]]
+
+    try:
+        intra = yf.download(tickers, period="1d", interval="5m", group_by="ticker",
+                            auto_adjust=True, progress=False, threads=True)
+    except Exception as e:  # noqa: BLE001 - the daily data alone is still usable
+        print(f"  ! intraday fallback unavailable: {e}")
+        return out
+    patched = 0
+    for tk, d in out.items():
+        try:
+            bars = intra[tk].dropna(subset=["Close"])
+        except KeyError:
+            continue
+        if bars.empty:
+            continue
+        day = bars.index[-1].date()
+        if d.index[-1].date() >= day:
+            continue
+        row = pd.DataFrame({"Open": [bars["Open"].iloc[0]], "High": [bars["High"].max()],
+                            "Low": [bars["Low"].min()], "Close": [bars["Close"].iloc[-1]],
+                            "Volume": [bars["Volume"].sum()]}, index=pd.DatetimeIndex([pd.Timestamp(day)]))
+        out[tk] = pd.concat([d, row])
+        patched += 1
+    if patched:
+        print(f"  (rebuilt latest session from intraday bars for {patched} tickers: Yahoo daily candle not ready)")
+    return out
+
+
+def fetch_history(symbols: list[str], period: str = "3mo") -> dict[str, pd.DataFrame]:
+    """Daily OHLCV per NSE symbol (without the .NS suffix)."""
+    return retry(_fetch_history, symbols, period, what="NSE price download")
+
+
+def _fetch_history(symbols: list[str], period: str) -> dict[str, pd.DataFrame]:
+    data = download_daily([f"{s}.NS" for s in symbols], period)
+    out = {s: data[f"{s}.NS"] for s in symbols if len(data.get(f"{s}.NS", [])) >= 3}
+    if len(out) < len(symbols) // 2:  # yfinance returns empty frames instead of raising when rate-limited
+        raise RuntimeError(f"only {len(out)}/{len(symbols)} symbols returned data")
     return out
 
 
