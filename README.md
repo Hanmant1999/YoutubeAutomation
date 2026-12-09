@@ -77,6 +77,48 @@ build wrap, gainers, losers, gold and IPO Shorts, then upload each one. No Claud
 
 If a run ever fails with "sign-in expired", repeat steps 2 and 3.
 
+## Story Shorts: a story in, a numbered Shorts series out
+
+`.github/workflows/story-shorts.yml` (manual) turns any story into a series of ready-to-upload Shorts
+("Part 1/5", "Part 2/5", ...) plus all the upload metadata. Nothing is uploaded: you download and upload yourself.
+
+**How a story becomes videos (all free):**
+
+1. **Screenplay** (Gemini free API): the story is split into parts of ~45-55 s. Each part opens with a hook,
+   parts 2+ start with a one-line recap, and every part but the last ends on a cliffhanger. Lines become
+   character dialogue with emotions and camera directions, and a fixed visual "look" is written for every character.
+2. **Characters**: each character is drawn **once** (fixed prompt + seed, Pollinations free image API), the
+   background is removed (rembg), and the same cut-out is reused in every scene, so characters look identical
+   across all parts.
+3. **Backgrounds**: one illustration for each location.
+4. **Voices** (edge-tts): a different voice/pitch/speed for each character and the narrator.
+5. **Animation**: the speaking character bounces and the others dim, the camera pushes in on "close" lines,
+   shock means shake + hit sound, sad means desaturated, fear/tense means dark vignette, and scenes slide in.
+   Captions are word by word, a "Part n/N" badge stays on screen, and an end card says "watch Part n+1".
+   Music and sound effects are generated in code (no copyright issues), or use your own royalty-free tracks
+   in `assets/music/<mood>*.mp3`.
+6. **SEO**: real search phrases from YouTube autocomplete, then Gemini writes the title, description, tags,
+   hashtags and pinned comment for every part → `metadata.md`.
+
+**Run it:** Actions → **Story Shorts** → *Run workflow*. Either give a file such as
+`stories/example-the-lantern-seller.md` (commit your stories to `stories/`) or paste the story. Pick the
+**language** (Hindi, Hinglish, English, Marathi), **art style** (2D cartoon, Anime, Semi-realistic,
+3D animated) and **number of parts** (auto = as many as the story needs). It takes about 3-4 minutes per
+part. Download the **story-shorts-N** artifact: `part01.mp4 ...`, `metadata.md` (copy-paste ready),
+`screenplay.json` and the character images. The metadata is also shown on the run page itself.
+
+**One-time setup:** repo secret `GEMINI_API_KEY` (free key from https://aistudio.google.com/apikey).
+Optional: `POLLINATIONS_TOKEN` (free account at https://enter.pollinations.ai) for faster, watermark-free images.
+
+**Locally:** add `GEMINI_API_KEY=...` to `.env`, then
+`uv sync --extra story` and `uv run ytauto story --file stories/x.md --language Hindi --style "2D cartoon"`.
+To change lines, edit `data/stories/<name>/screenplay.json` and re-run with `--screenplay <that file>`
+(the images are reused).
+
+**Monetization hygiene:** use your own stories or public-domain ones, retold in fresh words (the screenplay
+step does this). Never use copyrighted characters or films. Keep the "fictional, AI-assisted" line in the
+description, and tick *altered or synthetic content* for realistic-looking styles.
+
 ## How topics are scored
 
 - **Outlier** = views ÷ channel subscribers. A small channel getting huge views means the *topic* is hot.

@@ -16,7 +16,14 @@ dependencies = [
     "imageio-ffmpeg>=0.5",            # bundled ffmpeg binary, no system install needed
     "edge-tts>=7.4.2",
     "matplotlib>=3.11.2",
+    "requests>=2.31",
+    "pillow>=10",
+    "numpy>=1.26",
 ]
+
+[project.optional-dependencies]
+# story shorts only (uv sync --extra story): AI background removal for character cut-outs
+story = ["rembg[cpu]>=2.0.60"]
 
 [project.scripts]
 ytauto = "ytauto.cli:main"

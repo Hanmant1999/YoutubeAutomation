@@ -38,6 +38,17 @@ def main() -> None:
 
     sub.add_parser("whoami", help="sign in and show which YouTube channel uploads will go to")
 
+    st = sub.add_parser("story", help="turn a story into a series of ready-to-upload Shorts")
+    src = st.add_mutually_exclusive_group(required=True)
+    src.add_argument("--file", help="story text file, e.g. stories/my-story.md")
+    src.add_argument("--text", help="the story itself")
+    src.add_argument("--screenplay", help="skip Gemini: render an existing screenplay.json")
+    st.add_argument("--language", default="Hindi", help="Hindi | Hinglish | English | Marathi")
+    st.add_argument("--style", default="2D cartoon", help="2D cartoon | Anime | Semi-realistic | 3D animated")
+    st.add_argument("--parts", default="auto", help="auto or a number")
+    st.add_argument("--name", help="output folder name (default: from the story title)")
+    st.add_argument("--only", help="render only these parts, e.g. 1 or 1,3")
+
     args = p.parse_args()
 
     if args.cmd == "check":
@@ -73,6 +84,14 @@ def main() -> None:
         info = channel_info()
         print(f"Signed in. Uploads go to: {info.get('title')} ({info.get('customUrl')})" if info
               else "Signed in, but this Google account has no YouTube channel.")
+    elif args.cmd == "story":
+        from pathlib import Path
+        from ytauto.story.pipeline import read_story, run_story
+        story = read_story(Path(args.file)) if args.file else args.text
+        only = [int(x) for x in args.only.split(",")] if args.only else None
+        run_story(story, args.language, args.style, args.parts,
+                  screenplay_path=Path(args.screenplay) if args.screenplay else None, name=args.name,
+                  only_parts=only)
     elif args.cmd == "upload":
         from pathlib import Path
         from ytauto.publish.uploader import ensure_right_channel, upload

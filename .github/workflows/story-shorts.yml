@@ -1,0 +1,115 @@
+name: Story Shorts
+
+# Manual only: Actions > Story Shorts > Run workflow.
+# Builds every part of a story as a ready-to-upload Short plus SEO metadata, and keeps them as a
+# downloadable artifact. Nothing is uploaded to YouTube.
+on:
+  workflow_dispatch:
+    inputs:
+      story_file:
+        description: "Story file in the repo, e.g. stories/my-story.md (leave blank if you paste the story below)"
+        required: false
+        default: ""
+      story_text:
+        description: "...or paste the story here (fine for short stories; use a file for long ones)"
+        required: false
+        default: ""
+      language:
+        description: "Language of the video"
+        type: choice
+        options: [Hindi, Hinglish, English, Marathi]
+        default: Hindi
+      art_style:
+        description: "Art style"
+        type: choice
+        options: ["2D cartoon", "Anime", "Semi-realistic", "3D animated"]
+        default: "2D cartoon"
+      parts:
+        description: "Number of Shorts (auto = as many as the story needs)"
+        type: choice
+        options: [auto, "1", "2", "3", "4", "5", "6", "7", "8", "10", "12", "15"]
+        default: auto
+      name:
+        description: "Optional short name for the output folder"
+        required: false
+        default: ""
+
+concurrency:
+  group: story-shorts-${{ github.run_id }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  story:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install ffmpeg + Indian-language fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends ffmpeg fonts-noto-core
+          ffmpeg -hide_banner -filters | grep -q subtitles || { echo "ffmpeg lacks libass"; exit 1; }
+          fc-list | grep -q NotoSansDevanagari || { echo "Noto Devanagari font missing"; exit 1; }
+
+      - uses: astral-sh/setup-uv@v10.4.2   # exact tag: this action has no "v10" major tag
+        with:
+          enable-cache: true
+
+      - name: Install Python + dependencies
+        run: uv sync --frozen --extra story
+
+      - name: Cache background-removal model
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.rembg
+            ~/.u2net
+          key: rembg-isnet-general-use-v1
+
+      - name: Build the Shorts
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          POLLINATIONS_TOKEN: ${{ secrets.POLLINATIONS_TOKEN }}
+          IN_FILE: ${{ inputs.story_file }}
+          IN_TEXT: ${{ inputs.story_text }}
+          IN_LANGUAGE: ${{ inputs.language }}
+          IN_STYLE: ${{ inputs.art_style }}
+          IN_PARTS: ${{ inputs.parts }}
+          IN_NAME: ${{ inputs.name }}
+          PYTHONIOENCODING: utf-8
+          PYTHONUNBUFFERED: "1"
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then
+            echo "::error::Secret GEMINI_API_KEY is not set (Settings > Secrets and variables > Actions)"; exit 1
+          fi
+          if [ -n "$IN_FILE" ]; then
+            [ -f "$IN_FILE" ] || { echo "::error::Story file '$IN_FILE' not found in the repo"; exit 1; }
+            story="$IN_FILE"
+          elif [ -n "$IN_TEXT" ]; then
+            story="$RUNNER_TEMP/story.txt"
+            printf '%s\n' "$IN_TEXT" > "$story"
+          else
+            echo "::error::Give a story_file or paste story_text"; exit 1
+          fi
+          args=(--file "$story" --language "$IN_LANGUAGE" --style "$IN_STYLE" --parts "$IN_PARTS")
+          if [ -n "$IN_NAME" ]; then args+=(--name "$IN_NAME"); fi
+          uv run ytauto story "${args[@]}"
+
+      - name: Keep the Shorts for 14 days
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: story-shorts-${{ github.run_number }}
+          path: |
+            data/stories/*/part*.mp4
+            data/stories/*/part*.cover.jpg
+            data/stories/*/metadata.md
+            data/stories/*/metadata.json
+            data/stories/*/screenplay.json
+            data/stories/*/cast/*
+          retention-days: 14
+          if-no-files-found: warn

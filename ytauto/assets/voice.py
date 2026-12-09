@@ -25,8 +25,8 @@ class Word:
     text: str
 
 
-async def _synth(text: str, voice: str, rate: str, mp3: Path) -> list[Word]:
-    comm = edge_tts.Communicate(text, voice, rate=rate, boundary="WordBoundary")
+async def _synth(text: str, voice: str, rate: str, pitch: str, mp3: Path) -> list[Word]:
+    comm = edge_tts.Communicate(text, voice, rate=rate, pitch=pitch, boundary="WordBoundary")
     words: list[Word] = []
     with open(mp3, "wb") as f:
         async for chunk in comm.stream():
@@ -38,11 +38,12 @@ async def _synth(text: str, voice: str, rate: str, mp3: Path) -> list[Word]:
     return words
 
 
-def synthesize(text: str, out_wav: Path, voice: str = DEFAULT_VOICE, rate: str = "+15%") -> tuple[float, list[Word]]:
+def synthesize(text: str, out_wav: Path, voice: str = DEFAULT_VOICE, rate: str = "+15%",
+               pitch: str = "+0Hz") -> tuple[float, list[Word]]:
     """Speak `text` into a mono WAV. Returns (duration_seconds, word timings)."""
     out_wav.parent.mkdir(parents=True, exist_ok=True)
     mp3 = out_wav.with_suffix(".mp3")
-    words = asyncio.run(_synth(text, voice, rate, mp3))
+    words = asyncio.run(_synth(text, voice, rate, pitch, mp3))
     subprocess.run([ffmpeg_exe(), "-y", "-loglevel", "error", "-i", str(mp3), "-ac", "1", "-ar", str(SAMPLE_RATE),
                     str(out_wav)], check=True)
     mp3.unlink(missing_ok=True)
