@@ -119,6 +119,23 @@ To change lines, edit `data/stories/<name>/screenplay.json` and re-run with `--s
 step does this). Never use copyrighted characters or films. Keep the "fictional, AI-assisted" line in the
 description, and tick *altered or synthetic content* for realistic-looking styles.
 
+## Optimize Shorts SEO: better titles, descriptions and tags for videos already uploaded
+
+**Actions → Optimize Shorts SEO → Run workflow**, paste links separated by commas, pick the channel.
+For each video Gemini watches it, finds what people are typing in YouTube search right now
+(autocomplete) and which Shorts on the topic are winning this fortnight, then rewrites the title,
+description (links, credits and disclaimers are kept) and tags. The before/after table is on the run's
+Summary page; `backup.json` in the artifact holds the old details (`uv run ytauto optimize --restore
+backup.json --channel story` puts them back). Untick *apply* to only see suggestions.
+
+**One-time setup for the story channel:** on your laptop run `uv run ytauto login story`, choose the
+story channel in Google's account list, then paste the whole `token-story.json` into a new repo secret
+`YT_STORY_TOKEN_JSON`. (To edit Finance Talk videos, run `uv run ytauto login finance` and update the
+`YT_TOKEN_JSON` secret with the new `token.json`: the old sign-in can upload but not edit.)
+
+**Quota:** ~152 units per video in *full* research, ~51 in *light*. The daily Finance Talk run uses
+~8,600 of the 10,000, so on the same Google Cloud project that is ~9 videos/day (full) or ~27 (light).
+
 ## How topics are scored
 
 - **Outlier** = views ÷ channel subscribers. A small channel getting huge views means the *topic* is hot.

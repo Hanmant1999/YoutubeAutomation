@@ -68,11 +68,19 @@ def _extract_json(text: str):
         raise
 
 
-def generate_json(prompt: str, temperature: float = 0.9, max_tokens: int = 32768) -> dict:
-    """Send one prompt, get parsed JSON back. Tries other models on quota/overload errors."""
+def generate_json(prompt: str, temperature: float = 0.9, max_tokens: int = 32768,
+                  video_url: str | None = None) -> dict:
+    """Send one prompt, get parsed JSON back. Tries other models on quota/overload errors.
+
+    video_url: a public YouTube link for Gemini to watch along with the prompt. If Gemini can't read it
+    (private video, unsupported model) this raises GeminiError at once, so the caller can retry without it.
+    """
     key = api_key()
+    parts = [{"text": prompt}]
+    if video_url:
+        parts.insert(0, {"file_data": {"file_uri": video_url}})
     body = {
-        "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+        "contents": [{"role": "user", "parts": parts}],
         "generationConfig": {"temperature": temperature, "maxOutputTokens": max_tokens,
                              "responseMimeType": "application/json"},
     }
@@ -92,6 +100,8 @@ def generate_json(prompt: str, temperature: float = 0.9, max_tokens: int = 32768
                 continue
             if r.status_code in (400, 403) and "API key" in r.text:
                 raise GeminiError(f"Gemini rejected the API key: {r.text[:300]}")
+            if video_url and r.status_code in (400, 403):
+                raise GeminiError(f"Gemini could not watch the video: HTTP {r.status_code} {r.text[:200]}")
             if r.status_code != 200:
                 errors.append(f"{model}: HTTP {r.status_code} {r.text[:200]}")
                 break  # model not available: try the next one

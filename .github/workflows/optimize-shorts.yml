@@ -1,0 +1,77 @@
+name: Optimize Shorts SEO
+
+# Manual only: Actions > Optimize Shorts SEO > Run workflow.
+# Researches what people search for right now and rewrites the title, description and tags of the
+# videos you list. The before/after report appears on the run's Summary page; the old details are
+# kept in the artifact (backup.json) so any change can be undone.
+on:
+  workflow_dispatch:
+    inputs:
+      links:
+        description: "YouTube links, separated by commas (Shorts or normal videos)"
+        required: true
+      channel:
+        description: "Which channel the videos are on"
+        type: choice
+        options: [story, finance]
+        default: story
+      apply:
+        description: "Change the videos on YouTube (untick = only show suggestions)"
+        type: boolean
+        default: true
+      research:
+        description: "full = autocomplete + study winning Shorts (~152 units/video, ~9/day next to the daily run); light = autocomplete only (~51 units/video)"
+        type: choice
+        options: [full, light]
+        default: full
+
+concurrency:
+  group: optimize-shorts-${{ inputs.channel }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  optimize:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: astral-sh/setup-uv@v10.4.2   # exact tag: this action has no "v10" major tag
+        with:
+          enable-cache: true
+
+      - name: Install Python + dependencies
+        run: uv sync --frozen
+
+      - name: Research + rewrite
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          # Only the chosen channel's sign-in is passed in.
+          YT_STORY_TOKEN_JSON: ${{ inputs.channel == 'story' && secrets.YT_STORY_TOKEN_JSON || '' }}
+          YT_TOKEN_JSON: ${{ inputs.channel == 'finance' && secrets.YT_TOKEN_JSON || '' }}
+          IN_LINKS: ${{ inputs.links }}
+          IN_CHANNEL: ${{ inputs.channel }}
+          IN_APPLY: ${{ inputs.apply }}
+          IN_RESEARCH: ${{ inputs.research }}
+          PYTHONIOENCODING: utf-8
+          PYTHONUNBUFFERED: "1"
+        run: |
+          [ -n "$GEMINI_API_KEY" ] || { echo "::error::Secret GEMINI_API_KEY is not set"; exit 1; }
+          if [ "$IN_CHANNEL" = story ] && [ -z "$YT_STORY_TOKEN_JSON" ]; then
+            echo "::error::Secret YT_STORY_TOKEN_JSON is not set. On your laptop run: uv run ytauto login story"; exit 1
+          fi
+          args=(--channel "$IN_CHANNEL" --research "$IN_RESEARCH")
+          if [ "$IN_APPLY" != "true" ]; then args+=(--preview); fi
+          uv run ytauto optimize "$IN_LINKS" "${args[@]}"
+
+      - name: Keep report + backup for 30 days
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: optimize-${{ github.run_number }}
+          path: data/optimize/
+          retention-days: 30
+          if-no-files-found: warn

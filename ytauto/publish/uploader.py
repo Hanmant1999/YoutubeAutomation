@@ -24,7 +24,16 @@ from ytauto.config import ROOT
 from ytauto.runtime import IN_CI
 
 SCOPES = ["https://www.googleapis.com/auth/youtube.upload", "https://www.googleapis.com/auth/youtube.readonly"]
+# Editing the title/description/tags of existing videos needs youtube.force-ssl (it also covers reading).
+EDIT_SCOPES = ["https://www.googleapis.com/auth/youtube.upload", "https://www.googleapis.com/auth/youtube.force-ssl"]
 TOKEN = ROOT / "token.json"
+_YT = "https://www.googleapis.com/auth/youtube"
+
+# One sign-in per channel: a local token file, and the GitHub secret that holds the same JSON.
+PROFILES = {
+    "finance": {"file": TOKEN, "env": "YT_TOKEN_JSON", "name": "Finance Talk"},
+    "story": {"file": ROOT / "token-story.json", "env": "YT_STORY_TOKEN_JSON", "name": "the story channel"},
+}
 
 
 def _client_secret() -> Path:
@@ -34,20 +43,47 @@ def _client_secret() -> Path:
     return found[0]
 
 
-RELOGIN_HELP = ("Fix: on your laptop delete token.json, run `uv run ytauto whoami` (choose Finance Talk), then "
-                "paste the new token.json into the YT_TOKEN_JSON GitHub secret. If this happens every ~7 days, "
-                "the Google OAuth app is still in 'Testing': publish it to 'In production'.")
+def relogin_help(profile: str = "finance") -> str:
+    pr = PROFILES[profile]
+    return (f"Fix: on your laptop run `uv run ytauto login {profile}` (choose {pr['name']}), then paste the new "
+            f"{pr['file'].name} into the {pr['env']} GitHub secret. If this happens every ~7 days, the Google "
+            "OAuth app is still in 'Testing': publish it to 'In production'.")
 
 
-def credentials() -> Credentials:
-    from_env = os.getenv("YT_TOKEN_JSON", "").strip()
+RELOGIN_HELP = relogin_help("finance")
+
+
+def _covered(scope: str, granted: set[str]) -> bool:
+    """force-ssl and the full youtube scope include readonly access."""
+    if scope in granted:
+        return True
+    return scope == f"{_YT}.readonly" and bool(granted & {_YT, f"{_YT}.force-ssl"})
+
+
+def credentials(profile: str = "finance", scopes: list[str] = SCOPES) -> Credentials:
+    pr = PROFILES[profile]
+    token_file: Path = pr["file"]
+    from_env = os.getenv(pr["env"], "").strip()
     if from_env:
-        creds = Credentials.from_authorized_user_info(json.loads(from_env), SCOPES)
-    elif TOKEN.exists():
-        creds = Credentials.from_authorized_user_file(str(TOKEN), SCOPES)
+        info = json.loads(from_env)
+    elif token_file.exists():
+        info = json.loads(token_file.read_text(encoding="utf-8"))
     else:
-        creds = None
+        info = None
     non_interactive = IN_CI or bool(from_env)
+    help_ = relogin_help(profile)
+
+    creds = None
+    if info:
+        granted = set(info.get("scopes") or [])
+        missing = [s for s in scopes if not _covered(s, granted)]
+        if granted and missing:
+            if non_interactive:
+                raise SystemExit(f"The saved YouTube sign-in lacks the permission {missing}. {help_}")
+            print(f"The saved sign-in lacks {missing}: signing in again.")
+        else:
+            # Keep the scopes that were actually granted: refreshing with others fails with invalid_scope.
+            creds = Credentials.from_authorized_user_info(info)
 
     if creds and creds.valid:
         return creds
@@ -56,25 +92,29 @@ def credentials() -> Credentials:
             creds.refresh(Request())
         except RefreshError as e:
             if non_interactive:
-                raise SystemExit(f"YouTube sign-in expired or was revoked ({e}). {RELOGIN_HELP}") from e
+                raise SystemExit(f"YouTube sign-in expired or was revoked ({e}). {help_}") from e
             creds = None
         else:
             if not from_env:
-                TOKEN.write_text(creds.to_json(), encoding="utf-8")
+                token_file.write_text(creds.to_json(), encoding="utf-8")
             return creds
     if non_interactive:
-        raise SystemExit(f"No usable YouTube sign-in (set the YT_TOKEN_JSON secret). {RELOGIN_HELP}")
+        raise SystemExit(f"No usable YouTube sign-in (set the {pr['env']} secret). {help_}")
+    return login(profile, scopes)
 
-    flow = InstalledAppFlow.from_client_secrets_file(str(_client_secret()), SCOPES)
-    creds = flow.run_local_server(port=0, prompt="consent",
+
+def login(profile: str = "finance", scopes: list[str] = EDIT_SCOPES) -> Credentials:
+    """Browser sign-in. In Google's account chooser, pick the channel (brand account) this profile is for."""
+    flow = InstalledAppFlow.from_client_secrets_file(str(_client_secret()), scopes)
+    creds = flow.run_local_server(port=0, prompt="consent select_account",
                                   authorization_prompt_message="Opening browser for YouTube sign-in: {url}")
-    TOKEN.write_text(creds.to_json(), encoding="utf-8")
+    PROFILES[profile]["file"].write_text(creds.to_json(), encoding="utf-8")
     return creds
 
 
 @cache
-def youtube():
-    return build("youtube", "v3", credentials=credentials(), cache_discovery=False)
+def youtube(profile: str = "finance", scopes: tuple[str, ...] = tuple(SCOPES)):
+    return build("youtube", "v3", credentials=credentials(profile, list(scopes)), cache_discovery=False)
 
 
 def channel_info() -> dict:

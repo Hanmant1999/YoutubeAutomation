@@ -38,6 +38,17 @@ def main() -> None:
 
     sub.add_parser("whoami", help="sign in and show which YouTube channel uploads will go to")
 
+    lg = sub.add_parser("login", help="sign in to a channel with permission to upload and edit videos")
+    lg.add_argument("channel", choices=["story", "finance"], help="story -> token-story.json, finance -> token.json")
+
+    op = sub.add_parser("optimize", help="research + rewrite title/description/tags of existing videos")
+    op.add_argument("links", nargs="?", default="", help="video links separated by commas")
+    op.add_argument("--channel", choices=["story", "finance"], default="story", help="which sign-in to use")
+    op.add_argument("--preview", action="store_true", help="only suggest, don't change the videos")
+    op.add_argument("--research", choices=["full", "light"], default="full",
+                    help="full: also study winning Shorts (~152 units/video); light: autocomplete only (~51)")
+    op.add_argument("--restore", help="put back the old details from a backup.json")
+
     st = sub.add_parser("story", help="turn a story into a series of ready-to-upload Shorts")
     src = st.add_mutually_exclusive_group(required=True)
     src.add_argument("--file", help="story text file, e.g. stories/my-story.md")
@@ -84,6 +95,21 @@ def main() -> None:
         info = channel_info()
         print(f"Signed in. Uploads go to: {info.get('title')} ({info.get('customUrl')})" if info
               else "Signed in, but this Google account has no YouTube channel.")
+    elif args.cmd == "login":
+        from ytauto.publish.uploader import PROFILES, login, youtube
+        login(args.channel)
+        me = youtube(args.channel).channels().list(part="snippet", mine=True).execute().get("items", [])
+        print(f"Signed in as: {me[0]['snippet']['title'] if me else 'no channel'} "
+              f"({me[0]['id'] if me else '-'}). Saved {PROFILES[args.channel]['file'].name}: paste its contents "
+              f"into the {PROFILES[args.channel]['env']} GitHub secret.")
+    elif args.cmd == "optimize":
+        if args.restore:
+            from pathlib import Path
+            from ytauto.optimize import restore
+            restore(Path(args.restore), args.channel)
+        else:
+            from ytauto.optimize import run_optimize
+            sys.exit(run_optimize(args.links, args.channel, apply=not args.preview, research=args.research))
     elif args.cmd == "story":
         from pathlib import Path
         from ytauto.story.pipeline import read_story, run_story
