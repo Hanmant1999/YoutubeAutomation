@@ -1,11 +1,16 @@
-"""One command for the whole daily routine: build every configured Short, upload each, report.
+"""One command for the whole daily routine: build the day's Shorts, upload each, report.
 
-One format failing (a data site down, a layout change) never stops the others.
-Exit code is 1 only if something actually failed, so GitHub emails you; skips are normal.
+mode "newsroom" (default): research what is buzzing today (trending Shorts, news, market data), let
+Gemini pick topics and write fact-checked scripts, render them. If that produces fewer than `count`
+videos (Gemini down, a topic failed the fact check), the classic data formats fill the gap.
+Passing --formats runs only the classic formats.
+
+One video failing never stops the others. Exit code is 1 only if something actually failed.
 """
 import json
 import os
 import traceback
+from datetime import timedelta, timezone
 from pathlib import Path
 
 from ytauto.config import load_niche
@@ -24,62 +29,94 @@ def _builders():
     }
 
 
+def _publish_time(slot: str | None) -> str | None:
+    """'19:30' (IST) -> RFC3339 UTC if that time is still >20 min away today, else None (publish now)."""
+    if not slot:
+        return None
+    h, m = (int(x) for x in slot.split(":"))
+    when = now_ist().replace(hour=h, minute=m, second=0, microsecond=0)
+    if when - now_ist() < timedelta(minutes=20):
+        return None
+    return when.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
 def run_daily(formats: list[str] | None = None, upload_videos: bool = True, privacy: str | None = None,
               only_today: bool = True) -> int:
     cfg = load_niche()
     daily_cfg = cfg.get("daily", {})
-    formats = formats or daily_cfg.get("formats", ["wrap", "gainers", "losers", "gold", "ipo"])
+    mode = "classic" if formats else daily_cfg.get("mode", "newsroom")
+    count = int(daily_cfg.get("count", 5))
+    fallback = daily_cfg.get("fallback_formats") or daily_cfg.get("formats") or ["gold", "wrap", "gainers", "losers", "ipo"]
+    formats = formats or fallback
+    slots = daily_cfg.get("publish_slots_ist") or []
     privacy = privacy or cfg["channel"].get("upload_privacy", "private")
     builders = _builders()
     unknown = [f for f in formats if f not in builders]
     if unknown:
         raise SystemExit(f"Unknown format(s): {unknown}. Choose from {list(builders)}")
 
-    print(f"=== Daily run {now_ist():%Y-%m-%d %H:%M} IST | formats: {', '.join(formats)} | "
-          f"upload: {upload_videos} ({privacy})")
+    print(f"=== Daily run {now_ist():%Y-%m-%d %H:%M} IST | mode: {mode} | upload: {upload_videos} ({privacy})")
 
-    existing: set[str] | None = None
+    existing: set[str] = set()
     if upload_videos:
         from ytauto.publish.uploader import ensure_right_channel, recent_upload_titles, upload
-        ensure_right_channel()          # fail fast, before spending 10 minutes rendering
+        ensure_right_channel()          # fail fast, before spending time rendering
         existing = recent_upload_titles()
 
     results: list[tuple[str, str, str]] = []
+    built: list[tuple[str, Path]] = []
+
+    if mode == "newsroom":
+        try:
+            from ytauto.newsroom.run import make_videos
+            for label, res in make_videos(count, sorted(existing)):
+                if isinstance(res, Exception):
+                    results.append((label, "❌ build failed", f"{type(res).__name__}: {res}"))
+                else:
+                    built.append((label, res))
+        except Exception as e:  # noqa: BLE001
+            traceback.print_exc()
+            results.append(("newsroom", "⚠️ research/writing failed, using classic formats", f"{type(e).__name__}: {e}"))
+
     for fmt in formats:
+        if len(built) >= count:
+            break
         print(f"\n--- {fmt}")
         try:
-            mp4: Path = builders[fmt](only_today)
+            built.append((fmt, builders[fmt](only_today)))
         except Skip as e:
             print(f"  skipped: {e}")
             results.append((fmt, "⏭️ skipped", str(e)))
-            continue
         except Exception as e:  # noqa: BLE001
             traceback.print_exc()
             results.append((fmt, "❌ build failed", f"{type(e).__name__}: {e}"))
-            continue
 
+    for k, (label, mp4) in enumerate(built):
         if not upload_videos:
-            results.append((fmt, "✅ built", str(mp4)))
+            results.append((label, "✅ built", str(mp4)))
             continue
         try:
-            vid = upload(mp4.parent, privacy=privacy, existing_titles=existing)
+            publish_at = _publish_time(slots[k] if k < len(slots) else None)
+            vid = upload(mp4.parent, privacy=privacy, publish_at=publish_at, existing_titles=existing)
             meta = json.loads((mp4.parent / "metadata.json").read_text(encoding="utf-8"))
             if vid:
-                results.append((fmt, "✅ uploaded", meta["youtube"]["url"]))
+                when = f" (goes public {slots[k]} IST)" if publish_at else ""
+                results.append((label, "✅ uploaded", meta["youtube"]["url"] + when))
                 existing.add(meta["title"])
             else:
-                results.append((fmt, "⏭️ skipped", "already on the channel"))
+                results.append((label, "⏭️ skipped", "already on the channel"))
         except Exception as e:  # noqa: BLE001
             traceback.print_exc()
-            results.append((fmt, "❌ upload failed", f"{type(e).__name__}: {e}"))
+            results.append((label, "❌ upload failed", f"{type(e).__name__}: {e}"))
 
     _report(results)
-    return 1 if any("❌" in status for _, status, _ in results) else 0
+    failed = any("❌" in status for _, status, _ in results)
+    return 1 if failed or not built else 0
 
 
 def _report(results) -> None:
     lines = [f"## Finance Talk daily run ({now_ist():%d %b %Y %H:%M} IST)", "",
-             "| Format | Result | Details |", "|---|---|---|"]
+             "| Video | Result | Details |", "|---|---|---|"]
     lines += [f"| {f} | {s} | {d.replace('|', '/')} |" for f, s, d in results]
     text = "\n".join(lines) + "\n"
     print("\n" + text)

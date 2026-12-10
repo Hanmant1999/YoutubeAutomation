@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       formats:
-        description: "Comma list (blank = daily.formats in config/niche.yaml): wrap,gainers,losers,gold,ipo"
+        description: "Blank = research-driven newsroom videos (normal). Or a comma list of classic formats: wrap,gainers,losers,gold,ipo"
         required: false
         default: ""
       upload:
@@ -51,6 +51,9 @@ jobs:
       - name: Build and upload
         env:
           YT_TOKEN_JSON: ${{ secrets.YT_TOKEN_JSON }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          POLLINATIONS_TOKEN: ${{ secrets.POLLINATIONS_TOKEN }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}   # optional; research falls back to the signed-in client
           IN_FORMATS: ${{ inputs.formats }}
           IN_UPLOAD: ${{ inputs.upload }}
           IN_ANY_DATE: ${{ inputs.any_date }}
@@ -75,5 +78,7 @@ jobs:
           path: |
             data/output/*/short.mp4
             data/output/*/metadata.json
+            data/output/*/short.cover.jpg
+            data/output/*_research.json
           retention-days: 7
           if-no-files-found: ignore

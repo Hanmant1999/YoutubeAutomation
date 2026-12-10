@@ -58,7 +58,8 @@ def build(plan: ShortPlan, voice: str = DEFAULT_VOICE) -> Path:
         "tags": [t for t in [ch.get("name", ""), "share market", "stock market hindi", *plan.tags] if t][:30],
         "category_id": "27",                 # Education
         "made_for_kids": False,
-        "contains_synthetic_media": True,    # AI voiceover: disclose it
+        # charts + narration are not "realistic altered or synthetic" content: no AI label needed
+        "contains_synthetic_media": False,
         "script": [t for _, t in plan.script],
         **plan.extra,
     }
