@@ -15,8 +15,9 @@ daily:
   count: 5
   # Used to fill the day if the newsroom makes fewer than `count` videos, in this order.
   fallback_formats: [gold, wrap, gainers, losers, ipo]
-  # Uploads go public at these IST times (evening peak). Slots already past publish immediately.
-  publish_slots_ist: ["17:30", "18:45", "19:45", "20:45", "21:45"]
+  # Optional: make video 1..5 go public at these IST times instead of right away (slots already past
+  # publish immediately), e.g. ["10:00", "12:00", "14:00", "17:30", "20:00"]. Empty = publish on upload.
+  publish_slots_ist: []
 
 research:
   lookback_days: 7            # only look at videos published in the last N days
