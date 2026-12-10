@@ -58,14 +58,17 @@ titles, descriptions and tags, do not stuff irrelevant ones):
 {keywords}
 
 Rules per part:
-- title: max 90 characters, curiosity-driven, must contain "Part {{n}}" (or "भाग {{n}}") and the series
-  name, end with " #shorts". No clickbait lies, no ALL CAPS sentences.
+- title: 35-60 characters, written the way Indian viewers talk (romanized Hinglish works well): the
+  conflict + outcome or a sharp question of THIS part with a character, so a stranger who never saw the
+  other parts wants to watch (e.g. "Manager ne nahi suni, par is ladki ne chor pakad liya!"). End with
+  " | Part {{n}}". No keyword prefixes like "Hindi Kahani:", no two languages joined with "|", max 1 emoji,
+  no clickbait lies, no ALL CAPS sentences.
 - description: 3 short paragraphs in {language}: (1) a 1-2 line hook about this part, (2) the series
   name + "Part n of N" + "Watch all parts in order in the playlist", (3) 5-8 relevant search phrases
   written as a natural sentence. Then a line "This is a fictional story. Visuals and voices are
   AI-assisted." Then 3-5 hashtags on the last line.
-- tags: 15-25 tags, mixing target-language and romanized phrases, most important first,
-  all tags together under 450 characters.
+- tags: 6-12 tags that describe THIS story, most important first, mixing target-language and romanized
+  phrases. Use search phrases only when they match the story: tags about other stories hurt.
 - hashtags: 3-5, the first must be #shorts.
 - pinned_comment: one friendly line asking which character viewers support / what happens next.
 
@@ -137,10 +140,8 @@ def make_metadata(sp: dict, language: str) -> dict:
         n = p["part"]
         m = {**fb[n], **{k: v for k, v in by_part.get(n, {}).items() if v}}
         title = str(m["title"]).strip()
-        if "#shorts" not in title.lower() and len(title) <= 92:
-            title += " #shorts"
         m["title"] = title[:100]
-        m["tags"] = _fit_tags(list(m.get("tags") or []) + keywords)
+        m["tags"] = _fit_tags(list(m.get("tags") or [])[:15])  # raw autocomplete is full of unrelated phrases
         tags_hash = [h if str(h).startswith("#") else f"#{h}" for h in (m.get("hashtags") or [])]
         m["hashtags"] = [h.replace(" ", "") for h in tags_hash][:5] or ["#shorts"]
         m["part"] = n

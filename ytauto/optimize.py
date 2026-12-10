@@ -115,9 +115,17 @@ def winning_shorts(yt, query: str, hl: str, days: int = 14, n: int = 15) -> list
 
 # ---------- 3. rewrite ----------
 
-WRITE = """You are a YouTube Shorts SEO expert for Indian audiences ({today}). Rewrite this video's
-title, description and tags so it gets found in YouTube search and suggested next to the Shorts that
-are winning right now. Stay truthful to the video: no clickbait lies, no fake claims.
+WRITE = """You are a YouTube Shorts growth expert for Indian audiences ({today}). Rewrite this Short's
+title, description and tags. Stay truthful to the video: no clickbait lies, no fake claims.
+
+How Shorts really get views (apply this):
+- Almost all Shorts views come from the Shorts FEED, not search. The feed tests each new Short on a few
+  viewers; it spreads if they watch instead of swiping. The title is read by viewers who pause, in
+  search, and when the Short is shared, so it must read like a person talking, not a keyword list.
+- Search phrases help a Short get found in search and suggested next to similar videos, but only when
+  they sit naturally in the title and the first description line.
+- Each Short is seen by strangers who never saw the earlier parts: the title must promise a complete,
+  emotional mini-story on its own (conflict + outcome or a sharp question), with "Part N" at the end only.
 
 VIDEO: {summary}
 LANGUAGE: {language}   TOPIC: {topic}   PART OF A SERIES: {is_series}
@@ -127,27 +135,35 @@ CURRENT DESCRIPTION:
 {description}
 CURRENT TAGS: {tags}
 
-WHAT PEOPLE ARE TYPING IN YOUTUBE SEARCH RIGHT NOW (autocomplete, most relevant first):
+WHAT WORKED AND WHAT DID NOT ON THIS CHANNEL (title | views | views per hour | tags):
+{channel}
+
+WHAT PEOPLE ARE TYPING IN YOUTUBE SEARCH RIGHT NOW (autocomplete: raw, many are unrelated, pick only
+the ones that truly describe this video):
 {phrases}
 
 SHORTS ON THIS TOPIC WINNING THIS FORTNIGHT (title | views | views per hour | their tags):
 {winners}
 
 Rules:
-- title: 40-70 characters (hard max 95). Put the strongest real search phrase in the first 3-4 words,
-  then a curiosity hook. Write in the video's language the way Indians search (romanized words may be
-  mixed in). Keep "Part N" / "भाग N" if the current title has it. No ALL-CAPS sentences, no emoji spam
-  (max 1 emoji), no "#shorts" in the title, no < or > characters.
-- description (in the video's language, max 1,200 characters):
-  line 1-2: a hook that repeats the main search phrase naturally (this shows in search results);
-  then 2-3 short lines on what the viewer gets, weaving in 4-6 of the search phrases naturally;
+- title: 35-60 characters (hard max 80). Conversational, the way Indian viewers talk and type:
+  romanized Hinglish unless the channel's winners show Devanagari works better. Build it on the
+  conflict and the outcome/question with a character ("Manager ne nahi suni, par is ladki ne chor pakad
+  liya!"), include one real search phrase only if it fits naturally. Copy the STYLE (not the words) of
+  this channel's best performer and of the winning Shorts. Never: a "Keyword Keyword:" prefix, two
+  languages joined with "|", generic words like "रोमांचक हिंदी नैतिक कहानी", ALL CAPS, "#shorts" in the
+  title, more than 1 emoji, < or >. If it is part of a series, end with " | Part N".
+- description (in the video's language, max 800 characters):
+  line 1: the hook, one sentence that contains the main search phrase (it shows in search results);
+  lines 2-3: what happens / the lesson, weaving in 2-4 search phrases naturally (no lists of keywords);
   KEEP every link, @mention, credit, disclaimer and "Part n of N"/playlist line from the current
-  description, word for word;
-  last line: 3-5 hashtags, the first is #shorts, the others are the main searched topics.
-- tags: 15-25 tags, most important first: exact search phrases from the list above, the topic in the
-  video's language and in romanized form, 2-3 broad tags. Only relevant ones. Under 450 characters total.
-- hashtags: the 3-5 hashtags used on the last line of the description.
-- why: one sentence in English on which search phrases you targeted and why.
+  description, word for word; for a series part add "Watch all parts on the channel.";
+  last line: 3-4 hashtags, the first is #shorts, the others are the main topics.
+- tags: 6-12 tags that describe THIS video, most important first. Use autocomplete phrases only when
+  they match the video's actual content: a tag about a different story (other objects, characters,
+  genres like horror or saas-bahu when the video is not that) hurts. Mix Hinglish and Devanagari forms.
+- hashtags: the 3-4 hashtags used on the last line of the description.
+- why: one sentence in English: the hook you chose and the search phrases you targeted.
 
 Return ONLY JSON: {{"title": "...", "description": "...", "tags": ["..."], "hashtags": ["#shorts", "..."],
 "why": "..."}}
@@ -158,7 +174,7 @@ def _clean(text: str) -> str:
     return str(text).replace("<", "‹").replace(">", "›").strip()  # YouTube rejects < and >
 
 
-def rewrite(v: dict, info: dict, phrases: list[str], winners: list[dict]) -> dict:
+def rewrite(v: dict, info: dict, phrases: list[str], winners: list[dict], channel: str = "") -> dict:
     sn = v["snippet"]
     win = "\n".join(f"- {w['title']} | {w['views']:,} | {w['views_per_hour']:,}/h | {', '.join(w['tags'][:8])}"
                     for w in winners[:12]) or "(not researched in light mode)"
@@ -166,7 +182,8 @@ def rewrite(v: dict, info: dict, phrases: list[str], winners: list[dict]) -> dic
         today=now_ist().strftime("%d %B %Y"), summary=info.get("summary", ""), language=info.get("language", ""),
         topic=info.get("topic", ""), is_series=info.get("is_series", False), title=sn.get("title", ""),
         description=sn.get("description", "") or "(empty)", tags=", ".join(sn.get("tags", [])) or "(none)",
-        phrases="\n".join(phrases) or "(none found)", winners=win), temperature=0.6)
+        phrases="\n".join(phrases) or "(none found)", winners=win,
+        channel=channel or "(no other videos yet)"), temperature=0.6)
 
     title = _clean(new.get("title") or sn["title"])
     title = re.sub(r"\s*#shorts\b", "", title, flags=re.I).strip()[:100]
@@ -181,8 +198,76 @@ def rewrite(v: dict, info: dict, phrases: list[str], winners: list[dict]) -> dic
         desc += "\n\n" + "\n".join(lost)
     if len(desc.encode("utf-8")) > 4900:
         desc = desc.encode("utf-8")[:4900].decode("utf-8", "ignore")
-    tags = _fit_tags([_clean(t) for t in (new.get("tags") or [])] + phrases[:10], limit=480)
+    # Only Gemini's chosen tags: raw autocomplete is full of phrases about other videos.
+    tags = _fit_tags([_clean(t) for t in (new.get("tags") or [])][:15], limit=480) or sn.get("tags", [])
     return {"title": title, "description": desc, "tags": tags, "hashtags": hashtags, "why": new.get("why", "")}
+
+
+# ---------- 4. learn from the channel itself ----------
+
+# YouTube's default category is 22 (People & Blogs); animated stories belong in Film & Animation.
+DEFAULT_CATEGORY = {"story": "1"}
+
+
+def _age_h(published: str) -> float:
+    t = datetime.fromisoformat(published.replace("Z", "+00:00"))
+    return max((datetime.now(timezone.utc) - t).total_seconds() / 3600, 0.1)
+
+
+def channel_uploads(yt, n: int = 25) -> list[dict]:
+    """The channel's latest uploads with views per hour (2 units)."""
+    ch = yt.channels().list(part="contentDetails", mine=True).execute()["items"][0]
+    pl = ch["contentDetails"]["relatedPlaylists"]["uploads"]
+    items = yt.playlistItems().list(part="contentDetails", playlistId=pl, maxResults=n).execute().get("items", [])
+    ids = [i["contentDetails"]["videoId"] for i in items]
+    if not ids:
+        return []
+    out = []
+    for v in yt.videos().list(part="snippet,statistics", id=",".join(ids)).execute().get("items", []):
+        sn = v["snippet"]
+        views = int(v.get("statistics", {}).get("viewCount", 0) or 0)
+        age = _age_h(sn["publishedAt"])
+        out.append({"id": v["id"], "title": sn["title"], "views": views, "age_h": age,
+                    "published": sn["publishedAt"], "views_per_hour": round(views / age, 1),
+                    "tags": sn.get("tags", [])})
+    return out
+
+
+def channel_context(uploads: list[dict]) -> str:
+    """Best and worst of the channel's own Shorts, so the rewrite copies what already works here."""
+    old = [u for u in uploads if u["age_h"] >= 6]  # younger ones have not been tested by the feed yet
+    if len(old) < 2:
+        return ""
+    old.sort(key=lambda u: u["views_per_hour"], reverse=True)
+    row = lambda u: f"{u['title']} | {u['views']:,} | {u['views_per_hour']}/h | {', '.join(u['tags'][:8]) or '-'}"  # noqa: E731
+    best, worst = old[:3], [u for u in old[-3:] if u not in old[:3]]
+    lines = ["Best performers:"] + [f"- {row(u)}" for u in best]
+    if worst:
+        lines += ["Weakest (avoid their style):"] + [f"- {row(u)}" for u in worst]
+    if max(u["views"] for u in old) < 100:
+        lines.append("(The channel is new and these numbers are small: treat them as a hint, not proof.)")
+    return "\n".join(lines)
+
+
+def diagnose(uploads: list[dict]) -> list[str]:
+    """Things outside the metadata that hold views back: upload spacing, upload hour, untested Shorts."""
+    tips = []
+    times = sorted(datetime.fromisoformat(u["published"].replace("Z", "+00:00")) for u in uploads)
+    close = sum(1 for a, b in zip(times, times[1:]) if (b - a).total_seconds() < 3 * 3600)
+    if close:
+        tips.append(f"{close + 1} Shorts went up less than 3 hours apart. A new channel's Shorts are tested one "
+                    "at a time, so the later ones wait. Space uploads 4+ hours apart (1-2 a day).")
+    ist = [(datetime.fromisoformat(u["published"].replace("Z", "+00:00")) + timedelta(hours=5, minutes=30)).hour
+           for u in uploads[:10]]
+    night = sum(1 for h in ist if h < 7)
+    if night:
+        tips.append(f"{night} recent upload(s) went public between midnight and 7 AM IST, when the Indian audience "
+                    "is asleep. Publish around 12-2 PM or 6-9 PM IST.")
+    zero = [u for u in uploads if u["views"] == 0 and u["age_h"] >= 12]
+    if zero:
+        tips.append(f"{len(zero)} Short(s) still have 0 views after 12+ hours: the feed has not tested them yet. "
+                    "Don't delete or re-upload (duplicates get suppressed); retitle them and give them 48 hours.")
+    return tips
 
 
 # ---------- run ----------
@@ -207,6 +292,17 @@ def run_optimize(links: str, profile: str = "story", apply: bool = True, researc
     for vid in ids:
         if vid not in found:
             print(f"  ! {vid}: not found (deleted, or private on another channel)")
+
+    uploads, channel, tips = [], "", []
+    try:
+        uploads = channel_uploads(yt)
+        units += 3
+        channel = channel_context(uploads)
+        tips = diagnose(uploads)
+        if channel:
+            print("What works on this channel:\n" + channel)
+    except Exception as e:  # noqa: BLE001
+        print(f"  ! could not read the channel's uploads: {e}")
 
     out_dir = DATA_DIR / "optimize" / now_ist().strftime("%Y-%m-%d_%H%M%S")
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -234,7 +330,7 @@ def run_optimize(links: str, profile: str = "story", apply: bool = True, researc
                     print(f"  {len(winners)} winning Shorts for '{seeds[0]}' (last 14 days)")
                 except Exception as e:  # noqa: BLE001
                     print(f"  ! competitor search failed: {e}")
-            new = rewrite(v, info, phrases, winners)
+            new = rewrite(v, info, phrases, winners, channel)
             r.update(new=new, research={"seeds": seeds, "phrases": phrases[:25],
                                         "winners": [w["title"] for w in winners[:5]]})
             print(f"  new title: {new['title']}")
@@ -251,6 +347,8 @@ def run_optimize(links: str, profile: str = "story", apply: bool = True, researc
         else:
             body_sn = {"title": new["title"], "description": new["description"], "tags": new["tags"],
                        "categoryId": sn["categoryId"]}
+            if sn["categoryId"] == "22" and DEFAULT_CATEGORY.get(profile):
+                body_sn["categoryId"] = DEFAULT_CATEGORY[profile]
             for k in ("defaultLanguage", "defaultAudioLanguage"):  # update replaces the whole snippet
                 if sn.get(k):
                     body_sn[k] = sn[k]
@@ -270,7 +368,7 @@ def run_optimize(links: str, profile: str = "story", apply: bool = True, researc
         results.append(r)
 
     (out_dir / "results.json").write_text(json.dumps(results, ensure_ascii=False, indent=2), encoding="utf-8")
-    report = _report(results, units, profile)
+    report = _report(results, units, profile, tips)
     (out_dir / "report.md").write_text(report, encoding="utf-8")
     if os.getenv("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
@@ -288,11 +386,13 @@ def restore(backup_file: Path, profile: str = "story") -> None:
         print(f"  restored {b['id']}: {sn['title']}")
 
 
-def _report(results: list[dict], units: int, profile: str) -> str:
+def _report(results: list[dict], units: int, profile: str, tips: list[str] | None = None) -> str:
     done = sum(r.get("status") == "updated" for r in results)
     out = [f"# Shorts SEO optimizer — {now_ist():%d %b %Y %H:%M} IST", "",
            f"Channel: **{PROFILES[profile]['name']}** · videos: {len(results)} · updated: {done} · "
            f"YouTube API units used: ~{units} of 10,000", ""]
+    if tips:
+        out += ["### Beyond titles and tags", ""] + [f"- {t}" for t in tips] + [""]
     for r in results:
         out += [f"## {r['old']['title']}", "", f"{r['url']} · {r['views']:,} views · **{r.get('status')}**", ""]
         new = r.get("new")
