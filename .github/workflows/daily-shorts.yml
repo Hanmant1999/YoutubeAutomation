@@ -4,7 +4,7 @@ on:
   schedule:
     # 10:45 UTC = 4:15 PM IST, Monday-Friday (45 min after NSE close).
     # GitHub may start scheduled runs 5-30 min late; that's fine for an after-close Short.
-    - cron: "45 10 * * 1-5"
+    - cron: "45 03 * * 1-5"
   workflow_dispatch:
     inputs:
       formats:
