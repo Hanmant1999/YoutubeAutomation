@@ -16,6 +16,8 @@ LANGUAGES = {
         "write": "Hindi in Devanagari script (simple everyday spoken Hindi, not formal/shuddh).",
         "words_per_part": "110-130", "part": "भाग {n}/{N}", "next": "अगला भाग {n} देखें",
         "end": "समाप्त", "hl": "hi",
+        "cta_next": "वीडियो पसंद आया तो लाइक करें, और भाग {n} के लिए चैनल सब्सक्राइब करें!",
+        "cta_end": "कहानी पसंद आई तो लाइक करें, और ऐसी ही और कहानियों के लिए चैनल सब्सक्राइब करें!",
     },
     "Hinglish": {
         "code": "hi", "voices": {"male": "hi-IN-MadhurNeural", "female": "hi-IN-SwaraNeural"},
@@ -24,18 +26,24 @@ LANGUAGES = {
                   "Latin script, the voice engine reads Devanagari for Hindi."),
         "words_per_part": "110-130", "part": "Part {n}/{N}", "next": "Part {n} dekhiye",
         "end": "The End", "hl": "hi",
+        "cta_next": "Video पसंद आया तो like करें, और Part {n} के लिए channel subscribe करें!",
+        "cta_end": "कहानी पसंद आई तो like करें, और ऐसी ही और कहानियों के लिए channel subscribe करें!",
     },
     "English": {
         "code": "en", "voices": {"male": "en-IN-PrabhatNeural", "female": "en-IN-NeerjaNeural"},
         "write": "Simple, vivid spoken English (Indian audience).",
         "words_per_part": "120-140", "part": "Part {n}/{N}", "next": "Watch Part {n} next",
         "end": "The End", "hl": "en",
+        "cta_next": "If you liked this video, hit like, and subscribe to watch Part {n}!",
+        "cta_end": "If you liked this story, hit like, and subscribe for more stories like this!",
     },
     "Marathi": {
         "code": "mr", "voices": {"male": "mr-IN-ManoharNeural", "female": "mr-IN-AarohiNeural"},
         "write": "Marathi in Devanagari script (simple everyday spoken Marathi).",
         "words_per_part": "95-115", "part": "भाग {n}/{N}", "next": "पुढचा भाग {n} पहा",
         "end": "समाप्त", "hl": "mr",
+        "cta_next": "व्हिडिओ आवडला तर लाईक करा, आणि भाग {n} साठी चॅनल सबस्क्राईब करा!",
+        "cta_end": "गोष्ट आवडली तर लाईक करा, आणि अशाच गोष्टींसाठी चॅनल सबस्क्राईब करा!",
     },
 }
 
@@ -99,7 +107,9 @@ Return ONLY JSON with exactly this shape:
         "beats": [{{"speaker": "narrator or a character id", "text": "spoken line",
                     "emotion": one of {emotions}, "camera": "wide|close"}}]
      }}],
-     "cta": "short spoken line asking viewers to follow and watch the next part (last part: follow for more stories)"
+     "cta": "short spoken line (max 20 words) asking viewers to LIKE the video if they liked it and
+             SUBSCRIBE to the channel for the next part (last part: subscribe for more such stories).
+             This is YouTube: never say follow."
   }}],
   "seed_queries": ["5 short phrases people type into YouTube search to find stories like this, in the
                     target language AND in romanized form, e.g. 'hindi kahani', 'moral story'"]
@@ -126,7 +136,23 @@ def make_screenplay(story: str, language: str, parts: str = "auto") -> dict:
     prompt = PROMPT.format(language=language, write=lang["write"], parts_rule=parts_rule(parts),
                            words=lang["words_per_part"], moods=" | ".join(MOODS),
                            emotions=" | ".join(EMOTIONS), story=story.strip())
-    return normalize(generate_json(prompt))
+    return fix_ctas(normalize(generate_json(prompt)), language)
+
+
+_SUBSCRIBE = re.compile(r"subscrib|सब्सक्राइब|सबस्क्राइब|सबस्क्राईब", re.I)
+_LIKE = re.compile(r"like|लाइक|लाईक", re.I)
+_FOLLOW = re.compile(r"follow|फॉलो|फ़ॉलो|फोलो", re.I)
+
+
+def fix_ctas(sp: dict, language: str) -> dict:
+    """YouTube call to action: like + subscribe. Gemini's line is kept only if it says both and not 'follow'."""
+    lang = LANGUAGES[language]
+    of = len(sp["parts"])
+    for p in sp["parts"]:
+        cta = p.get("cta", "")
+        if not cta or _FOLLOW.search(cta) or not (_SUBSCRIBE.search(cta) and _LIKE.search(cta)):
+            p["cta"] = (lang["cta_end"] if p["part"] == of else lang["cta_next"].format(n=p["part"] + 1))
+    return sp
 
 
 def _id(s) -> str:

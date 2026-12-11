@@ -16,7 +16,7 @@ from pathlib import Path
 
 from ytauto.config import DATA_DIR
 from ytauto.story import audio, images, render, seo
-from ytauto.story.screenplay import LANGUAGES, STYLES, load, make_screenplay, word_count
+from ytauto.story.screenplay import LANGUAGES, STYLES, fix_ctas, load, make_screenplay, word_count
 
 
 def slugify(text: str) -> str:
@@ -40,7 +40,7 @@ def run_story(story: str | None, language: str, style: str, parts: str = "auto",
     t0 = time.time()
 
     if screenplay_path:
-        sp = load(screenplay_path)
+        sp = fix_ctas(load(screenplay_path), language)  # older screenplays said "follow"
         print(f"Screenplay loaded from {screenplay_path}")
     else:
         if not story or len(story.strip()) < 80:
