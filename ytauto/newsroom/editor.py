@@ -115,7 +115,7 @@ def pick_topics(n: int, today: str, shorts: list[dict], headlines: list[dict], s
     prompt = PICK_PROMPT.format(n=n, today=today, trending=_fmt_trending(shorts), headlines=_fmt_headlines(headlines),
                                 snapshot=json.dumps(snapshot, ensure_ascii=False),
                                 recent="\n".join(f"- {t}" for t in recent_titles[:20]) or "(none)")
-    topics = generate_json(prompt, temperature=0.6).get("topics") or []
+    topics = generate_json(prompt, temperature=0.6, expect="topics").get("topics") or []
     out = []
     for t in topics[:n]:
         ids = [int(i) for i in t.get("headline_ids") or [] if str(i).isdigit() and 1 <= int(i) <= len(headlines)]
@@ -135,7 +135,7 @@ def write_scripts(today: str, topics: list[dict], keywords: list[str], feedback:
                                  topics="\n\n".join(blocks))
     if feedback:
         prompt += "\n\nIMPORTANT, fix these problems from your previous attempt:\n" + feedback
-    return generate_json(prompt, temperature=0.85).get("videos") or []
+    return generate_json(prompt, temperature=0.85, expect="videos").get("videos") or []
 
 
 # ---------- fact checking ----------

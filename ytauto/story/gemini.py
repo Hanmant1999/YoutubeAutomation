@@ -68,9 +68,23 @@ def _extract_json(text: str):
         raise
 
 
+def _as_object(result, expect: str | None) -> dict:
+    """Models sometimes return a bare list instead of the asked-for {"key": [...]} object."""
+    if isinstance(result, dict):
+        return result
+    if isinstance(result, list):
+        if len(result) == 1 and isinstance(result[0], dict) and (not expect or expect in result[0]):
+            return result[0]  # the object wrapped in a list
+        if expect:
+            return {expect: result}  # the list that belongs under `expect`
+    raise ValueError(f"expected a JSON object, got {type(result).__name__}")
+
+
 def generate_json(prompt: str, temperature: float = 0.9, max_tokens: int = 32768,
-                  video_url: str | None = None) -> dict:
-    """Send one prompt, get parsed JSON back. Tries other models on quota/overload errors.
+                  video_url: str | None = None, expect: str | None = None) -> dict:
+    """Send one prompt, get a parsed JSON object back. Tries other models on quota/overload errors.
+
+    expect: the key whose list the prompt asks for (e.g. "videos"); a bare list reply is put under it.
 
     video_url: a public YouTube link for Gemini to watch along with the prompt. If Gemini can't read it
     (private video, unsupported model) this raises GeminiError at once, so the caller can retry without it.
@@ -110,8 +124,8 @@ def generate_json(prompt: str, temperature: float = 0.9, max_tokens: int = 32768
                 parts = data["candidates"][0]["content"]["parts"]
                 text = "".join(p.get("text", "") for p in parts if not p.get("thought"))
                 print(f"  Gemini model used: {model}")
-                return _extract_json(text)
-            except (KeyError, IndexError, json.JSONDecodeError) as e:
+                return _as_object(_extract_json(text), expect)
+            except (KeyError, IndexError, ValueError) as e:  # JSONDecodeError is a ValueError
                 reason = (data.get("candidates") or [{}])[0].get("finishReason") or data.get("promptFeedback")
                 errors.append(f"{model}: unusable reply ({type(e).__name__}, {reason})")
                 time.sleep(3)
