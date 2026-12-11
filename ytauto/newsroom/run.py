@@ -5,6 +5,7 @@ layout the uploader and the daily run already use.
 """
 import json
 import os
+import re
 import traceback
 from pathlib import Path
 
@@ -123,13 +124,9 @@ def _write_meta(out_dir: Path, v: dict, pack: dict, keywords: list[str], secs: f
     if not any(h in desc for h in hashtags):
         desc += "\n\n" + " ".join(h.replace(" ", "") for h in hashtags)
     title = str(v.get("title") or pack["topic"]).strip()
-    if "#shorts" not in title.lower() and len(title) <= 90:
-        title += " #shorts"
-    query = pack.get("search_query") or ""
-    auto = seo.autocomplete(query, "hi")[:5] if query else []
-    text = " ".join([title, desc, pack["topic"], *[str(b.get("say", "")) for b in v.get("beats", [])]]).lower()
-    relevant = [k for k in keywords if any(w in text for w in k.lower().split() if len(w) > 3)]
-    tags = seo._fit_tags(list(v.get("tags") or []) + auto + BASE_TAGS + relevant[:10])
+    title = re.sub(r"\s*#shorts\b", "", title, flags=re.I).strip() or pack["topic"]  # hashtag lives in the description
+    # Gemini's chosen tags plus the channel basics; raw autocomplete adds tags about other stocks/events.
+    tags = seo._fit_tags(list(v.get("tags") or [])[:12] + BASE_TAGS[:2])
     meta = {
         "title": title[:100],
         "description": f"{desc}\n\n{DISCLAIMER_TEXT}",

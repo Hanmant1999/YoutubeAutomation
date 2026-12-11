@@ -64,13 +64,16 @@ common English finance words in Latin script (Nifty, Sensex, IPO, OFS, Fed, shar
 Never write Hindi words in Latin script (the voice engine needs Devanagari).
 
 WHAT MAKES PEOPLE WATCH TO THE END AND SUBSCRIBE:
-- Beat 1 is the hook (max 12 words): the most surprising fact or a sharp question about the viewer's money.
-  Never start with greetings, "दोस्तों", channel name or "आज हम बात करेंगे".
+- Beat 1 is the hook (max 8 words, viewers swipe within 2 seconds): the most surprising fact or a sharp
+  question about the viewer's money. Never start with greetings, "दोस्तों", channel name or "आज हम बात करेंगे".
+- hook_text (on screen while beat 1 is spoken) must NOT repeat beat 1: e.g. the screen shows the number,
+  the voice asks what it means for the viewer.
 - Tell it like a story: what happened -> why -> what it means for a normal investor -> one smart takeaway.
 - Speak to the viewer ("आपके पैसे", "अगर आपके पास ... है"). Short punchy sentences, max 16 words per beat.
 - Add one "pattern interrupt" in the middle (a surprising comparison or "लेकिन असली बात ये है...").
 - Second-to-last beat: a question that makes people comment (opinion, not yes/no if possible).
-- Last beat: one short line asking to follow for the daily market story; vary the wording per video.
+- Last beat: one short line asking viewers to LIKE the video and SUBSCRIBE to the channel for the daily
+  market story; vary the wording per video. This is YouTube: never say "follow" / "फॉलो".
 - 85 to 110 spoken words per video in total (about 40-50 seconds). 7-11 beats.
 - FACTS: use ONLY facts and numbers that appear in that topic's FACTS block. Never invent numbers, dates,
   names or reasons. If a reason isn't given, say "experts के मुताबिक" only when a headline says so, or skip it.
@@ -80,10 +83,12 @@ WHAT MAKES PEOPLE WATCH TO THE END AND SUBSCRIBE:
 {visuals}
 
 SEO for each video (Hindi audience, mix Devanagari and English keywords people type):
-- title: max 70 characters, curiosity + main keyword (company/event name), end with " #shorts".
-  No ALL CAPS, no lies, no "must watch".
-- description: 2-3 short lines summarising the facts, then a line of 3-5 hashtags.
-- tags: 12-20 tags. Use the most relevant of these phrases people actually search / use today:
+- title: 35-70 characters, conversational, curiosity + main keyword (company/event name) placed
+  naturally. Never "#shorts" in the title, no ALL CAPS, no lies, no "must watch", max 1 emoji.
+- description: 2-3 short lines summarising the facts (line 1 holds the main search phrase), then a line
+  of 3-5 hashtags.
+- tags: 6-12 tags that describe THIS video, most important first. From these phrases people search
+  today, use only the ones that match this video's topic (a tag about another stock/event hurts):
   {keywords}
 - hashtags: 3-5, first is #shorts.
 

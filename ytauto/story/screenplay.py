@@ -69,9 +69,12 @@ Visual descriptions ("look" fields) must always be in English.
 GOALS (viewers must watch every part to the end and want the next one):
 - Split into {parts_rule}. Each part is one Short of about 45-55 seconds, i.e. {words} spoken words
   per part in total (count all beats). Never exceed this.
-- Beat 1 of every part is a HOOK: one gripping line (a question, danger, secret or shocking fact),
-  never a greeting, never "this is the story of".
-- Parts 2+ start right after the hook with a 1-sentence recap by the narrator.
+- Beat 1 of every part is a HOOK: one gripping line of max 8 words (a question, danger, secret or
+  shocking fact), never a greeting, never "this is the story of". Viewers swipe within 2 seconds.
+- "hook_text" (shown on screen while beat 1 is spoken) must NOT repeat beat 1: one shows the stakes,
+  the other asks the question, so the first second carries two reasons to stay.
+- Parts 2+ start right after the hook with a 1-sentence recap by the narrator, written for a
+  stranger who never saw the earlier parts (who + what is at stake), never "last time we saw".
 - Every part except the last ends on a cliffhanger line (unresolved question or danger).
   The last part ends with a satisfying payoff and, if natural, a one-line lesson.
 - Prefer dialogue between characters over narration (at least half the beats should be dialogue).
