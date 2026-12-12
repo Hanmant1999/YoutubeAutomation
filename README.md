@@ -59,13 +59,13 @@ public on upload and the next ones are scheduled 2 hours apart (9:15, 11:15, 1:1
 `daily.publish_gap_hours` in `config/niche.yaml`). The morning run makes 3 videos and the afternoon run 2: both share one day's 10,000 API units (it resets at 1:30 PM IST).
 
 **Timing comes from cron-job.org, not GitHub.** GitHub's own schedule started this repo's runs 14-16 hours
-late, so the workflows have no `schedule:`. Two cron-job.org jobs (time zone Asia/Kolkata) call GitHub's
+late, so the workflows have no `schedule:`. cron-job.org jobs (time zone Asia/Kolkata) call GitHub's
 "Run workflow" API, with a fine-grained GitHub token that has *Actions: Read and write* on this repo:
 
 | Job | When | URL (POST) | Body |
 |---|---|---|---|
 | Daily Shorts | Mon-Fri 09:15 and 16:15 | `https://api.github.com/repos/Hanmant1999/YoutubeAutomation/actions/workflows/daily-shorts.yml/dispatches` | `{"ref":"main","inputs":{"scheduled":"true"}}` |
-| Story uploads | daily 14:15 | `https://api.github.com/repos/Hanmant1999/YoutubeAutomation/actions/workflows/story-uploads.yml/dispatches` | `{"ref":"main"}` |
+| Story uploads (optional, not set up: stories are uploaded by hand) | daily 14:15 | `https://api.github.com/repos/Hanmant1999/YoutubeAutomation/actions/workflows/story-uploads.yml/dispatches` | `{"ref":"main"}` |
 
 Headers: `Accept: application/vnd.github+json`, `Authorization: Bearer <token>`,
 `X-GitHub-Api-Version: 2022-11-28`. A good call returns **204**. With `scheduled` set, Daily Shorts skips itself
@@ -130,11 +130,14 @@ Optional: `POLLINATIONS_TOKEN` (free account at https://enter.pollinations.ai) f
 To change lines, edit `data/stories/<name>/screenplay.json` and re-run with `--screenplay <that file>`
 (the images are reused).
 
-**Upload and schedule:** tick **upload** when running *Story Shorts* (locally: add `--upload`). Part 1 goes
+**Normal way: upload by hand.** Leave **upload** unticked, download the artifact, check the videos, and upload
+them in YouTube Studio with the titles and descriptions from `metadata.md`.
+
+**Optional, automatic upload and schedule:** tick **upload** when running *Story Shorts* (locally: add `--upload`). Part 1 goes
 public right away, the next parts are scheduled at **1 PM and 7 PM IST** (at least 3 hours apart), and all
 parts are added to a playlist named after the series. One run uploads up to 5 parts (an upload costs ~1,600
-of the 10,000 daily API units); the daily **Story uploads** workflow (2:15 PM IST) uploads the rest from the
-build's artifact, kept 30 days. It only continues series whose upload was started, so test builds are never
+of the 10,000 daily API units); the **Story uploads** workflow uploads the rest from the build's artifact,
+kept 30 days (run it by hand, or add its cron-job.org job above to run it daily at 2:15 PM IST). It only continues series whose upload was started, so test builds are never
 published, and it reads what is already on YouTube from the playlist, so nothing is uploaded twice. By hand:
 `uv run ytauto story-upload data/stories/<name>`. The API cannot set *Related video*: set it to the next
 part in YouTube Studio.
