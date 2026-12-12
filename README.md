@@ -53,8 +53,21 @@ Output:
 
 ## Automation: GitHub Actions (runs with your laptop off)
 
-`.github/workflows/daily-shorts.yml` runs `ytauto daily` every weekday at **4:15 PM IST** on GitHub's servers:
-build wrap, gainers, losers, gold and IPO Shorts, then upload each one. No Claude or other AI involved: it's plain Python.
+`.github/workflows/daily-shorts.yml` runs `ytauto daily` every weekday at **9:15 AM IST** on GitHub's servers:
+research the day's market news, build the Shorts, then upload each one.
+
+**Timing comes from cron-job.org, not GitHub.** GitHub's own schedule started this repo's runs 14-16 hours
+late, so the workflows have no `schedule:`. Two cron-job.org jobs (time zone Asia/Kolkata) call GitHub's
+"Run workflow" API, with a fine-grained GitHub token that has *Actions: Read and write* on this repo:
+
+| Job | When | URL (POST) | Body |
+|---|---|---|---|
+| Daily Shorts | Mon-Fri 09:15 | `https://api.github.com/repos/Hanmant1999/YoutubeAutomation/actions/workflows/daily-shorts.yml/dispatches` | `{"ref":"main","inputs":{"scheduled":"true"}}` |
+| Story uploads | daily 14:15 | `https://api.github.com/repos/Hanmant1999/YoutubeAutomation/actions/workflows/story-uploads.yml/dispatches` | `{"ref":"main"}` |
+
+Headers: `Accept: application/vnd.github+json`, `Authorization: Bearer <token>`,
+`X-GitHub-Api-Version: 2022-11-28`. A good call returns **204**. With `scheduled` set, Daily Shorts skips itself
+if today's run already happened, so a repeated call never uploads twice. Every workflow can still be run by hand.
 
 - **Holidays:** a format is skipped (not failed) when its data isn't from today, e.g. NSE holidays or IBJA closed.
 - **No duplicates:** titles already on the channel are skipped, so re-running a day is safe.

@@ -5,10 +5,11 @@ name: Story uploads
 # YouTube is read from the series playlist, so nothing is uploaded twice and test builds are never
 # published. Each run uploads up to 5 parts (~1,600 of 10,000 daily API units each) and schedules them
 # at the next 1 PM / 7 PM IST slots.
+#
+# No GitHub schedule (it starts runs hours late): cron-job.org calls the "Run workflow" API daily at
+# 2:15 PM IST, after the API quota resets (midnight Pacific = 12:30/1:30 PM IST). Safe to run by hand
+# or twice a day: it only uploads parts that are not on YouTube yet.
 on:
-  schedule:
-    # 08:45 UTC = 2:15 PM IST, after the API quota resets (midnight Pacific = 12:30/1:30 PM IST)
-    - cron: "45 08 * * *"
   workflow_dispatch:
     inputs:
       max:

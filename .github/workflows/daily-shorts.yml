@@ -1,12 +1,9 @@
 name: Daily Shorts
 
 on:
-  # Main trigger: an external cron service (cron-job.org) calls the "Run workflow" API at 9:15 AM IST,
-  # Mon-Fri, with inputs {"scheduled": "true"}. That starts within seconds; GitHub's own schedule
-  # below has been starting 14-16 hours late on this repo, so it is only a backup: the guard step
-  # skips it if it is more than 90 minutes late or if today's run already happened.
-  schedule:
-    - cron: "45 03 * * 1-5"   # 03:45 UTC = 9:15 AM IST
+  # No GitHub schedule: it started runs 14-16 hours late on this repo. cron-job.org calls the
+  # "Run workflow" API at 9:15 AM IST, Mon-Fri, with inputs {"scheduled": "true"}; the guard step then
+  # skips the run if today's run already happened. Runs started by hand always run.
   workflow_dispatch:
     inputs:
       scheduled:
@@ -39,23 +36,14 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
-      - name: Skip a late or repeated scheduled run
+      - name: Skip if today's scheduled run already happened
         id: guard
-        if: github.event_name == 'schedule' || inputs.scheduled
+        if: inputs.scheduled
         env:
           GH_TOKEN: ${{ github.token }}
-          EVENT: ${{ github.event_name }}
         run: |
-          now=$(date -u +%s)
           # midnight IST today, in UTC (India has no daylight saving time)
           day_start=$(date -u -d "@$(TZ=IST-5:30 date -d "today 00:00" +%s)" +%Y-%m-%dT%H:%M:%SZ)
-          due=$(TZ=IST-5:30 date -d "today 09:15" +%s)
-          late=$(( (now - due) / 60 ))
-          echo "Started ${late} min after 9:15 AM IST ($EVENT)."
-          if [ "$EVENT" = "schedule" ] && { [ "$late" -gt 90 ] || [ "$late" -lt -30 ]; }; then
-            echo "::warning::GitHub started this scheduled run ${late} min late: skipped (videos at the wrong time do more harm than good)."
-            echo "skip=true" >> "$GITHUB_OUTPUT"; exit 0
-          fi
           # other runs since midnight IST that succeeded or are still running (failed ones may be retried)
           others=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow daily-shorts.yml --limit 20 \
                      --json databaseId,createdAt,status,conclusion \
