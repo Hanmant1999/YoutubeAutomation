@@ -127,9 +127,11 @@ def _write_meta(out_dir: Path, v: dict, pack: dict, keywords: list[str], secs: f
     title = re.sub(r"\s*#shorts\b", "", title, flags=re.I).strip() or pack["topic"]  # hashtag lives in the description
     # Gemini's chosen tags plus the channel basics; raw autocomplete adds tags about other stocks/events.
     tags = seo._fit_tags(list(v.get("tags") or [])[:12] + BASE_TAGS[:2])
+    credits = v.get("_credits") or []  # free licenses ask for this credit line
+    photo_line = ("\n\nPhotos: " + "; ".join(credits)) if credits else ""
     meta = {
         "title": title[:100],
-        "description": f"{desc}\n\n{DISCLAIMER_TEXT}",
+        "description": f"{desc}\n\n{DISCLAIMER_TEXT}{photo_line}",
         "tags": tags,
         "category_id": "25",                  # News & Politics
         "made_for_kids": False,

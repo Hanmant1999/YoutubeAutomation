@@ -82,6 +82,14 @@ WHAT MAKES PEOPLE WATCH TO THE END AND SUBSCRIBE:
 
 {visuals}
 
+COVER (beat 1 is shown as a thumbnail: a real photo of the person + the logo + the number):
+- person: only someone who really leads/represents this company or event and is named in the FACTS or is
+  its well-known head (e.g. Nvidia -> "Jensen Huang", Reliance -> "Mukesh Ambani", RBI -> "Sanjay
+  Malhotra"). Use the exact English Wikipedia article title. If unsure, use "".
+- company: exact English Wikipedia article title (e.g. "Nvidia", "HDFC Bank", "Reserve Bank of India").
+  For a general market topic use "" for both.
+- value: copy one number from the FACTS exactly (it is fact-checked like the script).
+
 SEO for each video (Hindi audience, mix Devanagari and English keywords people type):
 - title: 35-70 characters, conversational, curiosity + main keyword (company/event name) placed
   naturally. Never "#shorts" in the title, no ALL CAPS, no lies, no "must watch", max 1 emoji.
@@ -97,6 +105,11 @@ TOPICS AND THEIR FACTS:
 
 Return ONLY JSON:
 {{"videos":[{{"topic_index":0,"hook_text":"on-screen hook, max 5 words, Hindi/Hinglish",
+  "cover":{{"person":"exact English Wikipedia title of the ONE best-known person in this news (CEO, founder,
+             chairman, minister, RBI governor) or \"\"","company":"exact English Wikipedia title of the
+             company / bank / institution, or \"\"","name":"short display name, e.g. NVIDIA, Reliance",
+             "value":"the single most striking number from the FACTS, e.g. -8.2% or ₹4,279 करोड़",
+             "tone":"up|down|neutral"}},
   "chip":"2-3 word English topic label, e.g. FED RATE HIKE",
   "beats":[{{"say":"spoken line","visual":{{...}},"fx":"none|punch|shake|flash_up|flash_down"}}],
   "title":"...","description":"...","tags":["..."],"hashtags":["#shorts","..."],
@@ -189,4 +202,7 @@ def script_text(video: dict) -> str:
         v = b.get("visual") or {}
         parts += [str(v.get("value", "")), str(v.get("text", ""))]
         parts += [str(it.get("value", "")) for it in v.get("items", []) if isinstance(it, dict)]
+    cover = video.get("cover")
+    if isinstance(cover, dict):  # the cover's number is checked like the script's
+        parts.append(str(cover.get("value", "")))
     return " ".join(parts)

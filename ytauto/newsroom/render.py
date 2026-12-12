@@ -289,6 +289,95 @@ class IllustrationVisual(Visual):
         img.paste(self.base.crop((dx, dy, dx + w, dy + h)), (CARD[0], CARD[1]), self.mask)
 
 
+class CoverVisual(Visual):
+    """Beat 1 as a thumbnail: a real photo of the person in the news, the company logo and the key number.
+
+    Pictures come only from Wikimedia Commons (freely licensed, credited in the description). Without a
+    free photo the logo is shown large; without a free logo, the company name is written instead.
+    """
+    animated_until = 0.45
+    fx_ok = False
+
+    def __init__(self, spec, beat, photo: dict | None, logo: dict | None):
+        super().__init__(spec, beat)
+        self.credits = [x["credit"] for x in (photo, logo) if x]
+        self.tone = {"up": GREEN, "down": RED}.get(spec.get("tone"), AMBER)
+        self.photo = self.logo = None
+        if photo:
+            img = Image.open(photo["path"]).convert("RGB")
+            side = min(img.width, img.height)
+            top = int(img.height * 0.06) if img.height > img.width * 1.1 else (img.height - side) // 2
+            top = min(top, img.height - side)
+            d = 470
+            self.photo = img.crop(((img.width - side) // 2, top, (img.width + side) // 2, top + side)).resize(
+                (d, d), Image.LANCZOS)
+            self.mask = Image.new("L", (d, d), 0)
+            ImageDraw.Draw(self.mask).ellipse((0, 0, d - 1, d - 1), fill=255)
+        if logo:
+            lg = Image.open(logo["path"]).convert("RGBA")
+            box = (520, 120) if self.photo else (720, 260)
+            lg.thumbnail(box, Image.LANCZOS)
+            self.logo = lg
+        # layout: photo circle on top with the logo badge overlapping its bottom, number below
+        self.cy = 600 if self.photo else 640
+        self.badge_y = (self.cy + 235 - 40) if self.photo else self.cy - 40
+        self.value_y = 1040 if self.photo else 960
+
+    def draw(self, img, t):
+        d = ImageDraw.Draw(img, "RGBA")
+        k = _ease(t / 0.4)
+        if self.photo is not None:
+            r = 235
+            ring = r + 16
+            d.ellipse((540 - ring, self.cy - ring, 540 + ring, self.cy + ring), fill=(*self.tone, 255))
+            ph = self.photo
+            if k < 1:  # pop in
+                s = int(ph.width * (0.85 + 0.15 * k))
+                ph, mask = ph.resize((s, s)), self.mask.resize((s, s))
+            else:
+                mask = self.mask
+            img.paste(ph, (540 - ph.width // 2, self.cy - ph.height // 2), mask)
+        if self.logo is not None:
+            lw, lh = self.logo.size
+            pad = 28
+            y0 = self.badge_y - (0 if self.photo else lh // 2)
+            d.rounded_rectangle((540 - lw // 2 - pad, y0 - pad // 2, 540 + lw // 2 + pad, y0 + lh + pad // 2),
+                                radius=26, fill=(255, 255, 255, int(255 * k)), outline=(*self.tone, 255), width=4)
+            img.paste(self.logo, (540 - lw // 2, y0), self.logo)
+
+    def ass(self, start, end):
+        out = []
+        if self.logo is None and self.spec.get("name"):
+            y = self.cy + 235 + 16 + 62 if self.photo is not None else self.cy  # below the photo ring
+            out.append(f"Dialogue: 3,{_t(start)},{_t(end)},Big,,0,0,0,,{{\\pos(540,{y})\\fad(120,0)}}"
+                       f"{_clean(self.spec['name'])[:24]}")
+        val = _clean(self.spec.get("value", ""))[:20]
+        if val:
+            col = _ass_color(self.tone)
+            arrow = {"up": "▲ ", "down": "▼ "}.get(self.spec.get("tone"), "")
+            out.append(f"Dialogue: 3,{_t(start + 0.1)},{_t(end)},Num,,0,0,0,,{{\\pos(540,{self.value_y})\\1c{col}"
+                       f"\\fscx30\\fscy30\\t(0,200,\\fscx112\\fscy112)\\t(200,300,\\fscx100\\fscy100)}}{arrow}{val}")
+        return out
+
+
+def cover_visual(spec: dict | None, beat: Beat) -> CoverVisual | None:
+    """The opening cover, or None when there is no free photo and no free logo (normal beat-1 visual)."""
+    if not isinstance(spec, dict):
+        return None
+    from ytauto.assets.wiki import commons_image
+    photo = commons_image(str(spec.get("person") or ""), "photo")
+    logo = commons_image(str(spec.get("company") or ""), "logo")
+    if not photo and not logo:
+        return None
+    return CoverVisual(spec, beat, photo, logo)
+
+
+def save_cover(mp4: Path, at: float) -> None:
+    """Thumbnail = a frame of the finished video (with its burned-in hook text and number)."""
+    subprocess.run([ffmpeg_exe(), "-y", "-hide_banner", "-loglevel", "error", "-ss", f"{at:.2f}", "-i", str(mp4),
+                    "-frames:v", "1", "-q:v", "3", str(mp4.with_suffix(".cover.jpg"))], check=False)
+
+
 def _cover(img: Image.Image, w: int, h: int) -> Image.Image:
     s = max(w / img.width, h / img.height)
     img = img.resize((math.ceil(img.width * s), math.ceil(img.height * s)), Image.LANCZOS)
@@ -463,6 +552,12 @@ def render_video(script: dict, fact_pack: dict, snapshot: dict, handle: str, out
 
     headlines = {int(k): v for k, v in fact_pack.get("headline_map", {}).items()}
     visuals = [make_visual(b, headlines, snapshot, fact_pack.get("charts", [])) for b in beats]
+    cover = cover_visual(script.get("cover"), beats[0])
+    script["_credits"] = []
+    if cover:
+        visuals[0] = cover
+        script["_credits"] = cover.credits
+        print(f"  cover: {', '.join(x for x in (script['cover'].get('person'), script['cover'].get('company')) if x)}")
 
     # audio
     voice = np.zeros(int(total * audio.SR) + audio.SR, dtype=np.float32)
@@ -569,12 +664,11 @@ def render_video(script: dict, fact_pack: dict, snapshot: dict, handle: str, out
 
             d = ImageDraw.Draw(frame)
             d.rectangle((0, 0, int(W * t / total), 9), fill=AMBER)  # progress bar
-            if f == int(FPS * 0.8):
-                frame.save(out_mp4.with_suffix(".cover.jpg"), quality=88)
             proc.stdin.write(frame.tobytes())
     finally:
         proc.stdin.close()
         rc = proc.wait()
     if rc != 0:
         raise RuntimeError(f"ffmpeg failed with exit code {rc}")
+    save_cover(out_mp4, min(1.2, max(beats[0].end - 0.15, 0.3)))
     return total

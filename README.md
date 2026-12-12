@@ -74,6 +74,12 @@ if another run started in the last 3 hours, so a repeated call never uploads twi
 - **Holidays:** a format is skipped (not failed) when its data isn't from today, e.g. NSE holidays or IBJA closed.
 - **No duplicates:** titles already on the channel are skipped, so re-running a day is safe.
 - **One failure never blocks the rest.** The run is marked ❌ (GitHub emails you) only if something actually failed.
+- **Cover frame:** the first beat shows a real photo of the person in the news (e.g. Jensen Huang for
+  Nvidia), the company logo and the key number. Shorts have no thumbnail in the feed, so this opening frame
+  is the thumbnail. Pictures come only from Wikimedia Commons via Wikidata (free licenses; NC/ND and
+  fair-use files are refused) and are credited in the description. No free photo: logo only; no free logo:
+  the company name. Real people are never AI-generated. Story parts open on a close-up of a character with
+  the hook text; `partNN.cover.jpg` / `short.cover.jpg` is that frame.
 - **Results:** each run page shows a summary table with links, plus the videos as a downloadable artifact (kept 7 days).
 - **Manual run:** Actions → Daily Shorts → *Run workflow* (choose formats, untick *upload* for a dry run).
 - **Cost:** ~10-15 min per run, ~300 of the 2,000 free private-repo minutes a month.

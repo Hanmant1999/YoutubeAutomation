@@ -163,13 +163,18 @@ def _ease(x: float) -> float:
     return x * x * (3 - 2 * x)
 
 
-def _camera_target(b: Beat, placed: list[Placed]) -> tuple[float, float, float]:
-    if b.camera == "close" and not b.cta:
+def _camera_target(b: Beat, placed: list[Placed], opening: bool = False) -> tuple[float, float, float]:
+    """opening=True: the first beat is always a close-up (speaker, else the first character), because the
+    first frame is what viewers judge in the feed and what YouTube shows as the cover."""
+    if (b.camera == "close" or opening) and not b.cta:
         p = next((p for p in placed if p.cid == b.speaker), None)
+        if p is None and opening and placed:
+            p = placed[0]
         if p:
-            z = 1.38
+            z = 1.65 if opening else 1.38  # the opening is tighter: a face reads as a thumbnail
             hv = H / z
-            cy = p.head_y - 0.10 * hv + hv / 2
+            # head at 10% from the top; in the opening at 24%, below the on-screen hook text
+            cy = p.head_y - (0.24 if opening else 0.10) * hv + hv / 2
             return z, p.slot_x, cy
     return 1.0, W / 2, H / 2
 
@@ -342,7 +347,6 @@ def render_part(part: dict, sp: dict, n: int, of: int, language: str, cast: dict
     bi = 0
     prev_cam = (1.0, W / 2, H / 2)
     cam_from, cam_to, cam_t0 = prev_cam, prev_cam, 0.0
-    cover_saved = False
     try:
         for f in range(frames):
             t = f / FPS
@@ -357,7 +361,7 @@ def render_part(part: dict, sp: dict, n: int, of: int, language: str, cast: dict
                     cam_to = new
                 cam_t0 = t
             if f == 0:
-                cam_from = cam_to = _camera_target(beats[0], scenes[beats[0].scene])
+                cam_from = cam_to = _camera_target(beats[0], scenes[beats[0].scene], opening=True)
             b = beats[bi]
             placed = scenes[b.scene]
             loc = part["scenes"][b.scene]["location"]
@@ -403,15 +407,16 @@ def render_part(part: dict, sp: dict, n: int, of: int, language: str, cast: dict
             k = min(fade_in, fade_out)
             if k < 1:
                 frame = Image.eval(frame, lambda v, k=k: int(v * k))
-            if not cover_saved and t >= min(1.0, total / 2):
-                frame.save(out_mp4.with_suffix(".cover.jpg"), quality=88)
-                cover_saved = True
             proc.stdin.write(frame.tobytes())
     finally:
         proc.stdin.close()
         rc = proc.wait()
     if rc != 0:
         raise RuntimeError(f"ffmpeg failed with exit code {rc}")
+    # cover = a frame of the finished video: close-up + hook text + "Part n/N" badge, all burned in
+    subprocess.run([ffmpeg_exe(), "-y", "-hide_banner", "-loglevel", "error", "-ss",
+                    f"{min(1.0, max(beats[0].end - 0.2, 0.3)):.2f}", "-i", str(out_mp4), "-frames:v", "1",
+                    "-q:v", "3", str(out_mp4.with_suffix(".cover.jpg"))], check=False)
     return {"part": n, "seconds": round(total, 1), "beats": len(beats), "file": out_mp4.name}
 
 
