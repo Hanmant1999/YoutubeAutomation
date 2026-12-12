@@ -18,8 +18,10 @@ daily:
   count_afternoon: 2    # runs from 12:00 IST
   # Used to fill the day if the newsroom makes fewer than `count` videos, in this order.
   fallback_formats: [gold, wrap, gainers, losers, ipo]
-  # Optional: make video 1..5 go public at these IST times instead of right away (slots already past
-  # publish immediately), e.g. ["10:00", "12:00", "14:00", "17:30", "20:00"]. Empty = publish on upload.
+  # Release within a run: the first video goes public on upload, each next one is scheduled this many
+  # hours after the one before (9:15 run: 9:15, 11:15, 1:15 PM; 4:15 run: 4:15, 6:15 PM). 0 = all at once.
+  publish_gap_hours: 2
+  # Optional instead: fixed IST times for video 1..n of a run, e.g. ["10:00", "12:00"] (overrides the gap).
   publish_slots_ist: []
 
 research:

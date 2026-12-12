@@ -10,11 +10,11 @@ One video failing never stops the others. Exit code is 1 only if something actua
 import json
 import os
 import traceback
-from datetime import timedelta, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from ytauto.config import load_niche
-from ytauto.runtime import now_ist
+from ytauto.runtime import IST, now_ist
 from ytauto.shorts.common import Skip
 
 
@@ -40,6 +40,15 @@ def _publish_time(slot: str | None) -> str | None:
     return when.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+def _after_gap(first_public: datetime | None, released: int, gap_hours: float) -> str | None:
+    """None (public now) for the run's first video, else `released` gaps after the first one went public."""
+    if first_public is None or gap_hours <= 0:
+        return None
+    when = first_public + timedelta(hours=gap_hours * released)
+    when = when.replace(second=0, microsecond=0)
+    return when.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
 def run_daily(formats: list[str] | None = None, upload_videos: bool = True, privacy: str | None = None,
               only_today: bool = True, count: int | None = None) -> int:
     cfg = load_niche()
@@ -51,6 +60,7 @@ def run_daily(formats: list[str] | None = None, upload_videos: bool = True, priv
     fallback = daily_cfg.get("fallback_formats") or daily_cfg.get("formats") or ["gold", "wrap", "gainers", "losers", "ipo"]
     formats = formats or fallback
     slots = daily_cfg.get("publish_slots_ist") or []
+    gap = float(daily_cfg.get("publish_gap_hours", 0) or 0)
     privacy = privacy or cfg["channel"].get("upload_privacy", "private")
     builders = _builders()
     unknown = [f for f in formats if f not in builders]
@@ -94,16 +104,28 @@ def run_daily(formats: list[str] | None = None, upload_videos: bool = True, priv
             traceback.print_exc()
             results.append((fmt, "❌ build failed", f"{type(e).__name__}: {e}"))
 
+    first_public: datetime | None = None   # when this run's first video went public
+    released = 0
     for k, (label, mp4) in enumerate(built):
         if not upload_videos:
             results.append((label, "✅ built", str(mp4)))
             continue
         try:
-            publish_at = _publish_time(slots[k] if k < len(slots) else None)
+            if slots:
+                publish_at = _publish_time(slots[k] if k < len(slots) else None)
+            else:
+                publish_at = _after_gap(first_public, released, gap)
             vid = upload(mp4.parent, privacy=privacy, publish_at=publish_at, existing_titles=existing)
             meta = json.loads((mp4.parent / "metadata.json").read_text(encoding="utf-8"))
             if vid:
-                when = f" (goes public {slots[k]} IST)" if publish_at else ""
+                if first_public is None:
+                    first_public = now_ist()
+                released += 1
+                if publish_at:
+                    at = datetime.fromisoformat(publish_at.replace("Z", "+00:00")).astimezone(IST)
+                    when = f" (goes public {at:%H:%M} IST)"
+                else:
+                    when = " (public now)"
                 results.append((label, "✅ uploaded", meta["youtube"]["url"] + when))
                 existing.add(meta["title"])
             else:

@@ -54,8 +54,9 @@ Output:
 ## Automation: GitHub Actions (runs with your laptop off)
 
 `.github/workflows/daily-shorts.yml` runs `ytauto daily` every weekday at **9:15 AM and 4:15 PM IST** on
-GitHub's servers: research the day's market news, build the Shorts, then upload each one. The morning run
-makes 3 videos and the afternoon run 2: both share one day's 10,000 API units (it resets at 1:30 PM IST).
+GitHub's servers: research the day's market news, build the Shorts, then upload each one. In each run the first video goes
+public on upload and the next ones are scheduled 2 hours apart (9:15, 11:15, 1:15 PM; 4:15, 6:15 PM;
+`daily.publish_gap_hours` in `config/niche.yaml`). The morning run makes 3 videos and the afternoon run 2: both share one day's 10,000 API units (it resets at 1:30 PM IST).
 
 **Timing comes from cron-job.org, not GitHub.** GitHub's own schedule started this repo's runs 14-16 hours
 late, so the workflows have no `schedule:`. Two cron-job.org jobs (time zone Asia/Kolkata) call GitHub's
