@@ -62,10 +62,17 @@ def main() -> None:
     st.add_argument("--only", help="render only these parts, e.g. 1 or 1,3")
     st.add_argument("--upload", action="store_true",
                     help="then upload to the story channel: part 1 public now, the rest scheduled (see story-upload)")
+    st.add_argument("--now", type=int, help="then upload: this many parts go public right away (e.g. 1)")
+    st.add_argument("--schedule", help="then upload: this many more parts, scheduled (a number, or 'all')")
+    st.add_argument("--gap-hours", type=float, default=2, help="hours between scheduled parts (with --now/--schedule)")
 
     su = sub.add_parser("story-upload", help="upload/schedule the next parts of built stories (continues where it stopped)")
     su.add_argument("folders", nargs="+", help="e.g. data/stories/the-note-in-the-tiffin")
-    su.add_argument("--max", type=int, default=5, help="max uploads this run (each ~1,600 of 10,000 daily units)")
+    su.add_argument("--max", default="5", help="max uploads this run, or 'all' (each ~1,600 of 10,000 daily units)")
+    su.add_argument("--parts", help="only these parts, e.g. 4-8 or 4,6,7 (default: every part not on YouTube yet)")
+    su.add_argument("--now", type=int, help="this many of the uploads go public right away, the rest are scheduled "
+                                            "(default: part 1 public, later parts at --slots)")
+    su.add_argument("--gap-hours", type=float, help="schedule parts this many hours apart instead of at --slots")
     su.add_argument("--slots", default="13:00,19:00", help="IST publish times for parts after the first")
     su.add_argument("--schedule-first", action="store_true", help="schedule part 1 too, instead of publishing it now")
     su.add_argument("--continue-only", action="store_true",
@@ -129,15 +136,32 @@ def main() -> None:
         out = run_story(story, args.language, args.style, args.parts,
                         screenplay_path=Path(args.screenplay) if args.screenplay else None, name=args.name,
                         only_parts=only)
-        if args.upload:
+        if args.now is not None or args.schedule is not None:
+            from ytauto.story.publish import run_uploads
+            now = args.now or 0
+            more = 10_000 if str(args.schedule).lower() in ("all", "all remaining") else int(args.schedule or 0)
+            if now + more > 0:
+                sys.exit(run_uploads([out], now + more, public_now=now, gap_hours=args.gap_hours))
+        elif args.upload:
             from ytauto.story.publish import run_uploads
             sys.exit(run_uploads([out]))
     elif args.cmd == "story-upload":
         from pathlib import Path
         from ytauto.story.publish import run_uploads
         slots = [x.strip() for x in args.slots.split(",") if x.strip()]
-        sys.exit(run_uploads([Path(f) for f in args.folders], args.max, slots, first_now=not args.schedule_first,
-                             start=not args.continue_only))
+        wanted = None
+        if args.parts:
+            wanted = set()
+            for chunk in args.parts.replace(" ", "").split(","):
+                a, dash, b = chunk.partition("-")   # "4-8", "4-" (4 to the end) or "4"
+                if not a:
+                    continue
+                last = int(b) if b else (999 if dash else int(a))
+                wanted |= set(range(int(a), last + 1))
+        mx = 10_000 if args.max.lower() == "all" else int(args.max)
+        sys.exit(run_uploads([Path(f) for f in args.folders], mx, slots, first_now=not args.schedule_first,
+                             start=not args.continue_only, parts_wanted=wanted, public_now=args.now,
+                             gap_hours=args.gap_hours))
     elif args.cmd == "upload":
         from pathlib import Path
         from ytauto.publish.uploader import ensure_right_channel, upload

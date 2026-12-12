@@ -136,17 +136,28 @@ Optional: `POLLINATIONS_TOKEN` (free account at https://enter.pollinations.ai) f
 To change lines, edit `data/stories/<name>/screenplay.json` and re-run with `--screenplay <that file>`
 (the images are reused).
 
-**Normal way: upload by hand.** Leave **upload** unticked, download the artifact, check the videos, and upload
+**Normal way: upload by hand.** Leave **public now** and **schedule** at 0, download the artifact, check the videos, and upload
 them in YouTube Studio with the titles and descriptions from `metadata.md`.
 
-**Optional, automatic upload and schedule:** tick **upload** when running *Story Shorts* (locally: add `--upload`). Part 1 goes
-public right away, the next parts are scheduled at **1 PM and 7 PM IST** (at least 3 hours apart), and all
-parts are added to a playlist named after the series. One run uploads up to 5 parts (an upload costs ~1,600
-of the 10,000 daily API units); the **Story uploads** workflow uploads the rest from the build's artifact,
-kept 30 days (run it by hand, or add its cron-job.org job above to run it daily at 2:15 PM IST). It only continues series whose upload was started, so test builds are never
-published, and it reads what is already on YouTube from the playlist, so nothing is uploaded twice. By hand:
-`uv run ytauto story-upload data/stories/<name>`. The API cannot set *Related video*: set it to the next
-part in YouTube Studio.
+**Optional, upload and schedule from the build run:** when running *Story Shorts*, choose **public now**
+(how many parts go public right away), **schedule** (how many more parts to schedule, or *all remaining*)
+and **gap hours** (default 2: the scheduled parts go out 2 hours apart, after the last part released).
+Leave both at 0 to only build. All uploaded parts are added to a playlist named after the series.
+Locally: `--now 1 --schedule all --gap-hours 2`. An upload costs ~1,600 of the 10,000 daily API units, so
+about 6 parts fit in a day; parts that don't fit are listed on the run page.
+
+**Story upload from build** (Actions → *Story upload from build* → *Run workflow*) uploads parts of a build
+you already have: give the **build** name as you downloaded it (`story-shorts-12.zip`, `story-shorts-12` or
+`12`), the parts **from** / **to** (blank *to* = the last part), how many of them go **public now** (the
+first ones) and the **gap hours** for the rest. Example: build 12, from 4 to 8, public now 1, gap 2 → part 4
+public now, parts 5-8 at +2 h, +4 h, +6 h, +8 h. Parts already on the channel (in the series playlist, or
+uploaded by hand with the title from `metadata.md`) are skipped, so a re-run never uploads twice. Builds
+are kept 30 days. Locally: `uv run ytauto story-upload data/stories/<name> --parts 4-8 --now 1 --gap-hours 2 --max all`.
+
+The **Story uploads** workflow (optional, daily) continues series whose upload was started, at the
+**1 PM and 7 PM IST** slots, up to 5 parts a run; it never publishes a build that was never uploaded, and
+reads what is already on YouTube from the playlist. Run it by hand, or add its cron-job.org job above to run
+it daily at 2:15 PM IST. The API cannot set *Related video*: set it to the next part in YouTube Studio.
 
 **Own quota for the story channel:** create a separate Google Cloud project, enable *YouTube Data API v3*,
 create an *OAuth client ID* (type: Desktop app) and save its JSON in the project folder as

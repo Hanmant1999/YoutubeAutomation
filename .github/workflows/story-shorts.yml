@@ -2,7 +2,8 @@ name: Story Shorts
 
 # Manual only: Actions > Story Shorts > Run workflow.
 # Builds every part of a story as a ready-to-upload Short plus SEO metadata, and keeps them as a
-# downloadable artifact. Nothing is uploaded to YouTube.
+# downloadable artifact. Optionally uploads some parts: "public now" go public at once, "schedule" more
+# are scheduled "gap hours" apart. Upload any other parts later with "Story upload from build".
 on:
   workflow_dispatch:
     inputs:
@@ -33,10 +34,21 @@ on:
         description: "Optional short name for the output folder"
         required: false
         default: ""
-      upload:
-        description: "Upload to the story channel: part 1 public now, the rest scheduled at 1 PM / 7 PM IST (the daily Story uploads run continues past 5 parts)"
-        type: boolean
-        default: false
+      public_now:
+        description: "Upload: how many parts go PUBLIC right away (0 + schedule 0 = don't upload, just build)"
+        type: choice
+        options: ["0", "1", "2", "3", "4", "5"]
+        default: "0"
+      schedule:
+        description: "Upload: how many more parts to SCHEDULE after those (~6 uploads fit in a day's API quota)"
+        type: choice
+        options: ["0", "1", "2", "3", "4", "5", "all remaining"]
+        default: "0"
+      gap_hours:
+        description: "Hours between scheduled parts"
+        type: choice
+        options: ["1", "2", "3", "4", "6", "12", "24"]
+        default: "2"
 
 concurrency:
   group: story-shorts-${{ github.run_id }}
@@ -84,7 +96,9 @@ jobs:
           IN_STYLE: ${{ inputs.art_style }}
           IN_PARTS: ${{ inputs.parts }}
           IN_NAME: ${{ inputs.name }}
-          IN_UPLOAD: ${{ inputs.upload }}
+          IN_NOW: ${{ inputs.public_now }}
+          IN_SCHEDULE: ${{ inputs.schedule }}
+          IN_GAP: ${{ inputs.gap_hours }}
           YT_STORY_TOKEN_JSON: ${{ secrets.YT_STORY_TOKEN_JSON }}
           PYTHONIOENCODING: utf-8
           PYTHONUNBUFFERED: "1"
@@ -110,9 +124,10 @@ jobs:
           fi
           args=(--file "$story" --language "$IN_LANGUAGE" --style "$IN_STYLE" --parts "$IN_PARTS")
           if [ -n "$IN_NAME" ]; then args+=(--name "$IN_NAME"); fi
-          if [ "$IN_UPLOAD" = "true" ]; then
+          if [ "$IN_NOW" != "0" ] || [ "$IN_SCHEDULE" != "0" ]; then
             [ -n "$YT_STORY_TOKEN_JSON" ] || { echo "::error::Secret YT_STORY_TOKEN_JSON is not set"; exit 1; }
-            args+=(--upload)
+            sched="$IN_SCHEDULE"; [ "$sched" = "all remaining" ] && sched=all
+            args+=(--now "$IN_NOW" --schedule "$sched" --gap-hours "$IN_GAP")
           fi
           uv run ytauto story "${args[@]}"
 
