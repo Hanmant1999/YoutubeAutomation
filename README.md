@@ -53,8 +53,9 @@ Output:
 
 ## Automation: GitHub Actions (runs with your laptop off)
 
-`.github/workflows/daily-shorts.yml` runs `ytauto daily` every weekday at **9:15 AM IST** on GitHub's servers:
-research the day's market news, build the Shorts, then upload each one.
+`.github/workflows/daily-shorts.yml` runs `ytauto daily` every weekday at **9:15 AM and 4:15 PM IST** on
+GitHub's servers: research the day's market news, build the Shorts, then upload each one. The morning run
+makes 3 videos and the afternoon run 2: both share one day's 10,000 API units (it resets at 1:30 PM IST).
 
 **Timing comes from cron-job.org, not GitHub.** GitHub's own schedule started this repo's runs 14-16 hours
 late, so the workflows have no `schedule:`. Two cron-job.org jobs (time zone Asia/Kolkata) call GitHub's
@@ -62,12 +63,12 @@ late, so the workflows have no `schedule:`. Two cron-job.org jobs (time zone Asi
 
 | Job | When | URL (POST) | Body |
 |---|---|---|---|
-| Daily Shorts | Mon-Fri 09:15 | `https://api.github.com/repos/Hanmant1999/YoutubeAutomation/actions/workflows/daily-shorts.yml/dispatches` | `{"ref":"main","inputs":{"scheduled":"true"}}` |
+| Daily Shorts | Mon-Fri 09:15 and 16:15 | `https://api.github.com/repos/Hanmant1999/YoutubeAutomation/actions/workflows/daily-shorts.yml/dispatches` | `{"ref":"main","inputs":{"scheduled":"true"}}` |
 | Story uploads | daily 14:15 | `https://api.github.com/repos/Hanmant1999/YoutubeAutomation/actions/workflows/story-uploads.yml/dispatches` | `{"ref":"main"}` |
 
 Headers: `Accept: application/vnd.github+json`, `Authorization: Bearer <token>`,
 `X-GitHub-Api-Version: 2022-11-28`. A good call returns **204**. With `scheduled` set, Daily Shorts skips itself
-if today's run already happened, so a repeated call never uploads twice. Every workflow can still be run by hand.
+if another run started in the last 3 hours, so a repeated call never uploads twice. Every workflow can still be run by hand.
 
 - **Holidays:** a format is skipped (not failed) when its data isn't from today, e.g. NSE holidays or IBJA closed.
 - **No duplicates:** titles already on the channel are skipped, so re-running a day is safe.
@@ -161,8 +162,8 @@ story channel in Google's account list, then paste the whole `token-story.json` 
 `YT_STORY_TOKEN_JSON`. (To edit Finance Talk videos, run `uv run ytauto login finance` and update the
 `YT_TOKEN_JSON` secret with the new `token.json`: the old sign-in can upload but not edit.)
 
-**Quota:** ~152 units per video in *full* research, ~51 in *light*. The daily Finance Talk run uses
-~8,600 of the 10,000, so on the same Google Cloud project that is ~9 videos/day (full) or ~27 (light).
+**Quota:** ~152 units per video in *full* research, ~51 in *light*. The two daily Finance Talk runs use
+~9,200 of the 10,000, so on the same Google Cloud project that is ~9 videos/day (full) or ~27 (light).
 
 ## How topics are scored
 

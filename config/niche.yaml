@@ -11,8 +11,11 @@ daily:
   # newsroom: research today's buzz (trending Shorts, news, market data) and let Gemini pick topics and
   #           write fact-checked scripts. classic: only the fixed data formats below.
   mode: newsroom
-  # Each upload costs ~1,600 of the 10,000 free daily API units (research uses ~600), so 5 is the ceiling.
-  count: 5
+  # Two runs a day (cron-job.org: 9:15 AM and 4:15 PM IST). The 10,000 free API units reset at 1:30 PM IST
+  # (midnight Pacific), so each quota day holds one afternoon run + the next morning run. Each run uses
+  # ~600 for research + ~1,600 per upload: 3 + 2 uploads = ~9,200 units. More would fail mid-upload.
+  count_morning: 3      # runs before 12:00 IST
+  count_afternoon: 2    # runs from 12:00 IST
   # Used to fill the day if the newsroom makes fewer than `count` videos, in this order.
   fallback_formats: [gold, wrap, gainers, losers, ipo]
   # Optional: make video 1..5 go public at these IST times instead of right away (slots already past

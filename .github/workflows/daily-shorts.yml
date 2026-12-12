@@ -2,14 +2,19 @@ name: Daily Shorts
 
 on:
   # No GitHub schedule: it started runs 14-16 hours late on this repo. cron-job.org calls the
-  # "Run workflow" API at 9:15 AM IST, Mon-Fri, with inputs {"scheduled": "true"}; the guard step then
-  # skips the run if today's run already happened. Runs started by hand always run.
+  # "Run workflow" API at 9:15 AM and 4:15 PM IST, Mon-Fri, with inputs {"scheduled": "true"}; the guard
+  # step skips a call if another run started in the last 3 hours. Runs started by hand always run.
+  # Videos per run: 3 in the morning, 2 in the afternoon (config/niche.yaml, API quota).
   workflow_dispatch:
     inputs:
       scheduled:
-        description: "Set by the external cron trigger: skip if today's run already happened (leave false when running by hand)"
+        description: "Set by the external cron trigger: skip if another run started in the last 3 hours (leave false when running by hand)"
         type: boolean
         default: false
+      count:
+        description: "Videos this run (blank = 3 before noon IST, 2 after; each upload ~1,600 of 10,000 daily API units)"
+        required: false
+        default: ""
       formats:
         description: "Blank = research-driven newsroom videos (normal). Or a comma list of classic formats: wrap,gainers,losers,gold,ipo"
         required: false
@@ -36,21 +41,21 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
-      - name: Skip if today's scheduled run already happened
+      - name: Skip if this slot's run already happened
         id: guard
         if: inputs.scheduled
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          # midnight IST today, in UTC (India has no daylight saving time)
-          day_start=$(date -u -d "@$(TZ=IST-5:30 date -d "today 00:00" +%s)" +%Y-%m-%dT%H:%M:%SZ)
-          # other runs since midnight IST that succeeded or are still running (failed ones may be retried)
+          # the two daily slots are 7 hours apart: a run in the last 3 hours means this slot already ran
+          since=$(date -u -d "3 hours ago" +%Y-%m-%dT%H:%M:%SZ)
+          # other runs in that window that succeeded or are still running (failed ones may be retried)
           others=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow daily-shorts.yml --limit 20 \
                      --json databaseId,createdAt,status,conclusion \
-                     --jq "[.[] | select(.databaseId != $GITHUB_RUN_ID and .createdAt >= \"$day_start\"
+                     --jq "[.[] | select(.databaseId != $GITHUB_RUN_ID and .createdAt >= \"$since\"
                             and (.status != \"completed\" or .conclusion == \"success\"))] | length")
           if [ "$others" -gt 0 ]; then
-            echo "::notice::Today's daily run already happened or is running: skipped."
+            echo "::notice::This slot's run already happened or is running: skipped."
             echo "skip=true" >> "$GITHUB_OUTPUT"; exit 0
           fi
           echo "skip=false" >> "$GITHUB_OUTPUT"
@@ -85,6 +90,7 @@ jobs:
           IN_FORMATS: ${{ inputs.formats }}
           IN_UPLOAD: ${{ inputs.upload }}
           IN_ANY_DATE: ${{ inputs.any_date }}
+          IN_COUNT: ${{ inputs.count }}
           PYTHONIOENCODING: utf-8
           PYTHONUNBUFFERED: "1"
         run: |
@@ -93,6 +99,7 @@ jobs:
           if [ -n "$IN_FORMATS" ]; then args+=(--formats "$IN_FORMATS"); fi
           if [ "$IN_UPLOAD" = "false" ]; then args+=(--no-upload); fi
           if [ "$IN_ANY_DATE" = "true" ]; then args+=(--any-date); fi
+          if [ -n "$IN_COUNT" ]; then args+=(--count "$IN_COUNT"); fi
           if [ "$IN_UPLOAD" != "false" ] && [ -z "$YT_TOKEN_JSON" ]; then
             echo "::error::Secret YT_TOKEN_JSON is not set (Settings > Secrets and variables > Actions)"; exit 1
           fi

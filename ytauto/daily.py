@@ -41,11 +41,13 @@ def _publish_time(slot: str | None) -> str | None:
 
 
 def run_daily(formats: list[str] | None = None, upload_videos: bool = True, privacy: str | None = None,
-              only_today: bool = True) -> int:
+              only_today: bool = True, count: int | None = None) -> int:
     cfg = load_niche()
     daily_cfg = cfg.get("daily", {})
     mode = "classic" if formats else daily_cfg.get("mode", "newsroom")
-    count = int(daily_cfg.get("count", 5))
+    # morning and afternoon runs share one day's API quota (see niche.yaml)
+    slot = "count_morning" if now_ist().hour < 12 else "count_afternoon"
+    count = int(count or daily_cfg.get(slot) or daily_cfg.get("count", 5))
     fallback = daily_cfg.get("fallback_formats") or daily_cfg.get("formats") or ["gold", "wrap", "gainers", "losers", "ipo"]
     formats = formats or fallback
     slots = daily_cfg.get("publish_slots_ist") or []
@@ -55,7 +57,8 @@ def run_daily(formats: list[str] | None = None, upload_videos: bool = True, priv
     if unknown:
         raise SystemExit(f"Unknown format(s): {unknown}. Choose from {list(builders)}")
 
-    print(f"=== Daily run {now_ist():%Y-%m-%d %H:%M} IST | mode: {mode} | upload: {upload_videos} ({privacy})")
+    print(f"=== Daily run {now_ist():%Y-%m-%d %H:%M} IST | mode: {mode} | videos: {count} | "
+          f"upload: {upload_videos} ({privacy})")
 
     existing: set[str] = set()
     if upload_videos:
