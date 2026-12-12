@@ -59,6 +59,16 @@ def main() -> None:
     st.add_argument("--parts", default="auto", help="auto or a number")
     st.add_argument("--name", help="output folder name (default: from the story title)")
     st.add_argument("--only", help="render only these parts, e.g. 1 or 1,3")
+    st.add_argument("--upload", action="store_true",
+                    help="then upload to the story channel: part 1 public now, the rest scheduled (see story-upload)")
+
+    su = sub.add_parser("story-upload", help="upload/schedule the next parts of built stories (continues where it stopped)")
+    su.add_argument("folders", nargs="+", help="e.g. data/stories/the-note-in-the-tiffin")
+    su.add_argument("--max", type=int, default=5, help="max uploads this run (each ~1,600 of 10,000 daily units)")
+    su.add_argument("--slots", default="13:00,19:00", help="IST publish times for parts after the first")
+    su.add_argument("--schedule-first", action="store_true", help="schedule part 1 too, instead of publishing it now")
+    su.add_argument("--continue-only", action="store_true",
+                    help="only continue series already started on YouTube (what the daily run uses)")
 
     args = p.parse_args()
 
@@ -115,9 +125,18 @@ def main() -> None:
         from ytauto.story.pipeline import read_story, run_story
         story = read_story(Path(args.file)) if args.file else args.text
         only = [int(x) for x in args.only.split(",")] if args.only else None
-        run_story(story, args.language, args.style, args.parts,
-                  screenplay_path=Path(args.screenplay) if args.screenplay else None, name=args.name,
-                  only_parts=only)
+        out = run_story(story, args.language, args.style, args.parts,
+                        screenplay_path=Path(args.screenplay) if args.screenplay else None, name=args.name,
+                        only_parts=only)
+        if args.upload:
+            from ytauto.story.publish import run_uploads
+            sys.exit(run_uploads([out]))
+    elif args.cmd == "story-upload":
+        from pathlib import Path
+        from ytauto.story.publish import run_uploads
+        slots = [x.strip() for x in args.slots.split(",") if x.strip()]
+        sys.exit(run_uploads([Path(f) for f in args.folders], args.max, slots, first_now=not args.schedule_first,
+                             start=not args.continue_only))
     elif args.cmd == "upload":
         from pathlib import Path
         from ytauto.publish.uploader import ensure_right_channel, upload

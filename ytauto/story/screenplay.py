@@ -14,7 +14,7 @@ LANGUAGES = {
     "Hindi": {
         "code": "hi", "voices": {"male": "hi-IN-MadhurNeural", "female": "hi-IN-SwaraNeural"},
         "write": "Hindi in Devanagari script (simple everyday spoken Hindi, not formal/shuddh).",
-        "words_per_part": "110-130", "part": "भाग {n}/{N}", "next": "अगला भाग {n} देखें",
+        "words_per_part": "70-85", "part": "भाग {n}/{N}", "next": "अगला भाग {n} देखें",
         "end": "समाप्त", "hl": "hi",
         "cta_next": "वीडियो पसंद आया तो लाइक करें, और भाग {n} के लिए चैनल सब्सक्राइब करें!",
         "cta_end": "कहानी पसंद आई तो लाइक करें, और ऐसी ही और कहानियों के लिए चैनल सब्सक्राइब करें!",
@@ -24,7 +24,7 @@ LANGUAGES = {
         "write": ("Hinglish: Hindi sentences in Devanagari script, with common English words kept in "
                   "Latin script (e.g. 'उसने phone उठाया और बोला, sorry yaar'). Never write Hindi words in "
                   "Latin script, the voice engine reads Devanagari for Hindi."),
-        "words_per_part": "110-130", "part": "Part {n}/{N}", "next": "Part {n} dekhiye",
+        "words_per_part": "70-85", "part": "Part {n}/{N}", "next": "Part {n} dekhiye",
         "end": "The End", "hl": "hi",
         "cta_next": "Video पसंद आया तो like करें, और Part {n} के लिए channel subscribe करें!",
         "cta_end": "कहानी पसंद आई तो like करें, और ऐसी ही और कहानियों के लिए channel subscribe करें!",
@@ -32,7 +32,7 @@ LANGUAGES = {
     "English": {
         "code": "en", "voices": {"male": "en-IN-PrabhatNeural", "female": "en-IN-NeerjaNeural"},
         "write": "Simple, vivid spoken English (Indian audience).",
-        "words_per_part": "120-140", "part": "Part {n}/{N}", "next": "Watch Part {n} next",
+        "words_per_part": "75-90", "part": "Part {n}/{N}", "next": "Watch Part {n} next",
         "end": "The End", "hl": "en",
         "cta_next": "If you liked this video, hit like, and subscribe to watch Part {n}!",
         "cta_end": "If you liked this story, hit like, and subscribe for more stories like this!",
@@ -40,7 +40,7 @@ LANGUAGES = {
     "Marathi": {
         "code": "mr", "voices": {"male": "mr-IN-ManoharNeural", "female": "mr-IN-AarohiNeural"},
         "write": "Marathi in Devanagari script (simple everyday spoken Marathi).",
-        "words_per_part": "95-115", "part": "भाग {n}/{N}", "next": "पुढचा भाग {n} पहा",
+        "words_per_part": "60-75", "part": "भाग {n}/{N}", "next": "पुढचा भाग {n} पहा",
         "end": "समाप्त", "hl": "mr",
         "cta_next": "व्हिडिओ आवडला तर लाईक करा, आणि भाग {n} साठी चॅनल सबस्क्राईब करा!",
         "cta_end": "गोष्ट आवडली तर लाईक करा, आणि अशाच गोष्टींसाठी चॅनल सबस्क्राईब करा!",
@@ -67,8 +67,14 @@ LANGUAGE for everything spoken and shown: {language}. Writing rules: {write}
 Visual descriptions ("look" fields) must always be in English.
 
 GOALS (viewers must watch every part to the end and want the next one):
-- Split into {parts_rule}. Each part is one Short of about 45-55 seconds, i.e. {words} spoken words
-  per part in total (count all beats). Never exceed this.
+AUDIENCE: families, age 3 to 35. Simple words a child understands, but real tension adults enjoy.
+No gore, no romance, no swear words, no scary images for small kids. Grounded and realistic: real
+places, real jobs, real problems, no magic or ghosts unless the STORY itself has them.
+
+- Split into {parts_rule}. Each part is one Short of about 30-35 seconds, i.e. {words} spoken words
+  per part in total (count all beats, including the hook and the call to action). Never exceed this.
+  Short parts are watched to the end; it is fine to have 20-30 parts.
+- Each part moves the plot ONE clear step (one discovery, one danger, one choice). No filler.
 - Beat 1 of every part is a HOOK: one gripping line of max 8 words (a question, danger, secret or
   shocking fact), never a greeting, never "this is the story of". Viewers swipe within 2 seconds.
 - "hook_text" (shown on screen while beat 1 is spoken) must NOT repeat beat 1: one shows the stakes,
@@ -130,8 +136,8 @@ STORY:
 def parts_rule(parts: str) -> str:
     if str(parts).isdigit():
         return f"exactly {int(parts)} parts"
-    return ("as many parts as the story naturally needs (usually 3-8; short stories can be 1-2, "
-            "long ones up to 15). Do not pad and do not rush")
+    return ("as many parts as the story naturally needs (one plot step per part: short stories 3-8, "
+            "long ones 15-30, never more than 30). Do not pad and do not rush")
 
 
 def make_screenplay(story: str, language: str, parts: str = "auto") -> dict:
@@ -139,7 +145,8 @@ def make_screenplay(story: str, language: str, parts: str = "auto") -> dict:
     prompt = PROMPT.format(language=language, write=lang["write"], parts_rule=parts_rule(parts),
                            words=lang["words_per_part"], moods=" | ".join(MOODS),
                            emotions=" | ".join(EMOTIONS), story=story.strip())
-    return fix_ctas(normalize(generate_json(prompt)), language)
+    # 20-30 parts of Devanagari JSON plus the model's thinking need a large output budget
+    return fix_ctas(normalize(generate_json(prompt, max_tokens=65536)), language)
 
 
 _SUBSCRIBE = re.compile(r"subscrib|सब्सक्राइब|सबस्क्राइब|सबस्क्राईब", re.I)

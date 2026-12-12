@@ -30,16 +30,20 @@ TOKEN = ROOT / "token.json"
 _YT = "https://www.googleapis.com/auth/youtube"
 
 # One sign-in per channel: a local token file, and the GitHub secret that holds the same JSON.
+# Each channel can sign in through its own Google Cloud project ("client" = the OAuth client JSON file
+# prefix), so each gets its own 10,000 API units a day. The story channel falls back to the shared client.
 PROFILES = {
-    "finance": {"file": TOKEN, "env": "YT_TOKEN_JSON", "name": "Finance Talk"},
-    "story": {"file": ROOT / "token-story.json", "env": "YT_STORY_TOKEN_JSON", "name": "the story channel"},
+    "finance": {"file": TOKEN, "env": "YT_TOKEN_JSON", "name": "Finance Talk", "client": "client_secret"},
+    "story": {"file": ROOT / "token-story.json", "env": "YT_STORY_TOKEN_JSON", "name": "the story channel",
+              "client": "story_client_secret"},
 }
 
 
-def _client_secret() -> Path:
-    found = sorted(ROOT.glob("client_secret*.json"))
+def _client_secret(profile: str = "finance") -> Path:
+    found = sorted(ROOT.glob(f"{PROFILES[profile]['client']}*.json")) or sorted(ROOT.glob("client_secret*.json"))
     if not found:
         raise SystemExit("No client_secret*.json in the project folder (see README, stage 6).")
+    print(f"Signing in with the OAuth client {found[0].name}")
     return found[0]
 
 
@@ -105,7 +109,7 @@ def credentials(profile: str = "finance", scopes: list[str] = SCOPES) -> Credent
 
 def login(profile: str = "finance", scopes: list[str] = EDIT_SCOPES) -> Credentials:
     """Browser sign-in. In Google's account chooser, pick the channel (brand account) this profile is for."""
-    flow = InstalledAppFlow.from_client_secrets_file(str(_client_secret()), scopes)
+    flow = InstalledAppFlow.from_client_secrets_file(str(_client_secret(profile)), scopes)
     creds = flow.run_local_server(port=0, prompt="consent select_account",
                                   authorization_prompt_message="Opening browser for YouTube sign-in: {url}")
     PROFILES[profile]["file"].write_text(creds.to_json(), encoding="utf-8")

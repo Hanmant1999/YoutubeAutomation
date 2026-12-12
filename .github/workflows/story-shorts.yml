@@ -27,12 +27,16 @@ on:
       parts:
         description: "Number of Shorts (auto = as many as the story needs)"
         type: choice
-        options: [auto, "1", "2", "3", "4", "5", "6", "7", "8", "10", "12", "15"]
+        options: [auto, "1", "2", "3", "4", "5", "6", "7", "8", "10", "12", "15", "20", "25", "30"]
         default: auto
       name:
         description: "Optional short name for the output folder"
         required: false
         default: ""
+      upload:
+        description: "Upload to the story channel: part 1 public now, the rest scheduled at 1 PM / 7 PM IST (the daily Story uploads run continues past 5 parts)"
+        type: boolean
+        default: false
 
 concurrency:
   group: story-shorts-${{ github.run_id }}
@@ -80,6 +84,8 @@ jobs:
           IN_STYLE: ${{ inputs.art_style }}
           IN_PARTS: ${{ inputs.parts }}
           IN_NAME: ${{ inputs.name }}
+          IN_UPLOAD: ${{ inputs.upload }}
+          YT_STORY_TOKEN_JSON: ${{ secrets.YT_STORY_TOKEN_JSON }}
           PYTHONIOENCODING: utf-8
           PYTHONUNBUFFERED: "1"
         run: |
@@ -97,9 +103,13 @@ jobs:
           fi
           args=(--file "$story" --language "$IN_LANGUAGE" --style "$IN_STYLE" --parts "$IN_PARTS")
           if [ -n "$IN_NAME" ]; then args+=(--name "$IN_NAME"); fi
+          if [ "$IN_UPLOAD" = "true" ]; then
+            [ -n "$YT_STORY_TOKEN_JSON" ] || { echo "::error::Secret YT_STORY_TOKEN_JSON is not set"; exit 1; }
+            args+=(--upload)
+          fi
           uv run ytauto story "${args[@]}"
 
-      - name: Keep the Shorts for 14 days
+      - name: Keep the Shorts for 30 days (the daily Story uploads run reads them)
         if: always()
         uses: actions/upload-artifact@v7
         with:
@@ -111,5 +121,5 @@ jobs:
             data/stories/*/metadata.json
             data/stories/*/screenplay.json
             data/stories/*/cast/*
-          retention-days: 14
+          retention-days: 30
           if-no-files-found: warn

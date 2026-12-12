@@ -27,7 +27,7 @@ from ytauto.story.screenplay import LANGUAGES
 
 W, H, FPS = 1080, 1920, 30
 GAP_BEAT, GAP_SCENE, LEAD_IN, TAIL = 0.18, 0.45, 0.15, 1.6
-MAX_SECONDS = 58.0
+MAX_SECONDS = 40.0  # parts are written for ~30-35 s; shorter Shorts are watched to the end
 FEET_Y = 0.85 * H
 SLOTS = {1: [0.5], 2: [0.28, 0.72], 3: [0.19, 0.5, 0.81]}
 BASE_RATE = {"hi": 8, "mr": 5, "en": 5}
@@ -267,7 +267,7 @@ def render_part(part: dict, sp: dict, n: int, of: int, language: str, cast: dict
     _tts(beats, cast, lang["code"], 0, work.parent / "tts")
     total = _layout_times(beats)
     if total > MAX_SECONDS:
-        extra = min(35, int(math.ceil((total / MAX_SECONDS - 1) * 110)))
+        extra = min(20, int(math.ceil((total / MAX_SECONDS - 1) * 110)))  # faster than +20% is hard to follow
         print(f"  part {n}: {total:.1f}s is long, re-voicing {extra:+d}% faster")
         _tts(beats, cast, lang["code"], extra, work.parent / "tts")
         total = _layout_times(beats)

@@ -84,7 +84,7 @@ If a run ever fails with "sign-in expired", repeat steps 2 and 3.
 
 **How a story becomes videos (all free):**
 
-1. **Screenplay** (Gemini free API): the story is split into parts of ~45-55 s. Each part opens with a hook,
+1. **Screenplay** (Gemini free API): the story is split into parts of ~30-35 s (one plot step each, up to 30 parts). Each part opens with a hook,
    parts 2+ start with a one-line recap, and every part but the last ends on a cliffhanger. Lines become
    character dialogue with emotions and camera directions, and a fixed visual "look" is written for every character.
 2. **Characters**: each character is drawn **once** (fixed prompt + seed, Pollinations free image API), the
@@ -114,6 +114,21 @@ Optional: `POLLINATIONS_TOKEN` (free account at https://enter.pollinations.ai) f
 `uv sync --extra story` and `uv run ytauto story --file stories/x.md --language Hindi --style "2D cartoon"`.
 To change lines, edit `data/stories/<name>/screenplay.json` and re-run with `--screenplay <that file>`
 (the images are reused).
+
+**Upload and schedule:** tick **upload** when running *Story Shorts* (locally: add `--upload`). Part 1 goes
+public right away, the next parts are scheduled at **1 PM and 7 PM IST** (at least 3 hours apart), and all
+parts are added to a playlist named after the series. One run uploads up to 5 parts (an upload costs ~1,600
+of the 10,000 daily API units); the daily **Story uploads** workflow (2:15 PM IST) uploads the rest from the
+build's artifact, kept 30 days. It only continues series whose upload was started, so test builds are never
+published, and it reads what is already on YouTube from the playlist, so nothing is uploaded twice. By hand:
+`uv run ytauto story-upload data/stories/<name>`. The API cannot set *Related video*: set it to the next
+part in YouTube Studio.
+
+**Own quota for the story channel:** create a separate Google Cloud project, enable *YouTube Data API v3*,
+create an *OAuth client ID* (type: Desktop app) and save its JSON in the project folder as
+`story_client_secret.json` (git-ignored). Then run `uv run ytauto login story` and paste the new
+`token-story.json` into the `YT_STORY_TOKEN_JSON` secret. Without that file, the story channel shares the
+finance channel's project and its quota.
 
 **Monetization hygiene:** use your own stories or public-domain ones, retold in fresh words (the screenplay
 step does this). Never use copyrighted characters or films. Keep the "fictional, AI-assisted" line in the

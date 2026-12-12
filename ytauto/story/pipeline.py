@@ -96,9 +96,10 @@ def _summary(out: Path, sp: dict, results: list[dict], md: str, seconds: float) 
              "Download the artifact below the run summary.", "",
              "| Part | Length | File |", "|---|---|---|"]
     lines += [f"| {r['part']} | {r['seconds']} s | `{r['file']}` |" for r in results]
-    long = [r for r in results if r["seconds"] > 60]
+    long = [r for r in results if r["seconds"] > 45]
     if long:
-        lines += ["", f"⚠️ {len(long)} part(s) are over 60 s (still valid Shorts up to 3 min, but shorter performs better)."]
+        lines += ["", f"⚠️ {len(long)} part(s) are over 45 s (target is 30-35 s): shorten their lines in "
+                      "screenplay.json and re-run with --screenplay."]
     if images.failures:
         lines += ["", "⚠️ Some pictures could not be generated and were replaced by placeholders:"]
         lines += [f"- {f}" for f in images.failures]
