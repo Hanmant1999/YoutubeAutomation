@@ -93,8 +93,15 @@ jobs:
             echo "::error::Secret GEMINI_API_KEY is not set (Settings > Secrets and variables > Actions)"; exit 1
           fi
           if [ -n "$IN_FILE" ]; then
-            [ -f "$IN_FILE" ] || { echo "::error::Story file '$IN_FILE' not found in the repo"; exit 1; }
-            story="$IN_FILE"
+            # accept "stories/x.md", "x.md" or just "x"
+            story=""
+            for f in "$IN_FILE" "stories/$IN_FILE" "$IN_FILE.md" "stories/$IN_FILE.md"; do
+              if [ -f "$f" ]; then story="$f"; break; fi
+            done
+            if [ -z "$story" ]; then
+              echo "::error::Story file '$IN_FILE' not found. Stories in the repo:"; ls stories/; exit 1
+            fi
+            echo "Story file: $story"
           elif [ -n "$IN_TEXT" ]; then
             story="$RUNNER_TEMP/story.txt"
             printf '%s\n' "$IN_TEXT" > "$story"
