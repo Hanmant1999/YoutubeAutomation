@@ -76,6 +76,12 @@ def credentials(profile: str = "finance", scopes: list[str] = SCOPES) -> Credent
         info = None
     non_interactive = IN_CI or bool(from_env)
     help_ = relogin_help(profile)
+    if info and not {"refresh_token", "client_id", "client_secret"} <= set(info):
+        where = f"The {pr['env']} secret" if from_env else str(token_file)
+        what = ("holds the OAuth client file (client_secret*.json), not the sign-in"
+                if {"installed", "web"} & set(info) else f"is not a sign-in file (it has {sorted(info)})")
+        raise SystemExit(f"{where} {what}. It must be the whole {token_file.name} (with refresh_token, "
+                         f"client_id, client_secret). {help_}")
 
     creds = None
     if info:
