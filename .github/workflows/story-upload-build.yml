@@ -4,7 +4,7 @@ name: Story upload from build
 # Uploads chosen parts of one Story Shorts build to the story channel. Give the build's name as you
 # downloaded it (story-shorts-12.zip, story-shorts-12 or just 12), the parts to upload (from / to), how
 # many of them go public right away, and the hours between the scheduled ones.
-# Parts already on the channel (in the series playlist, or with the same title) are skipped, so a
+# No playlist is used. Parts already on the channel (same title as in metadata.md) are skipped, so a
 # re-run never uploads twice. Builds are kept 30 days.
 on:
   workflow_dispatch:

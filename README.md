@@ -142,19 +142,21 @@ them in YouTube Studio with the titles and descriptions from `metadata.md`.
 **Optional, upload and schedule from the build run:** when running *Story Shorts*, choose **public now**
 (how many parts go public right away), **schedule** (how many more parts to schedule, or *all remaining*)
 and **gap hours** (default 2: the scheduled parts go out 2 hours apart, after the last part released).
-Leave both at 0 to only build. All uploaded parts are added to a playlist named after the series.
-Locally: `--now 1 --schedule all --gap-hours 2`. An upload costs ~1,600 of the 10,000 daily API units, so
+Leave both at 0 to only build. The Shorts go straight to the channel, with no playlist (locally, add
+`--playlist` if you want one). Locally: `--now 1 --schedule all --gap-hours 2`. An upload costs ~1,600 of the 10,000 daily API units, so
 about 6 parts fit in a day; parts that don't fit are listed on the run page.
 
 **Story upload from build** (Actions → *Story upload from build* → *Run workflow*) uploads parts of a build
 you already have: give the **build** name as you downloaded it (`story-shorts-12.zip`, `story-shorts-12` or
 `12`), the parts **from** / **to** (blank *to* = the last part), how many of them go **public now** (the
 first ones) and the **gap hours** for the rest. Example: build 12, from 4 to 8, public now 1, gap 2 → part 4
-public now, parts 5-8 at +2 h, +4 h, +6 h, +8 h. Parts already on the channel (in the series playlist, or
-uploaded by hand with the title from `metadata.md`) are skipped, so a re-run never uploads twice. Builds
+public now, parts 5-8 at +2 h, +4 h, +6 h, +8 h. No playlist is used. A part is skipped if a video with
+exactly its title from `metadata.md` is already on the channel, so a re-run never uploads twice (if you
+changed a title on YouTube, start the range after that part). Builds
 are kept 30 days. Locally: `uv run ytauto story-upload data/stories/<name> --parts 4-8 --now 1 --gap-hours 2 --max all`.
 
-The **Story uploads** workflow (optional, daily) continues series whose upload was started, at the
+The **Story uploads** workflow (optional, daily, not set up) uses a series playlist to know which
+series were started, so it only continues series uploaded with a playlist (`--playlist`), at the
 **1 PM and 7 PM IST** slots, up to 5 parts a run; it never publishes a build that was never uploaded, and
 reads what is already on YouTube from the playlist. Run it by hand, or add its cron-job.org job above to run
 it daily at 2:15 PM IST. The API cannot set *Related video*: set it to the next part in YouTube Studio.

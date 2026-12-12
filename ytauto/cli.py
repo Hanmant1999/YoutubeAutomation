@@ -65,6 +65,7 @@ def main() -> None:
     st.add_argument("--now", type=int, help="then upload: this many parts go public right away (e.g. 1)")
     st.add_argument("--schedule", help="then upload: this many more parts, scheduled (a number, or 'all')")
     st.add_argument("--gap-hours", type=float, default=2, help="hours between scheduled parts (with --now/--schedule)")
+    st.add_argument("--playlist", action="store_true", help="with --now/--schedule: also add the parts to a series playlist")
 
     su = sub.add_parser("story-upload", help="upload/schedule the next parts of built stories (continues where it stopped)")
     su.add_argument("folders", nargs="+", help="e.g. data/stories/the-note-in-the-tiffin")
@@ -73,6 +74,8 @@ def main() -> None:
     su.add_argument("--now", type=int, help="this many of the uploads go public right away, the rest are scheduled "
                                             "(default: part 1 public, later parts at --slots)")
     su.add_argument("--gap-hours", type=float, help="schedule parts this many hours apart instead of at --slots")
+    su.add_argument("--playlist", action="store_true",
+                    help="with --now: also add the parts to a series playlist (without --now a playlist is always used)")
     su.add_argument("--slots", default="13:00,19:00", help="IST publish times for parts after the first")
     su.add_argument("--schedule-first", action="store_true", help="schedule part 1 too, instead of publishing it now")
     su.add_argument("--continue-only", action="store_true",
@@ -141,7 +144,8 @@ def main() -> None:
             now = args.now or 0
             more = 10_000 if str(args.schedule).lower() in ("all", "all remaining") else int(args.schedule or 0)
             if now + more > 0:
-                sys.exit(run_uploads([out], now + more, public_now=now, gap_hours=args.gap_hours))
+                sys.exit(run_uploads([out], now + more, public_now=now, gap_hours=args.gap_hours,
+                                     playlist=args.playlist))
         elif args.upload:
             from ytauto.story.publish import run_uploads
             sys.exit(run_uploads([out]))
@@ -161,7 +165,8 @@ def main() -> None:
         mx = 10_000 if args.max.lower() == "all" else int(args.max)
         sys.exit(run_uploads([Path(f) for f in args.folders], mx, slots, first_now=not args.schedule_first,
                              start=not args.continue_only, parts_wanted=wanted, public_now=args.now,
-                             gap_hours=args.gap_hours))
+                             gap_hours=args.gap_hours,
+                             playlist=args.playlist if args.now is not None else True))
     elif args.cmd == "upload":
         from pathlib import Path
         from ytauto.publish.uploader import ensure_right_channel, upload

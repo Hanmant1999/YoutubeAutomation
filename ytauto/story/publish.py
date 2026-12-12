@@ -8,7 +8,8 @@ needs its own test in the feed):
   - chosen by hand (public_now / gap_hours): the first `public_now` parts uploaded go public at once,
     the next ones are scheduled `gap_hours` apart after the last part released
   - `parts` limits the run to some part numbers (e.g. 4-8 of a build whose 1-3 were uploaded by hand)
-  - each part is added to the series playlist, in order
+  - with playlist=True (the default plan and the daily run) each part is added to the series playlist,
+    in order; uploads chosen by hand go straight to the channel, with no playlist
 
 Quota: an upload costs ~1,600 of the project's 10,000 daily units, so one run uploads at most
 `max_uploads` parts (default 5) and a later run continues where it stopped. What is already on the
@@ -84,7 +85,12 @@ def _playlist_videos(yt, pid: str) -> list[tuple[str, str]]:
     """(video id, title) in playlist order."""
     out, req = [], yt.playlistItems().list(part="snippet", playlistId=pid, maxResults=50)
     while req is not None:
-        resp = req.execute()
+        try:
+            resp = req.execute()
+        except HttpError as e:  # a playlist created seconds ago is not readable yet: it is empty
+            if e.resp.status == 404 and not out:
+                return []
+            raise
         out += [(i["snippet"]["resourceId"]["videoId"], i["snippet"].get("title", "")) for i in resp.get("items", [])]
         req = yt.playlistItems().list_next(req, resp)
     return out
@@ -165,14 +171,16 @@ def _add_to_playlist(yt, pid: str, vid: str, position: int) -> None:
 
 def upload_series(folder: Path, max_uploads: int = 5, slots: list[str] | None = None,
                   first_now: bool = True, start: bool = True, parts_wanted: set[int] | None = None,
-                  public_now: int | None = None, gap_hours: float | None = None) -> list[dict] | None:
+                  public_now: int | None = None, gap_hours: float | None = None,
+                  playlist: bool = True) -> list[dict] | None:
     """Upload the next parts of the series in `folder`; returns one row per part for the report.
 
     start=False only continues a series whose upload was started before (its playlist exists): the
     daily run must never publish a story that was built as a test. Returns None for such a story.
     parts_wanted: only these part numbers. public_now: how many of the uploads go public at once (the
     rest are scheduled); None keeps the default plan. gap_hours: schedule `gap_hours` apart instead of
-    at the fixed slots."""
+    at the fixed slots. playlist=False: no series playlist; parts already uploaded are found by their
+    exact title on the channel."""
     slots = slots or DEFAULT_SLOTS
     sp = json.loads((folder / "screenplay.json").read_text(encoding="utf-8"))
     meta = json.loads((folder / "metadata.json").read_text(encoding="utf-8"))
@@ -184,11 +192,11 @@ def upload_series(folder: Path, max_uploads: int = 5, slots: list[str] | None = 
     title = meta.get("playlist_title") or sp["series_title"]
     print(f"\n=== {title}: {of} parts -> {me}")
 
-    pid = _playlist(yt, title, meta.get("playlist_description") or "", create=start)
-    if pid is None:
+    pid = _playlist(yt, title, meta.get("playlist_description") or "", create=start) if playlist else None
+    if playlist and pid is None:
         print("  not started on YouTube (built without upload): skipped")
         return None
-    listed = _playlist_videos(yt, pid)
+    listed = _playlist_videos(yt, pid) if pid else []
     in_playlist = [vid for vid, _ in listed]
     # Which part each playlist video is: "Part n" in its title, else its place in the playlist (titles
     # may have been changed since, e.g. by the optimizer).
@@ -204,7 +212,8 @@ def upload_series(folder: Path, max_uploads: int = 5, slots: list[str] | None = 
     for m in parts:
         vid = by_title.get(m["title"][:100])
         if m["part"] not in done and vid and vid not in in_playlist:
-            _add_to_playlist(yt, pid, vid, pos(m["part"]))
+            if pid:
+                _add_to_playlist(yt, pid, vid, pos(m["part"]))
             in_playlist.append(vid)
             done[m["part"]] = vid
     released = _release_times(yt, list(done.values()))
@@ -252,7 +261,8 @@ def upload_series(folder: Path, max_uploads: int = 5, slots: list[str] | None = 
             raise
         uploaded += 1
         last = max(when or now, last or now)
-        _add_to_playlist(yt, pid, vid, pos(n))
+        if pid:
+            _add_to_playlist(yt, pid, vid, pos(n))
         done[n] = vid
         shown = "public now" if when is None else when.astimezone(IST).strftime("%d %b %H:%M IST")
         print(f"  part {n}/{of}: https://youtube.com/shorts/{vid} ({shown})")
@@ -280,7 +290,7 @@ def report(folder: Path, rows: list[dict]) -> str:
 def run_uploads(folders: list[Path], max_uploads: int = 5, slots: list[str] | None = None,
                 first_now: bool = True, start: bool = True, **plan) -> int:
     """Upload across several series (oldest first) sharing one quota budget.
-    plan: parts_wanted / public_now / gap_hours, passed to upload_series."""
+    plan: parts_wanted / public_now / gap_hours / playlist, passed to upload_series."""
     budget, failed = max_uploads, False
     for folder in folders:
         if budget <= 0:
