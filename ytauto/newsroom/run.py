@@ -118,13 +118,29 @@ def make_videos(count: int, recent_titles: list[str] | None = None) -> list[tupl
     return results
 
 
+def _title_with_hashtags(text: str, extra: list, fallback: str) -> str:
+    """Playbook: title text + '#shorts' + one topic + one niche hashtag (max 3), within YouTube's 100 chars."""
+    text = re.sub(r"\s*#[^\s#]+", "", text).strip() or fallback   # Gemini's own hashtags are re-added below
+    tags = ["#shorts"]
+    for h in extra:
+        h = "#" + re.sub(r"[\s#]+", "", str(h)).lower()
+        if len(h) > 1 and h not in tags:
+            tags.append(h)
+    tags = tags[:3]
+    while len(tags) > 1 and len(f"{text} {' '.join(tags)}") > 100:
+        tags.pop()
+    text = text[:100 - len(" #shorts")].rstrip() if len(tags) == 1 else text
+    return f"{text} {' '.join(tags)}".strip()[:100]
+
+
 def _write_meta(out_dir: Path, v: dict, pack: dict, keywords: list[str], secs: float) -> None:
     hashtags = [h if str(h).startswith("#") else f"#{h}" for h in (v.get("hashtags") or ["#shorts"])][:5]
     desc = str(v.get("description") or "").strip()
     if not any(h in desc for h in hashtags):
         desc += "\n\n" + " ".join(h.replace(" ", "") for h in hashtags)
-    title = str(v.get("title") or pack["topic"]).strip()
-    title = re.sub(r"\s*#shorts\b", "", title, flags=re.I).strip() or pack["topic"]  # hashtag lives in the description
+    options = [o for o in (v.get("title_options") or []) if isinstance(o, dict) and o.get("title")]
+    title = _title_with_hashtags(str(v.get("title") or (options[0]["title"] if options else "") or pack["topic"]),
+                                 v.get("title_hashtags") or hashtags[1:], pack["topic"])
     # Gemini's chosen tags plus the channel basics; raw autocomplete adds tags about other stocks/events.
     tags = seo._fit_tags(list(v.get("tags") or [])[:12] + BASE_TAGS[:2])
     credits = v.get("_credits") or []  # free licenses ask for this credit line
@@ -139,6 +155,10 @@ def _write_meta(out_dir: Path, v: dict, pack: dict, keywords: list[str], secs: f
         # disclosure rules (that is for realistic people/places/events). Stays honest and unlabelled.
         "contains_synthetic_media": False,
         "pinned_comment": v.get("pinned_comment", ""),
+        # the playbook's other options, kept for review / A-B testing titles later
+        "title_options": options[:5],
+        "hook_options": [str(h) for h in (v.get("hook_options") or [])][:3],
+        "thumbnail_idea": v.get("thumbnail_idea", ""),
         "topic": pack["topic"], "format": pack.get("format"), "seconds": round(secs, 1),
         "script": [b.get("say") for b in v.get("beats", [])],
         "sources": [h["title"] for h in pack["headline_map"].values()],

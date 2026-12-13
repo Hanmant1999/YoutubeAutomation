@@ -493,6 +493,8 @@ def _styles(font: str) -> list[str]:
         st("BarValue", 50, align=9, outline=3),
         st("Chip", 40, color="&H00101010", outline=12, shadow=0, align=8, mv=150, border=3, oc="&H0015CCFA"),
         st("Hook", 84, color="&H0015CCFA", outline=18, shadow=0, align=8, mv=175, border=3, oc="&H30000000"),
+        # warning hooks (crash, fall, risk): white on a red box
+        st("HookWarn", 84, color="&H00FFFFFF", outline=18, shadow=0, align=8, mv=175, border=3, oc="&H002828D8"),
         st("Handle", 36, color="&H00C8C8C8", outline=2, shadow=0, align=8, mv=78, bold=0),
         st("Disc", 30, color="&H00A0A0A0", outline=2, shadow=0, align=2, mv=int(H - CARD[3] - 64), bold=0),
         st("End", 70, color="&H0015CCFA", align=5, outline=6),
@@ -598,7 +600,8 @@ def render_video(script: dict, fact_pack: dict, snapshot: dict, handle: str, out
     hook = _clean(script.get("hook_text") or "")[:40]
     hook_end = min(beats[0].end, 3.2) if hook else 0
     if hook:
-        lines.append(f"Dialogue: 5,{_t(0)},{_t(hook_end)},Hook,,0,0,0,,{{\\fscx130\\fscy130\\t(0,180,\\fscx100\\fscy100)}}{hook}")
+        hook_style = "HookWarn" if str(script.get("hook_tone", "")).lower() == "warning" else "Hook"
+        lines.append(f"Dialogue: 5,{_t(0)},{_t(hook_end)},{hook_style},,0,0,0,,{{\\fscx130\\fscy130\\t(0,180,\\fscx100\\fscy100)}}{hook}")
     chip = _clean(script.get("chip") or "MARKET NEWS").upper()[:28]
     lines.append(f"Dialogue: 4,{_t(hook_end)},{_t(total)},Chip,,0,0,0,,{{\\fad(200,0)}} {chip} ")
     lines.append(f"Dialogue: 4,{_t(0)},{_t(total)},Handle,,0,0,0,,{_clean(handle)}")

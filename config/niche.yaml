@@ -4,6 +4,9 @@ channel:
   name: Finance Talk
   handle: "@financetalk-ft"   # shown on every frame
   upload_privacy: public      # default for `ytauto upload` (private | unlisted | public)
+  # Notify subscribers (bell + subscriptions feed) about every new upload. Sent when the video goes public,
+  # so scheduled videos notify at their publish time.
+  notify_subscribers: true
   language: hi          # relevanceLanguage for YouTube search (hi = Hindi)
   region: IN            # regionCode for trending + search
 

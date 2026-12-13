@@ -152,8 +152,17 @@ def ensure_right_channel() -> None:
                          "choosing the right channel/brand account.")
 
 
+def _notify_default() -> bool:
+    from ytauto.config import load_niche
+    return bool(load_niche()["channel"].get("notify_subscribers", True))
+
+
 def upload(video_dir: Path, privacy: str = "private", publish_at: str | None = None, force: bool = False,
-           existing_titles: set[str] | None = None) -> str | None:
+           existing_titles: set[str] | None = None, notify_subscribers: bool | None = None) -> str | None:
+    """notify_subscribers: send the new-video notification (bell / subscriptions feed). YouTube sends it when
+    the video becomes public, so a scheduled upload notifies at its publish time. None = niche.yaml setting."""
+    if notify_subscribers is None:
+        notify_subscribers = _notify_default()
     meta_path = video_dir / "metadata.json"
     meta = json.loads(meta_path.read_text(encoding="utf-8"))
     if meta.get("youtube") and not force:
@@ -174,7 +183,7 @@ def upload(video_dir: Path, privacy: str = "private", publish_at: str | None = N
                     "defaultLanguage": "hi", "defaultAudioLanguage": "hi"},
         "status": status,
     }
-    req = youtube().videos().insert(part="snippet,status", body=body,
+    req = youtube().videos().insert(part="snippet,status", body=body, notifySubscribers=notify_subscribers,
                                     media_body=MediaFileUpload(str(video), chunksize=8 * 1024 * 1024, resumable=True))
     resp = None
     while resp is None:
@@ -185,6 +194,7 @@ def upload(video_dir: Path, privacy: str = "private", publish_at: str | None = N
     vid = resp["id"]
     meta["youtube"] = {"id": vid, "url": f"https://youtube.com/shorts/{vid}",
                        "privacy": resp.get("status", {}).get("privacyStatus"),
+                       "notify_subscribers": notify_subscribers,
                        "uploaded_at": datetime.now(timezone.utc).isoformat()}
     meta_path.write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"  uploaded: {meta['youtube']['url']} (privacy: {meta['youtube']['privacy']})")

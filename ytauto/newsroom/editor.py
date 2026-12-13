@@ -10,7 +10,19 @@
 import json
 import re
 
+from ytauto.config import ROOT
 from ytauto.story.gemini import generate_json
+
+SKILL_FILE = ROOT / "config" / "shorts_skill.md"
+
+
+def skill_guide() -> str:
+    """The channel's title/script playbook (config/shorts_skill.md), given to Gemini on every run."""
+    if not SKILL_FILE.exists():
+        return ""
+    text = re.sub(r"<!--.*?-->", "", SKILL_FILE.read_text(encoding="utf-8"), flags=re.S).strip()
+    return ("\n\nCHANNEL PLAYBOOK (follow it; where it clashes with the fact rules or the JSON format above, "
+            "those win):\n" + text)
 
 VISUALS = """Visual types (pick the one that best SHOWS what is being said; change visual every beat):
   {"type":"headline","id":<headline number>}            the real news headline as a card
@@ -41,7 +53,10 @@ Already published by us recently (do not repeat the same story):
 
 Rules:
 - Prefer topics with proven demand right now (similar titles with high views_per_hour or outlier)
-  AND fresh news (low hours_ago). A big event explained simply beats a generic market recap.
+  AND fresh news (low hours_ago, ideally under 24h). A big event explained simply beats a generic market recap.
+- Strong topics: gold/silver price, Fed/RBI rate decisions, upcoming IPOs, popular stock news, FII/DII moves,
+  famous investors (Vijay Kedia, Shankar Sharma, ...), big Nifty/Sensex levels. Prefer events with a specific
+  upcoming date (results day, IPO opening, policy meeting).
 - Each of the {n} videos must be a different story and a different format. Formats:
   news_explainer (what happened + why it matters to a common investor), stock_in_focus (one company's
   news + its price chart), market_pulse (how Nifty/Sensex/sectors moved and why), money_update (gold,
@@ -54,7 +69,7 @@ Return ONLY JSON:
 {{"topics":[{{"topic":"short English description","format":"...","headline_ids":[1,4],
   "chart_keys":["SAIL"],"search_query":"English Google News query for more facts",
   "demand_evidence":"which trending titles/numbers show demand","why_now":"1 line"}}]}}
-"""
+{skill}"""
 
 WRITE_PROMPT = """You write viral Hindi YouTube Shorts scripts for "Finance Talk" (Indian stock market).
 Write one script for EACH topic below. Today is {today}.
@@ -64,17 +79,22 @@ common English finance words in Latin script (Nifty, Sensex, IPO, OFS, Fed, shar
 Never write Hindi words in Latin script (the voice engine needs Devanagari).
 
 WHAT MAKES PEOPLE WATCH TO THE END AND SUBSCRIBE:
-- Beat 1 is the hook (max 8 words, viewers swipe within 2 seconds): the most surprising fact or a sharp
-  question about the viewer's money. Never start with greetings, "दोस्तों", channel name or "आज हम बात करेंगे".
-- hook_text (on screen while beat 1 is spoken) must NOT repeat beat 1: e.g. the screen shows the number,
-  the voice asks what it means for the viewer.
-- Tell it like a story: what happened -> why -> what it means for a normal investor -> one smart takeaway.
+- Beat 1 is the hook (0-2 sec, max 8 words, viewers swipe within 2 seconds): say the title's promise as a
+  bold statement or sharp question about the viewer's money. Never start with greetings, "दोस्तों",
+  "Hello friends", channel name or "आज हम बात करेंगे".
+- hook_text (on screen while beat 1 is spoken; also the thumbnail) is 2-5 big words like "GOLD CRASH?",
+  "2 STOCKS", "9 DEC ALERT", "MAKE OR BREAK DAY". It must NOT repeat beat 1 word for word: e.g. the screen
+  shows the number, the voice asks what it means for the viewer. hook_tone "warning" (red) for a
+  fall/crash/risk, else "normal" (yellow).
+- Structure: HOOK -> CONTEXT (what happened today/this week: news, number, name) -> VALUE (2-3 clear
+  points, one number each, simple words) -> comment question + subscribe line.
 - Speak to the viewer ("आपके पैसे", "अगर आपके पास ... है"). Short punchy sentences, max 16 words per beat.
 - Add one "pattern interrupt" in the middle (a surprising comparison or "लेकिन असली बात ये है...").
 - Second-to-last beat: a question that makes people comment (opinion, not yes/no if possible).
-- Last beat: one short line asking viewers to LIKE the video and SUBSCRIBE to the channel for the daily
-  market story; vary the wording per video. This is YouTube: never say "follow" / "फॉलो".
-- 85 to 110 spoken words per video in total (about 40-50 seconds). 7-11 beats.
+- Last beat: one short line asking viewers to SUBSCRIBE for tomorrow's update (e.g. "कल का update चाहिए तो
+  subscribe करो"); vary the wording per video. This is YouTube: never say "follow" / "फॉलो".
+- Loopable ending: the last line should flow back into the first line, so a replay feels continuous.
+- 65 to 95 spoken words per video in total (30-45 seconds). 6-10 beats.
 - FACTS: use ONLY facts and numbers that appear in that topic's FACTS block. Never invent numbers, dates,
   names or reasons. If a reason isn't given, say "experts के मुताबिक" only when a headline says so, or skip it.
   Write numbers in digits exactly as in the facts (e.g. 25,963 / 0.11% / ₹4,279 करोड़).
@@ -91,10 +111,18 @@ COVER (beat 1 is shown as a thumbnail: a real photo of the person + the logo + t
 - value: copy one number from the FACTS exactly (it is fact-checked like the script).
 
 SEO for each video (Hindi audience, mix Devanagari and English keywords people type):
-- title: 35-70 characters, conversational, curiosity + main keyword (company/event name) placed
-  naturally. Never "#shorts" in the title, no ALL CAPS, no lies, no "must watch", max 1 emoji.
+- title_options: 5 titles ranked best to worst, each with the formula used (playbook below). Each is
+  40-70 characters WITHOUT hashtags, the main hook in the first 5 words, the trending keyword (Gold, Fed,
+  IPO name, stock name, Nifty) included, exactly one trigger (date/urgency, warning, curiosity gap,
+  dilemma question, specific number/name), max 1 emoji at the start or end. No vague or generic titles
+  ("Stock Market Update"), no clickbait the video does not answer, no ALL CAPS sentences, no hashtags.
+- title: the same text as title_options[0].title.
+- title_hashtags: exactly 2 hashtags for the end of the title: one topic (e.g. #gold, #ipo, #nifty) and one
+  niche (e.g. #stockmarket, #sharemarket). #shorts is added automatically.
+- hook_options: 3 on-screen hook texts (2-5 words each); hook_text is the best of them.
+- thumbnail_idea: one line on the best first frame (face close-up with expression, chart, or gold/logo prop).
 - description: 2-3 short lines summarising the facts (line 1 holds the main search phrase), then a line
-  of 3-5 hashtags.
+  of 3-5 hashtags. No profit guarantees (a "not investment advice" line is added automatically).
 - tags: 6-12 tags that describe THIS video, most important first. From these phrases people search
   today, use only the ones that match this video's topic (a tag about another stock/event hurts):
   {keywords}
@@ -104,7 +132,8 @@ TOPICS AND THEIR FACTS:
 {topics}
 
 Return ONLY JSON:
-{{"videos":[{{"topic_index":0,"hook_text":"on-screen hook, max 5 words, Hindi/Hinglish",
+{{"videos":[{{"topic_index":0,"hook_text":"on-screen hook, 2-5 words, Hindi/Hinglish",
+  "hook_tone":"normal|warning","hook_options":["...","...","..."],
   "cover":{{"person":"exact English Wikipedia title of the ONE best-known person in this news (CEO, founder,
              chairman, minister, RBI governor) or \"\"","company":"exact English Wikipedia title of the
              company / bank / institution, or \"\"","name":"short display name, e.g. NVIDIA, Reliance",
@@ -112,9 +141,11 @@ Return ONLY JSON:
              "tone":"up|down|neutral"}},
   "chip":"2-3 word English topic label, e.g. FED RATE HIKE",
   "beats":[{{"say":"spoken line","visual":{{...}},"fx":"none|punch|shake|flash_up|flash_down"}}],
-  "title":"...","description":"...","tags":["..."],"hashtags":["#shorts","..."],
+  "title_options":[{{"title":"...","formula":"e.g. [Topic] + [Date] + [Warning]"}}],
+  "title":"...","title_hashtags":["#gold","#stockmarket"],"thumbnail_idea":"...",
+  "description":"...","tags":["..."],"hashtags":["#shorts","..."],
   "pinned_comment":"..."}}]}}
-"""
+{skill}"""
 
 
 def _fmt_trending(shorts: list[dict], k: int = 25) -> str:
@@ -132,7 +163,8 @@ def pick_topics(n: int, today: str, shorts: list[dict], headlines: list[dict], s
                 recent_titles: list[str]) -> list[dict]:
     prompt = PICK_PROMPT.format(n=n, today=today, trending=_fmt_trending(shorts), headlines=_fmt_headlines(headlines),
                                 snapshot=json.dumps(snapshot, ensure_ascii=False),
-                                recent="\n".join(f"- {t}" for t in recent_titles[:20]) or "(none)")
+                                recent="\n".join(f"- {t}" for t in recent_titles[:20]) or "(none)",
+                                skill=skill_guide())
     topics = generate_json(prompt, temperature=0.6, expect="topics").get("topics") or []
     out = []
     for t in topics[:n]:
@@ -150,7 +182,7 @@ def write_scripts(today: str, topics: list[dict], keywords: list[str], feedback:
                       f"Headline ids for headline visuals: {', '.join(str(k) for k in t['headline_map']) or '(none)'}\n"
                       f"FACTS:\n{t['facts']}")
     prompt = WRITE_PROMPT.format(today=today, visuals=VISUALS, keywords=", ".join(keywords[:40]),
-                                 topics="\n\n".join(blocks))
+                                 topics="\n\n".join(blocks), skill=skill_guide())
     if feedback:
         prompt += "\n\nIMPORTANT, fix these problems from your previous attempt:\n" + feedback
     return generate_json(prompt, temperature=0.85, expect="videos").get("videos") or []
