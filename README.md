@@ -40,6 +40,7 @@ uv run ytauto short gold                # Gold & silver rates   (official IBJA r
 uv run ytauto short ipo                 # IPO GMP: top 3 open/upcoming mainboard IPOs (add --sme to include SME)
 uv run ytauto upload data/output/<folder> [--privacy private|unlisted|public] [--publish-at 2026-12-09T12:30:00Z]
 uv run ytauto check                     # verify the YouTube key (1 unit)
+uv run ytauto demand                    # what people are searching on YouTube + Google now (free)
 uv run ytauto research --keywords 3     # cheap test run (~310 units)
 uv run ytauto research                  # full daily run (~2,100 units)
 ```
@@ -53,10 +54,17 @@ Output:
 
 ## Automation: GitHub Actions (runs with your laptop off)
 
-`.github/workflows/daily-shorts.yml` runs `ytauto daily` every weekday at **9:15 AM and 4:15 PM IST** on
+`.github/workflows/daily-shorts.yml` runs `ytauto daily` every day at about **7 AM and 7 PM IST** on
 GitHub's servers: research the day's market news, build the Shorts, then upload each one. In each run the first video goes
-public on upload and the next ones are scheduled 2 hours apart (9:15, 11:15, 1:15 PM; 4:15, 6:15 PM;
-`daily.publish_gap_hours` in `config/niche.yaml`). The morning run makes 3 videos and the afternoon run 2: both share one day's 10,000 API units (it resets at 1:30 PM IST).
+public on upload and the next ones are scheduled 2 hours apart (7, 9, 11 AM; 7, 9 PM;
+`daily.publish_gap_hours` in `config/niche.yaml`). The morning run makes 3 videos and the evening run 2: both share one day's 10,000 API units (it resets at 1:30 PM IST).
+
+**Style and topics:** Gemini follows `config/shorts_skill.md` plus every `.md` file in `config/skills/` (how videos
+spread, niche, thumbnail, titles, SEO, weekly content pillars). Edit them or add a file; no code change needed.
+Topics also use live search demand: Google Trends (rising + trending today) and YouTube/Google autocomplete.
+These show what is popular or growing, not exact search counts. For the top searches it also reads the news that
+explains why people search them. **No repeats:** the channel's last 7 days of uploads are checked; the same subject
+waits 48 hours and then returns only with something new (`daily.topic_cooldown_hours`, `topic_memory_days`).
 
 **Timing comes from cron-job.org, not GitHub.** GitHub's own schedule started this repo's runs 14-16 hours
 late, so the workflows have no `schedule:`. cron-job.org jobs (time zone Asia/Kolkata) call GitHub's
@@ -64,7 +72,7 @@ late, so the workflows have no `schedule:`. cron-job.org jobs (time zone Asia/Ko
 
 | Job | When | URL (POST) | Body |
 |---|---|---|---|
-| Daily Shorts | Mon-Fri 09:15 and 16:15 | `https://api.github.com/repos/Hanmant1999/YoutubeAutomation/actions/workflows/daily-shorts.yml/dispatches` | `{"ref":"main","inputs":{"scheduled":"true"}}` |
+| Daily Shorts | daily, about 07:00 and 19:00 | `https://api.github.com/repos/Hanmant1999/YoutubeAutomation/actions/workflows/daily-shorts.yml/dispatches` | `{"ref":"main","inputs":{"scheduled":"true"}}` |
 | Story uploads (optional, not set up: stories are uploaded by hand) | daily 14:15 | `https://api.github.com/repos/Hanmant1999/YoutubeAutomation/actions/workflows/story-uploads.yml/dispatches` | `{"ref":"main"}` |
 
 Headers: `Accept: application/vnd.github+json`, `Authorization: Bearer <token>`,

@@ -37,6 +37,8 @@ def main() -> None:
     dl.add_argument("--privacy", choices=["private", "unlisted", "public"], default=None)
     dl.add_argument("--count", type=int, help="videos this run (default: daily.count_morning/afternoon in niche.yaml)")
 
+    sub.add_parser("demand", help="show what people are searching on YouTube + Google right now (free)")
+
     sub.add_parser("whoami", help="sign in and show which YouTube channel uploads will go to")
 
     lg = sub.add_parser("login", help="sign in to a channel with permission to upload and edit videos")
@@ -111,6 +113,9 @@ def main() -> None:
         fmts = [f.strip() for f in args.formats.split(",") if f.strip()] if args.formats else None
         sys.exit(run_daily(fmts, upload_videos=not args.no_upload, privacy=args.privacy,
                            only_today=not args.any_date, count=args.count))
+    elif args.cmd == "demand":
+        from ytauto.newsroom.demand import as_text, search_demand
+        print(as_text(search_demand()))
     elif args.cmd == "whoami":
         from ytauto.publish.uploader import channel_info
         info = channel_info()

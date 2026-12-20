@@ -2,7 +2,7 @@ name: Daily Shorts
 
 on:
   # No GitHub schedule: it started runs 14-16 hours late on this repo. cron-job.org calls the
-  # "Run workflow" API at 9:15 AM and 4:15 PM IST, Mon-Fri, with inputs {"scheduled": "true"}; the guard
+  # "Run workflow" API at about 7 AM and 7 PM IST, daily, with inputs {"scheduled": "true"}; the guard
   # step skips a call if another run started in the last 3 hours. Runs started by hand always run.
   # Videos per run: 3 in the morning, 2 in the afternoon (config/niche.yaml, API quota).
   workflow_dispatch:
@@ -47,7 +47,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          # the two daily slots are 7 hours apart: a run in the last 3 hours means this slot already ran
+          # the two daily slots are 12 hours apart: a run in the last 3 hours means this slot already ran
           since=$(date -u -d "3 hours ago" +%Y-%m-%dT%H:%M:%SZ)
           # other runs in that window that succeeded or are still running (failed ones may be retried)
           others=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow daily-shorts.yml --limit 20 \

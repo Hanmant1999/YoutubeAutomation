@@ -71,10 +71,12 @@ def run_daily(formats: list[str] | None = None, upload_videos: bool = True, priv
           f"upload: {upload_videos} ({privacy})")
 
     existing: set[str] = set()
+    recent: list[dict] = []
     if upload_videos:
-        from ytauto.publish.uploader import ensure_right_channel, recent_upload_titles, upload
+        from ytauto.publish.uploader import ensure_right_channel, recent_uploads, upload
         ensure_right_channel()          # fail fast, before spending time rendering
-        existing = recent_upload_titles()
+        recent = recent_uploads()
+        existing = {r["title"] for r in recent}
 
     results: list[tuple[str, str, str]] = []
     built: list[tuple[str, Path]] = []
@@ -82,7 +84,7 @@ def run_daily(formats: list[str] | None = None, upload_videos: bool = True, priv
     if mode == "newsroom":
         try:
             from ytauto.newsroom.run import make_videos
-            for label, res in make_videos(count, sorted(existing)):
+            for label, res in make_videos(count, recent):
                 if isinstance(res, Exception):
                     results.append((label, "❌ build failed", f"{type(res).__name__}: {res}"))
                 else:
@@ -95,6 +97,13 @@ def run_daily(formats: list[str] | None = None, upload_videos: bool = True, priv
         if len(built) >= count:
             break
         print(f"\n--- {fmt}")
+        if mode == "newsroom" and fmt == "gold":   # a filler video must not repeat a topic either
+            from ytauto.newsroom.memory import last_covered
+            old = last_covered({"subject": "gold"}, recent)
+            if old and old["hours_ago"] < float(daily_cfg.get("topic_cooldown_hours", 48)):
+                print(f"  skipped: gold/silver covered {old['hours_ago']:.0f}h ago")
+                results.append((fmt, "⏭️ skipped", "gold/silver covered recently"))
+                continue
         try:
             built.append((fmt, builders[fmt](only_today)))
         except Skip as e:

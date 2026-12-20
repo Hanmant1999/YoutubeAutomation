@@ -133,13 +133,25 @@ def channel_info() -> dict:
     return items[0]["snippet"] if items else {}
 
 
-def recent_upload_titles(limit: int = 50) -> set[str]:
-    """Titles of the channel's latest uploads (2 quota units). Guards against duplicate uploads on re-runs."""
+def recent_uploads(limit: int = 50) -> list[dict]:
+    """The channel's latest uploads, newest first: title, hours_ago, views (3 quota units).
+    Guards against duplicate uploads on re-runs and stops the newsroom repeating a topic."""
     yt = youtube()
     ch = yt.channels().list(part="contentDetails", mine=True).execute()["items"][0]
     uploads = ch["contentDetails"]["relatedPlaylists"]["uploads"]
-    resp = yt.playlistItems().list(part="snippet", playlistId=uploads, maxResults=min(limit, 50)).execute()
-    return {it["snippet"]["title"] for it in resp.get("items", [])}
+    items = yt.playlistItems().list(part="snippet", playlistId=uploads, maxResults=min(limit, 50)).execute().get("items", [])
+    ids = [it["snippet"]["resourceId"]["videoId"] for it in items]
+    views = {}
+    if ids:
+        for v in yt.videos().list(part="statistics", id=",".join(ids)).execute().get("items", []):
+            views[v["id"]] = int(v.get("statistics", {}).get("viewCount", 0) or 0)
+    now = datetime.now(timezone.utc)
+    out = []
+    for vid, it in zip(ids, items):
+        when = datetime.fromisoformat(it["snippet"]["publishedAt"].replace("Z", "+00:00"))
+        out.append({"title": it["snippet"]["title"], "views": views.get(vid, 0),
+                    "hours_ago": max((now - when).total_seconds() / 3600, 0)})
+    return sorted(out, key=lambda r: r["hours_ago"])
 
 
 def ensure_right_channel() -> None:

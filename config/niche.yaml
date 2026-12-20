@@ -14,18 +14,28 @@ daily:
   # newsroom: research today's buzz (trending Shorts, news, market data) and let Gemini pick topics and
   #           write fact-checked scripts. classic: only the fixed data formats below.
   mode: newsroom
-  # Two runs a day (cron-job.org: 9:15 AM and 4:15 PM IST). The 10,000 free API units reset at 1:30 PM IST
-  # (midnight Pacific), so each quota day holds one afternoon run + the next morning run. Each run uses
+  # Two runs a day (cron-job.org: about 7 AM and 7 PM IST). The 10,000 free API units reset at 1:30 PM IST
+  # (midnight Pacific), so each quota day holds one evening run + the next morning run. Each run uses
   # ~600 for research + ~1,600 per upload: 3 + 2 uploads = ~9,200 units. More would fail mid-upload.
   count_morning: 3      # runs before 12:00 IST
   count_afternoon: 2    # runs from 12:00 IST
+  # No repeats: a trend can stay up for a week. The same subject (a company, gold/silver, one IPO) waits this many
+  # hours, and within topic_memory_days it returns only if something new happened.
+  topic_cooldown_hours: 48
+  topic_memory_days: 7
   # Used to fill the day if the newsroom makes fewer than `count` videos, in this order.
   fallback_formats: [gold, wrap, gainers, losers, ipo]
   # Release within a run: the first video goes public on upload, each next one is scheduled this many
-  # hours after the one before (9:15 run: 9:15, 11:15, 1:15 PM; 4:15 run: 4:15, 6:15 PM). 0 = all at once.
+  # hours after the one before (7 AM run: 7, 9, 11 AM; 7 PM run: 7, 9 PM). 0 = all at once.
   publish_gap_hours: 2
   # Optional instead: fixed IST times for video 1..n of a run, e.g. ["10:00", "12:00"] (overrides the gap).
   publish_slots_ist: []
+
+# What people are searching on YouTube + Google right now (free, no API units). Guides the newsroom's topics,
+# titles and tags. See it any time with: uv run ytauto demand
+demand:
+  enabled: true
+  seeds: [share market, stock market, nifty, ipo, gold price]   # Google Trends uses the first 5
 
 research:
   lookback_days: 7            # only look at videos published in the last N days

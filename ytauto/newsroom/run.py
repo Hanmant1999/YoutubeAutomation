@@ -10,8 +10,8 @@ import traceback
 from pathlib import Path
 
 from ytauto.config import DATA_DIR, load_niche
-from ytauto.newsroom import editor, facts, render, sources
-from ytauto.runtime import today_ist
+from ytauto.newsroom import demand, editor, facts, memory, render, sources
+from ytauto.runtime import now_ist, today_ist
 from ytauto.shorts.common import DISCLAIMER_TEXT
 from ytauto.story import seo
 
@@ -29,7 +29,7 @@ def _youtube_reader():
     return youtube()  # signed-in client (read scope) in GitHub Actions
 
 
-def research(recent_titles: list[str] | None = None) -> dict:
+def research() -> dict:
     print("> Research: trending Shorts, news, market numbers")
     try:
         shorts = sources.trending_shorts(_youtube_reader())
@@ -41,11 +41,20 @@ def research(recent_titles: list[str] | None = None) -> dict:
     print(f"  {len(shorts)} trending Shorts, {len(headlines)} headlines")
     for v in shorts[:8]:
         print(f"    {v['views_per_hour']:>6}/h  {v['title'][:80]}")
-    return {"shorts": shorts, "headlines": headlines, "snapshot": snapshot,
-            "tags": sources.buzzing_tags(shorts), "recent": list(recent_titles or [])}
+    searches = demand.search_demand()
+    known = {h["title"] for h in headlines}
+    for w in searches["why"]:      # the news behind a search can be picked (and quoted) like any other headline
+        for h in w["headlines"]:
+            if h["title"] not in known:
+                known.add(h["title"])
+                headlines.append({**h, "search": w["query"]})
+    print(f"  searches: {len(searches['rising'])} rising, {len(searches['trending'])} trending today, "
+          f"{len(searches['youtube'])} YouTube + {len(searches['google'])} Google suggestions")
+    return {"searches": searches, "shorts": shorts, "headlines": headlines, "snapshot": snapshot,
+            "tags": sources.buzzing_tags(shorts)}
 
 
-def _check(videos: list[dict], packs: list[dict]) -> tuple[dict[int, dict], dict[int, str]]:
+def _check(videos: list[dict], packs: list[dict], need_value: bool = True) -> tuple[dict[int, dict], dict[int, str]]:
     ok, bad = {}, {}
     td = today_ist()
     for v in videos:
@@ -57,40 +66,62 @@ def _check(videos: list[dict], packs: list[dict]) -> tuple[dict[int, dict], dict
             continue
         wrong = editor.unsupported_numbers(editor.script_text(v), packs[i]["facts"], td.day, td.year)
         if wrong:
-            bad[i] = f"Topic {i}: these numbers are not in the FACTS, remove or correct them: {wrong}"
+            bad[i] = f"these numbers are not in the FACTS, remove or correct them: {wrong}"
+        elif need_value and not (v.get("takeaway") and (v.get("impact") or {}).get("how")):
+            bad[i] = "it does not tell a retail investor the impact on their money and one useful takeaway; add both"
         else:
             ok[i] = v
+    try:
+        for i, claims in editor.unsupported_claims(ok, packs).items():
+            del ok[i]
+            bad[i] = f"these claims are not in the FACTS, remove or correct them: {claims}"
+    except Exception as e:  # noqa: BLE001 - numbers are still checked above
+        print(f"  ! claim check unavailable, only numbers were checked: {e}")
     return ok, bad
 
 
-def make_videos(count: int, recent_titles: list[str] | None = None) -> list[tuple[str, Path | Exception]]:
-    """Returns [(label, mp4 path or the exception)] for up to `count` videos."""
+def make_videos(count: int, recent: list[dict] | None = None) -> list[tuple[str, Path | Exception]]:
+    """Returns [(label, mp4 path or the exception)] for up to `count` videos.
+    recent: our latest uploads (uploader.recent_uploads), so no topic is repeated."""
     cfg = load_niche()
     handle = cfg["channel"].get("handle", "")
-    r = research(recent_titles)
-    today = today_ist().strftime("%d %B %Y")
+    daily = cfg.get("daily", {})
+    max_age = float(daily.get("topic_memory_days", 7)) * 24
+    recent = [v for v in recent or [] if v["hours_ago"] <= max_age]
+    r = research()
+    today = today_ist().strftime("%A, %d %B %Y")   # the weekday picks the content pillar
+    slot = "morning run, before the market opens" if now_ist().hour < 12 else "evening run, after the market closed"
+    if today_ist().weekday() >= 5:
+        slot = slot.split(",")[0] + ", market closed today (weekend)"
 
     print("> Editor: choosing today's topics")
-    topics = editor.pick_topics(count, today, r["shorts"], r["headlines"], r["snapshot"], r["recent"])
+    # spare candidates, because repeats of our own recent videos are dropped
+    candidates = editor.pick_topics(count + 5, f"{today} ({slot})", r["shorts"], r["headlines"], r["snapshot"],
+                                    memory.as_text(recent), demand=demand.as_text(r["searches"]))
+    topics = memory.choose(candidates, recent, count, float(daily.get("topic_cooldown_hours", 48)))
     packs = []
     for t in topics:
-        extra = sources.topic_news(t.get("search_query") or t["topic"], limit=6)
+        extra = sources.topic_news(t.get("search_query") or t["topic"], limit=10)
+        found = demand.suggestions([str(t.get("search_phrase") or "")])
+        t["search_phrases"] = list(dict.fromkeys(found["youtube"] + found["google"]))[:14]
         packs.append(facts.build_fact_pack(t, r["headlines"], r["snapshot"], extra))
         print(f"  - [{t.get('format')}] {t['topic']}  (charts: {', '.join(packs[-1]['charts']) or '-'})")
 
-    keywords = list(dict.fromkeys(r["tags"] + seo.GENERIC["hi"]))
+    keywords = list(dict.fromkeys(demand.phrases(r["searches"], 25) + r["tags"]))
+    titles = "\n".join(f"  {v['title'][:100]}" for v in recent[:20])
     print("> Writer: scripts")
-    ok, bad = _check(editor.write_scripts(today, packs, keywords), packs)
+    ok, bad = _check(editor.write_scripts(today, packs, keywords, recent=titles), packs) if packs else ({}, {})
     if bad:
-        print(f"  rewriting {len(bad)} script(s) with unverified numbers")
+        print(f"  rewriting {len(bad)} script(s): {'; '.join(bad.values())}")
         retry_packs = [packs[i] for i in bad]
-        redo = editor.write_scripts(today, retry_packs, keywords, feedback="\n".join(bad.values()))
+        redo = editor.write_scripts(today, retry_packs, keywords, recent=titles,
+                                    feedback="\n".join(f"Topic {j}: {m}" for j, m in enumerate(bad.values())))
         for v in redo:  # map back to the original topic numbers
             try:
                 v["topic_index"] = list(bad)[int(v.get("topic_index", -1))]
             except (TypeError, ValueError, IndexError):
                 continue
-        ok2, bad2 = _check(redo, packs)
+        ok2, bad2 = _check(redo, packs, need_value=False)
         ok.update(ok2)
         for i, msg in bad2.items():
             print(f"  ! dropped topic {i}: {msg}")
@@ -114,7 +145,7 @@ def make_videos(count: int, recent_titles: list[str] | None = None) -> list[tupl
             results.append((label, e))
     (DATA_DIR / "output" / f"{date_tag}_research.json").write_text(
         json.dumps({"topics": topics, "trending": r["shorts"][:30], "headlines": r["headlines"],
-                    "snapshot": r["snapshot"], "tags": r["tags"]}, ensure_ascii=False, indent=2), encoding="utf-8")
+                    "snapshot": r["snapshot"], "searches": r["searches"], "tags": r["tags"]}, ensure_ascii=False, indent=2), encoding="utf-8")
     return results
 
 
@@ -159,6 +190,7 @@ def _write_meta(out_dir: Path, v: dict, pack: dict, keywords: list[str], secs: f
         "title_options": options[:5],
         "hook_options": [str(h) for h in (v.get("hook_options") or [])][:3],
         "thumbnail_idea": v.get("thumbnail_idea", ""),
+        "impact": v.get("impact"), "takeaway": v.get("takeaway", ""),
         "topic": pack["topic"], "format": pack.get("format"), "seconds": round(secs, 1),
         "script": [b.get("say") for b in v.get("beats", [])],
         "sources": [h["title"] for h in pack["headline_map"].values()],

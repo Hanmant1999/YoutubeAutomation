@@ -19,9 +19,10 @@ GENERIC = {
 }
 
 
-def autocomplete(query: str, hl: str) -> list[str]:
+def autocomplete(query: str, hl: str, ds: str = "yt") -> list[str]:
+    """What the search box suggests. ds: "yt" = YouTube, "" = Google web search."""
     try:
-        r = requests.get(SUGGEST, params={"client": "firefox", "ds": "yt", "hl": hl, "gl": "IN", "q": query},
+        r = requests.get(SUGGEST, params={"client": "firefox", "ds": ds, "hl": hl, "gl": "IN", "q": query},
                          timeout=15, headers={"User-Agent": "Mozilla/5.0"})
         r.raise_for_status()
         return [s for s in r.json()[1] if isinstance(s, str)]

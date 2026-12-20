@@ -76,13 +76,17 @@ def topic_news(query: str, limit: int = 8) -> list[dict]:
     """More headlines about one chosen topic (gives the script writer extra facts)."""
     url = ("https://news.google.com/rss/search?q=" + requests.utils.quote(f"{query} when:2d")
            + "&hl=en-IN&gl=IN&ceid=IN:en")
-    out = []
+    out, now = [], datetime.now(timezone.utc)
     try:
         root = ET.fromstring(requests.get(url, headers=UA, timeout=20).content)
         for it in list(root.iter("item"))[:limit]:
             title = _strip(it.findtext("title"))
             title, _, src = title.rpartition(" - ") if " - " in title else (title, "", "")
-            out.append({"title": title, "summary": "", "source": src})
+            try:
+                age = round((now - parsedate_to_datetime(it.findtext("pubDate"))).total_seconds() / 3600, 1)
+            except Exception:  # noqa: BLE001
+                age = 48.0
+            out.append({"title": title, "summary": "", "source": src, "hours_ago": age})
     except Exception as e:  # noqa: BLE001
         print(f"  ! topic news '{query}' failed: {e}")
     return out
