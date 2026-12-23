@@ -40,4 +40,4 @@ jobs:
 
       - name: Save channel memory (state/)
         if: always()
-        run: bash scripts/save_state.sh "Engagement: comments + stats"
+        run: 'bash scripts/save_state.sh "Engagement: comments + stats"'

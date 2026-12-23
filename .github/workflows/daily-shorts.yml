@@ -108,7 +108,7 @@ jobs:
 
       - name: Save channel memory (state/)
         if: always() && steps.guard.outputs.skip != 'true'
-        run: bash scripts/save_state.sh "Daily run: upload log"
+        run: 'bash scripts/save_state.sh "Daily run: upload log"'
 
       - name: Keep videos for 7 days
         if: always() && steps.guard.outputs.skip != 'true'
