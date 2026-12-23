@@ -22,7 +22,7 @@ from PIL import Image, ImageEnhance
 from ytauto.assets.voice import Word, synthesize
 from ytauto.media import ffmpeg_exe
 from ytauto.runtime import caption_font
-from ytauto.story import audio
+from ytauto.story import audio, lipsync
 from ytauto.story.screenplay import LANGUAGES
 
 W, H, FPS = 1080, 1920, 30
@@ -47,6 +47,7 @@ class Beat:
     end: float = 0.0  # start of the next beat
     switch: float = 0.0  # when the picture changes to this beat
     cta: bool = False
+    cues: list = field(default_factory=list)  # timed mouth shapes (lip sync)
 
 
 # ---------- voice ----------
@@ -257,7 +258,8 @@ def _write_ass(path: Path, beats: list[Beat], total: float, font: str, lang: dic
 # ---------- main ----------
 
 def render_part(part: dict, sp: dict, n: int, of: int, language: str, cast: dict,
-                sprites: dict[str, Path], backgrounds: dict[str, Path], out_mp4: Path, work: Path) -> dict:
+                sprites: dict[str, Path], backgrounds: dict[str, Path], out_mp4: Path, work: Path,
+                lip_sync: bool = True) -> dict:
     lang = LANGUAGES[language]
     work.mkdir(parents=True, exist_ok=True)
 
@@ -320,9 +322,23 @@ def render_part(part: dict, sp: dict, n: int, of: int, language: str, cast: dict
                                              int(W * 1.06), int(H * 1.06))
         scenes.append(_place([c for c in sc["characters"] if c in sprite_imgs], sprite_imgs, ages, feet_cut))
 
+    # talking mouths: where each character's lips are, and the mouth shapes of every line they speak
+    mouths: dict[tuple, dict[str, Image.Image]] = {}
+    if lip_sync:
+        boxes = {cid: lipsync.mouth_box(Path(p)) for cid, p in sprites.items()}
+        for placed in scenes:
+            for p in placed:
+                k = (p.cid, p.sprite.size)
+                if boxes.get(p.cid) and k not in mouths:
+                    mouths[k] = lipsync.mouth_sprites(p.sprite, boxes[p.cid])
+        on_screen = {k[0] for k in mouths}
+        for b in beats:
+            if b.speaker in on_screen and not b.cta:
+                b.cues = lipsync.cues(b.wav)
+
     variant_cache: dict[tuple, Image.Image] = {}
 
-    def variant(kind: str, key: str, emotion: str, dim: bool, base: Image.Image) -> Image.Image:
+    def variant(kind: str, key, emotion: str, dim: bool, base: Image.Image) -> Image.Image:
         k = (kind, key, emotion if emotion in ("sad", "fear", "tense") else "", dim)
         if k not in variant_cache:
             img = base
@@ -378,15 +394,20 @@ def render_part(part: dict, sp: dict, n: int, of: int, language: str, cast: dict
             talking = speaking and b.start <= t <= b.start + b.dur
             for idx, p in enumerate(placed):
                 dim = b.cta or (speaking is not None and p.cid != speaking)
-                img = variant("ch", p.cid, b.emotion, dim, p.sprite)
+                shape = "X"
+                if p.cid == speaking and talking and b.cues:
+                    shape = lipsync.shape_at(b.cues, t - b.start)
+                mouth = mouths.get((p.cid, p.sprite.size), {})
+                base = mouth.get(shape, p.sprite)
+                img = variant("ch", (p.cid, p.sprite.size, shape if shape in mouth else "X"), b.emotion, dim, base)
                 x, y = p.x, p.y
                 if ts < 0.45:  # entrance: slide in from the nearest side
                     k = 1 - _ease(ts / 0.45)
                     side = -1 if p.slot_x < W / 2 else (1 if p.slot_x > W / 2 else 0)
                     x += int(side * k * W * 0.6)
                     y += int((1 if side == 0 else 0) * k * H * 0.4)
-                if p.cid == speaking and talking:
-                    y -= int(abs(math.sin((t - b.start) * math.pi * 2.4)) * 14)
+                if p.cid == speaking and talking:  # a smaller bounce when the mouth moves
+                    y -= int(abs(math.sin((t - b.start) * math.pi * 2.4)) * (5 if mouth else 14))
                 else:  # idle breathing
                     y -= int(math.sin(t * 1.6 + idx) * 3)
                 stage.paste(img, (x, y), img)

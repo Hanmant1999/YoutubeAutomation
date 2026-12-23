@@ -86,6 +86,23 @@ jobs:
             ~/.u2net
           key: rembg-isnet-general-use-v1
 
+      - name: Cache Rhubarb Lip Sync
+        uses: actions/cache@v6
+        with:
+          path: .tools
+          key: rhubarb-1.14.0-linux
+
+      - name: Install Rhubarb Lip Sync (talking mouths)
+        continue-on-error: true   # without it, mouths follow the voice's loudness instead
+        run: |
+          if ! ls .tools/rhubarb*/rhubarb >/dev/null 2>&1; then
+            mkdir -p .tools && cd .tools
+            curl -sSL -o rh.zip https://github.com/DanielSWolf/rhubarb-lip-sync/releases/download/v1.14.0/Rhubarb-Lip-Sync-1.14.0-Linux.zip
+            unzip -q rh.zip && rm rh.zip
+          fi
+          chmod +x .tools/rhubarb*/rhubarb
+          .tools/rhubarb*/rhubarb --version
+
       - name: Build the Shorts
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
