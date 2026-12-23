@@ -4,7 +4,8 @@ on:
   # No GitHub schedule: it started runs 14-16 hours late on this repo. cron-job.org calls the
   # "Run workflow" API at about 7 AM and 7 PM IST, daily, with inputs {"scheduled": "true"}; the guard
   # step skips a call if another run started in the last 3 hours. Runs started by hand always run.
-  # Videos per run: 3 in the morning, 2 in the afternoon (config/niche.yaml, API quota).
+  # One Short per run, max 2 a day, at least 6 hours apart (config/niche.yaml daily). Each upload is logged in
+  # state/ and committed back, so the next run knows the last format, thumbnail and title patterns.
   workflow_dispatch:
     inputs:
       scheduled:
@@ -12,7 +13,7 @@ on:
         type: boolean
         default: false
       count:
-        description: "Videos this run (blank = 3 before noon IST, 2 after; each upload ~1,600 of 10,000 daily API units)"
+        description: "Videos this run (blank = 1; never more than the 2-a-day limit allows)"
         required: false
         default: ""
       formats:
@@ -33,7 +34,7 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
-  contents: read
+  contents: write        # commits the channel memory (state/) back to the repo
   actions: read          # the guard step looks at today's other runs
 
 jobs:
@@ -104,6 +105,10 @@ jobs:
             echo "::error::Secret YT_TOKEN_JSON is not set (Settings > Secrets and variables > Actions)"; exit 1
           fi
           uv run ytauto daily "${args[@]}"
+
+      - name: Save channel memory (state/)
+        if: always() && steps.guard.outputs.skip != 'true'
+        run: bash scripts/save_state.sh "Daily run: upload log"
 
       - name: Keep videos for 7 days
         if: always() && steps.guard.outputs.skip != 'true'

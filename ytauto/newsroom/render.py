@@ -8,6 +8,7 @@ rise/fall words coloured green/red.
 """
 import hashlib
 import math
+from collections import Counter
 import shutil
 import subprocess
 from dataclasses import dataclass, field
@@ -33,6 +34,20 @@ NAVY, NAVY2 = (9, 14, 28), (17, 27, 50)
 TEAL, AMBER, GREEN, RED, WHITE = (32, 201, 151), (250, 204, 21), (34, 197, 94), (239, 68, 68), (240, 244, 250)
 UP_WORDS = ("तेज", "उछ", "बढ़", "चढ़", "मुनाफ", "रिकॉर्ड", "rally", "profit", "high", "gain", "jump", "hike")
 DOWN_WORDS = ("गिर", "गिराव", "टूट", "लुढ़", "घाट", "नुकसान", "crash", "loss", "fall", "low", "slump", "कमज़ोर")
+# Colour schemes: the whole video (background, accents, first-frame text) changes with the scheme, so two
+# Shorts in a row never look the same. bg = gradient top/bottom, glow = two soft light spots,
+# box = the first-frame text box, ink = text on that box.
+SCHEMES = {
+    "navy_gold": {"bg": ((9, 14, 28), (17, 27, 50)), "glow": (TEAL, AMBER), "box": AMBER, "ink": (16, 16, 16)},
+    "red_alert": {"bg": ((38, 6, 10), (88, 14, 22)), "glow": ((255, 90, 60), (255, 170, 40)), "box": RED,
+                  "ink": WHITE},
+    "emerald": {"bg": ((3, 28, 22), (6, 58, 44)), "glow": (GREEN, (190, 242, 100)), "box": (190, 242, 100),
+                "ink": (8, 30, 20)},
+    "purple_pop": {"bg": ((24, 10, 44), (58, 20, 92)), "glow": ((236, 72, 153), (34, 211, 238)),
+                   "box": (34, 211, 238), "ink": (12, 10, 30)},
+}
+# First-frame layouts. Each needs something: a photo/logo, a number, or nothing.
+THUMB_STYLES = ["big_text", "number_punch", "question_mark", "photo_face"]
 ILLUSTRATION_STYLE = ("flat vector editorial illustration, dark navy background, teal and amber accents, "
                       "minimal clean shapes, soft gradients, no text, no letters, no logos, no real people")
 
@@ -73,9 +88,12 @@ def _ass_color(rgb) -> str:
     return f"&H00{b:02X}{g:02X}{r:02X}&"
 
 
-def _background() -> Image.Image:
+def _background(scheme: dict | None = None) -> Image.Image:
+    scheme = scheme or SCHEMES["navy_gold"]
+    top, bottom = scheme["bg"]
+    g1, g2 = scheme["glow"]
     yy = np.linspace(0, 1, int(H * 1.1))[:, None]
-    grad = (np.array(NAVY) * (1 - yy[..., None]) + np.array(NAVY2) * yy[..., None]).astype(np.uint8)
+    grad = (np.array(top) * (1 - yy[..., None]) + np.array(bottom) * yy[..., None]).astype(np.uint8)
     img = Image.fromarray(np.broadcast_to(grad, (int(H * 1.1), int(W * 1.1), 3)).copy())
     d = ImageDraw.Draw(img, "RGBA")
     for x in range(0, img.width, 90):
@@ -84,8 +102,8 @@ def _background() -> Image.Image:
         d.line([(0, y), (img.width, y)], fill=(255, 255, 255, 10), width=1)
     glow = Image.new("RGBA", img.size, (0, 0, 0, 0))
     g = ImageDraw.Draw(glow)
-    g.ellipse((-200, 200, 700, 1100), fill=(*TEAL, 55))
-    g.ellipse((500, 1200, 1400, 2100), fill=(*AMBER, 35))
+    g.ellipse((-200, 200, 700, 1100), fill=(*g1, 55))
+    g.ellipse((500, 1200, 1400, 2100), fill=(*g2, 35))
     glow = glow.filter(ImageFilter.GaussianBlur(160))
     img.paste(glow, (0, 0), glow)
     return img
@@ -372,6 +390,76 @@ def cover_visual(spec: dict | None, beat: Beat) -> CoverVisual | None:
     return CoverVisual(spec, beat, photo, logo)
 
 
+class ThumbCard(Visual):
+    """Beat 1 = the Short's thumbnail: 2-4 BIG words, fully drawn from the very first frame.
+
+    Layouts rotate (big_text, number_punch, question_mark, photo_face) and so do the colour schemes,
+    so the channel's grid never shows the same template more than twice in a row, and never a chart.
+    """
+    animated_until = 0.0
+    fx_ok = False
+
+    def __init__(self, beat, text: str, style: str, scheme: dict, cover: dict | None,
+                 photo: CoverVisual | None):
+        super().__init__({}, beat)
+        self.text, self.style, self.scheme = text, style, scheme
+        self.cover = cover if isinstance(cover, dict) else {}
+        self.photo = photo
+        self.credits = photo.credits if photo else []
+        self.tone = {"up": GREEN, "down": RED}.get(self.cover.get("tone"), scheme["box"])
+
+    def draw(self, img, t):
+        d = ImageDraw.Draw(img, "RGBA")
+        box = self.scheme["box"]
+        if self.style == "big_text":     # a tilted colour band behind the words
+            d.polygon([(0, 560), (W, 470), (W, 930), (0, 1020)], fill=(*box, 235))
+            d.polygon([(0, 1040), (W, 950), (W, 975), (0, 1065)], fill=(255, 255, 255, 200))
+        elif self.style == "number_punch":
+            _card(d, (CARD[0], 640, CARD[2], 1060), fill=(255, 255, 255, 22), outline=(*self.tone, 255))
+            d.rectangle((CARD[0] + 60, 1000, CARD[2] - 60, 1014), fill=(*self.tone, 255))
+        elif self.style == "photo_face" and self.photo:
+            self.photo.draw(img, 1.0)
+
+    def ass(self, start, end):
+        ink = _ass_color(self.scheme["ink"])
+        box = _ass_color(self.scheme["box"])
+        txt = _clean(self.text)[:44]
+        out = []
+        if self.style == "big_text":
+            out.append(f"Dialogue: 6,{_t(0)},{_t(end)},Thumb,,0,0,0,,{{\\pos(540,750)\\frz4\\1c{ink}"
+                       f"\\3c{box}\\bord0}}{txt}")
+        elif self.style == "number_punch":
+            val = _clean(self.cover.get("value", ""))[:16]
+            arrow = {"up": "▲ ", "down": "▼ "}.get(self.cover.get("tone"), "")
+            out.append(f"Dialogue: 6,{_t(0)},{_t(end)},ThumbBox,,0,0,0,,{{\\pos(540,500)\\1c{ink}\\3c{box}}}{txt}")
+            out.append(f"Dialogue: 6,{_t(0)},{_t(end)},ThumbNum,,0,0,0,,{{\\pos(540,850)\\1c{_ass_color(self.tone)}}}"
+                       f"{arrow}{val}")
+        elif self.style == "question_mark":
+            out.append(f"Dialogue: 5,{_t(0)},{_t(end)},ThumbQ,,0,0,0,,{{\\pos(540,760)\\1c{box}\\alpha&H90&}}?")
+            out.append(f"Dialogue: 6,{_t(0)},{_t(end)},ThumbBox,,0,0,0,,{{\\pos(540,760)\\1c{ink}\\3c{box}}}{txt}")
+        else:  # photo_face: the photo + logo, the words in a box under them
+            out.append(f"Dialogue: 6,{_t(0)},{_t(end)},ThumbBox,,0,0,0,,{{\\pos(540,1060)\\1c{ink}\\3c{box}}}{txt}")
+        return out
+
+
+def choose_template(script: dict, has_photo: bool, recent: list[tuple[str, str]]) -> tuple[str, str]:
+    """(layout, colour scheme) for this Short's first frame. Never the previous Short's layout or scheme,
+    so no template appears more than twice in a row (it never appears twice in a row at all)."""
+    cover = script.get("cover") if isinstance(script.get("cover"), dict) else {}
+    last_style, last_scheme = recent[-1] if recent else ("", "")
+    used = Counter(st for st, _ in recent)
+    can = {"photo_face": has_photo, "number_punch": bool(str(cover.get("value") or "").strip()),
+           "question_mark": "?" in str(script.get("hook_text") or ""), "big_text": True}
+    styles = [st for st in THUMB_STYLES if can[st] and st != last_style]
+    styles.sort(key=lambda st: (used[st], THUMB_STYLES.index(st)))   # least used lately first
+    style = styles[0] if styles else ("big_text" if last_style != "big_text" else "question_mark")
+    tone = str(script.get("hook_tone") or cover.get("tone") or "").lower()
+    want = {"warning": "red_alert", "down": "red_alert", "up": "emerald"}.get(tone)
+    schemes = [k for k in SCHEMES if k != last_scheme]
+    scheme = want if want in schemes else schemes[(len(recent) + len(str(script.get("hook_text")))) % len(schemes)]
+    return style, scheme
+
+
 def save_cover(mp4: Path, at: float) -> None:
     """Thumbnail = a frame of the finished video (with its burned-in hook text and number)."""
     subprocess.run([ffmpeg_exe(), "-y", "-hide_banner", "-loglevel", "error", "-ss", f"{at:.2f}", "-i", str(mp4),
@@ -498,6 +586,11 @@ def _styles(font: str) -> list[str]:
         st("Handle", 36, color="&H00C8C8C8", outline=2, shadow=0, align=8, mv=78, bold=0),
         st("Disc", 30, color="&H00A0A0A0", outline=2, shadow=0, align=2, mv=int(H - CARD[3] - 64), bold=0),
         st("End", 70, color="&H0015CCFA", align=5, outline=6),
+        # first frame (thumbnail): colours are set per Short with \\1c / \\3c
+        st("Thumb", 150, align=5, outline=0, shadow=0, ml=60, mr=60),
+        st("ThumbBox", 128, align=5, outline=22, shadow=0, border=3, ml=60, mr=60),
+        st("ThumbNum", 190, align=5, outline=6, shadow=3),
+        st("ThumbQ", 900, align=5, outline=0, shadow=0),
     ]
 
 
@@ -540,26 +633,38 @@ def _caption_events(beats: list[Beat]) -> list[str]:
 # ---------- main ----------
 
 def render_video(script: dict, fact_pack: dict, snapshot: dict, handle: str, out_mp4: Path, work: Path,
-                 mood: str = "tense") -> float:
+                 mood: str = "tense", recent_templates: list[tuple[str, str]] | None = None) -> float:
+    """Renders the Short. Sets script["_thumb"] (layout + colour scheme used), script["_hook_seconds"]
+    and script["_credits"]."""
     work.mkdir(parents=True, exist_ok=True)
     beats = [Beat(str(b.get("say", "")).strip(), b.get("visual") or {}, str(b.get("fx") or "none"))
              for b in script["beats"] if str(b.get("say", "")).strip()]
     _tts(beats, 0, DATA_DIR / "cache" / "tts")
+    if beats[0].dur > 2.9:   # the hook must land in the first 3 seconds: say it faster
+        _tts(beats[:1], min(25, int(math.ceil((beats[0].dur / 2.9 - 1) * 110))), DATA_DIR / "cache" / "tts")
     total = _layout(beats)
     if total > MAX_SECONDS:
         extra = min(30, int(math.ceil((total / MAX_SECONDS - 1) * 110)))
         print(f"  {total:.1f}s is long, re-voicing {extra:+d}% faster")
-        _tts(beats, extra, DATA_DIR / "cache" / "tts")
+        _tts(beats[1:], extra, DATA_DIR / "cache" / "tts")   # beat 1 already has its own speed
         total = _layout(beats)
 
     headlines = {int(k): v for k, v in fact_pack.get("headline_map", {}).items()}
     visuals = [make_visual(b, headlines, snapshot, fact_pack.get("charts", [])) for b in beats]
+    from ytauto.newsroom.rules import hook_words
     cover = cover_visual(script.get("cover"), beats[0])
-    script["_credits"] = []
-    if cover:
-        visuals[0] = cover
-        script["_credits"] = cover.credits
-        print(f"  cover: {', '.join(x for x in (script['cover'].get('person'), script['cover'].get('company')) if x)}")
+    style, scheme_name = choose_template(script, cover is not None, recent_templates or [])
+    scheme = SCHEMES[scheme_name]
+    hook = hook_words(_clean(script.get("hook_text") or "") or _short_text(beats[0].say))
+    if cover and style == "photo_face":   # the photo sits higher to leave room for the words
+        cover.cy, cover.badge_y = 560, 560 + 235 - 40
+    thumb = ThumbCard(beats[0], hook, style, scheme, script.get("cover"), cover if style == "photo_face" else None)
+    visuals[0] = thumb
+    script["_credits"] = thumb.credits
+    script["_thumb"] = {"style": style, "scheme": scheme_name}
+    script["_hook_seconds"] = round(beats[0].start + beats[0].dur, 2)   # when the spoken hook ends
+    script["_hook_start"] = round(beats[0].start, 2)
+    print(f"  thumbnail: {style} / {scheme_name}: {hook}")
 
     # audio
     voice = np.zeros(int(total * audio.SR) + audio.SR, dtype=np.float32)
@@ -597,11 +702,7 @@ def render_video(script: dict, fact_pack: dict, snapshot: dict, handle: str, out
              "Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, "
              "Alignment, MarginL, MarginR, MarginV, Encoding", *_styles(font_name), "",
              "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
-    hook = _clean(script.get("hook_text") or "")[:40]
-    hook_end = min(beats[0].end, 3.2) if hook else 0
-    if hook:
-        hook_style = "HookWarn" if str(script.get("hook_tone", "")).lower() == "warning" else "Hook"
-        lines.append(f"Dialogue: 5,{_t(0)},{_t(hook_end)},{hook_style},,0,0,0,,{{\\fscx130\\fscy130\\t(0,180,\\fscx100\\fscy100)}}{hook}")
+    hook_end = beats[0].end     # the first beat's big words are the hook; the topic chip follows
     chip = _clean(script.get("chip") or "MARKET NEWS").upper()[:28]
     lines.append(f"Dialogue: 4,{_t(hook_end)},{_t(total)},Chip,,0,0,0,,{{\\fad(200,0)}} {chip} ")
     lines.append(f"Dialogue: 4,{_t(0)},{_t(total)},Handle,,0,0,0,,{_clean(handle)}")
@@ -612,7 +713,7 @@ def render_video(script: dict, fact_pack: dict, snapshot: dict, handle: str, out
     (work / "captions.ass").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
     # pictures
-    bg = _background()
+    bg = _background(scheme)
     frames = int(round(total * FPS))
     cmd = [ffmpeg_exe(), "-y", "-hide_banner", "-loglevel", "error",
            "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
@@ -641,8 +742,8 @@ def render_video(script: dict, fact_pack: dict, snapshot: dict, handle: str, out
                 v.draw(layer, tb)
                 if tb >= v.animated_until:
                     cache[bi] = layer
-            # beat entrance: slide up + fade
-            k = _ease(tb / 0.25)
+            # beat entrance: slide up + fade (not the first beat: frame 0 is the thumbnail, fully drawn)
+            k = _ease(tb / 0.25) if bi else 1.0
             if k < 1:
                 shifted = Image.new("RGBA", (W, H), (0, 0, 0, 0))
                 shifted.paste(layer, (0, int(50 * (1 - k))))
@@ -666,12 +767,12 @@ def render_video(script: dict, fact_pack: dict, snapshot: dict, handle: str, out
                 frame = Image.blend(frame, Image.new("RGB", (W, H), col), 0.28 * (1 - tb / 0.35))
 
             d = ImageDraw.Draw(frame)
-            d.rectangle((0, 0, int(W * t / total), 9), fill=AMBER)  # progress bar
+            d.rectangle((0, 0, int(W * t / total), 9), fill=scheme["box"])  # progress bar
             proc.stdin.write(frame.tobytes())
     finally:
         proc.stdin.close()
         rc = proc.wait()
     if rc != 0:
         raise RuntimeError(f"ffmpeg failed with exit code {rc}")
-    save_cover(out_mp4, min(1.2, max(beats[0].end - 0.15, 0.3)))
+    save_cover(out_mp4, 0.2)
     return total

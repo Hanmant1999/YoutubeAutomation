@@ -150,6 +150,7 @@ def make_short(voice: str = DEFAULT_VOICE, only_today: bool = False) -> Path:
                 if vix else "")
 
     script = [
+        ("hook", f"Nifty आज {spoken(abs(n_p), 2)} प्रतिशत {'चढ़ा' if n_p >= 0 else 'गिरा'}, लेकिन क्यों?"),
         ("intro", f"{q_hi} निफ्टी {spoken(abs(n_p), 2)} प्रतिशत {_dir_word(n_p)} {spoken(nifty, 0)} पर बंद हुआ, "
                   f"और सेंसेक्स {spoken(abs(s_p), 2)} प्रतिशत {'ऊपर' if s_p >= 0 else 'नीचे'} रहा। देखिए इसकी वजहें।"),
         ("sectors", sector_line(best_sec, sectors[best_sec], worst_sec, sectors[worst_sec])),
@@ -171,6 +172,7 @@ def make_short(voice: str = DEFAULT_VOICE, only_today: bool = False) -> Path:
         "intro": charts.stat_rows_frame(work / "intro.png", LABEL, pretty, q_en, [
             ("Nifty 50", f"{nifty:,.0f}", n_p), ("Sensex", f"{sensex:,.0f}", s_p),
             ("Bank Nifty", f"{bank:,.0f}", b_p)], handle),
+        "hook": charts.outro_frame(work / "hook.png", f"NIFTY {n_p:+.2f}%", "WHY?", handle),
         "sectors": charts.hbar_frame(work / "sectors.png", LABEL, pretty, "SECTORS TODAY", list(sectors.items()),
                                      handle),
         "heavy": charts.hbar_frame(work / "heavy.png", LABEL, pretty, "NIFTY MOVERS (pts)", movers, handle,
@@ -183,7 +185,7 @@ def make_short(voice: str = DEFAULT_VOICE, only_today: bool = False) -> Path:
 
     return build(ShortPlan(
         slug=slug, script=script, frames=frames,
-        title=f"{q_hi} | Nifty {n_p:+.2f}% | {pretty} #shorts",
+        title=f"Nifty आज {n_p:+.2f}% क्यों? 3 वजहें #shorts #nifty",
         description=(f"Market wrap for {pretty}: Nifty 50 {nifty:,.0f} ({n_p:+.2f}%), Sensex {sensex:,.0f} "
                      f"({s_p:+.2f}%), Bank Nifty {bank:,.0f} ({b_p:+.2f}%).\n\n"
                      f"Best sector: {best_sec} ({sectors[best_sec]:+.2f}%). Weakest: {worst_sec} "
@@ -191,7 +193,8 @@ def make_short(voice: str = DEFAULT_VOICE, only_today: bool = False) -> Path:
                      + (f"Biggest Nifty support: {', '.join(s for s, _ in lifters)}. " if lifters else "")
                      + (f"Biggest drag: {', '.join(s for s, _ in draggers)}.\n" if draggers else "\n")
                      + "\nNifty point impact is approximate (market-cap weighted).\n\n"
-                       "#stockmarket #nifty50 #sensex #marketwrap #shorts"),
+                       "Rozana aise market updates ke liye subscribe karein.\n\n#shorts #nifty50 #stockmarket"),
         tags=["why market fell today", "share market news today", "market wrap", "nifty today", "sensex today"],
-        extra={"market_date": d.isoformat()},
+        extra={"market_date": d.isoformat(), "format": "data_wrap", "category": "market", "news_age_hours": 0,
+               "pinned_comment": "कल Nifty green खुलेगा या red? Comment में लिखो"},
     ), voice=voice)

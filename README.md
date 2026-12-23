@@ -57,7 +57,25 @@ Output:
 `.github/workflows/daily-shorts.yml` runs `ytauto daily` every day at about **7 AM and 7 PM IST** on
 GitHub's servers: research the day's market news, build the Shorts, then upload each one. In each run the first video goes
 public on upload and the next ones are scheduled 2 hours apart (7, 9, 11 AM; 7, 9 PM;
-`daily.publish_gap_hours` in `config/niche.yaml`). The morning run makes 3 videos and the evening run 2: both share one day's 10,000 API units (it resets at 1:30 PM IST).
+`daily.publish_gap_hours` in `config/niche.yaml`). Each run makes **one** Short: max 2 a day, at least 6 hours apart (`daily.max_per_day`, `min_gap_hours`).
+
+**Growth rules** (`config/skills/0-growth-rules.md` for Gemini, checked again in `ytauto/newsroom/rules.py`):
+only news under 6 hours old; topics ranked by trend score × learned weights; formats rotate (breaking news,
+myth vs fact, poll, top 3/5, what I'm watching this week), never the same twice in a row; whole title under 60
+characters with max 1 emoji and max 3 hashtags; the first line is a question or shocking fact; the last line is
+one comment question, which is also posted as a comment. Before every upload the run ticks the output checklist
+on its Summary page; a video that fails it is held back, not uploaded.
+
+**Channel memory (`state/`)** is committed back to the repo by the workflows: `shorts_log.csv` (every upload),
+`stats.csv` (views/likes/comments 24h after going public), `reply_drafts.md`, `weights.json`, `weekly_report.md`.
+
+| Workflow | When | What |
+|---|---|---|
+| Engagement | every 2 hours | posts each Short's question comment once it is public (**pin it by hand**: the YouTube API cannot pin), logs 24h stats, drafts replies to new comments for you to review |
+| Weekly Report | Sundays ~8 PM IST | top 3 / bottom 3, raises the weights of what worked and lowers the rest, writes `state/weekly_report.md` |
+
+Posting comments needs the `youtube.force-ssl` permission: `uv run ytauto login finance` grants it; paste the new
+`token.json` into the `YT_TOKEN_JSON` secret if the Engagement run says the permission is missing.
 
 **Style and topics:** Gemini follows `config/shorts_skill.md` plus every `.md` file in `config/skills/` (how videos
 spread, niche, thumbnail, titles, SEO, weekly content pillars). Edit them or add a file; no code change needed.
@@ -67,7 +85,7 @@ explains why people search them. **No repeats:** the channel's last 7 days of up
 waits 48 hours and then returns only with something new (`daily.topic_cooldown_hours`, `topic_memory_days`).
 
 **Timing comes from cron-job.org, not GitHub.** GitHub's own schedule started this repo's runs 14-16 hours
-late, so the workflows have no `schedule:`. cron-job.org jobs (time zone Asia/Kolkata) call GitHub's
+late, so the upload workflows have no `schedule:` (Engagement and Weekly Report do: a late start does no harm there). cron-job.org jobs (time zone Asia/Kolkata) call GitHub's
 "Run workflow" API, with a fine-grained GitHub token that has *Actions: Read and write* on this repo:
 
 | Job | When | URL (POST) | Body |
@@ -82,9 +100,9 @@ if another run started in the last 3 hours, so a repeated call never uploads twi
 - **Holidays:** a format is skipped (not failed) when its data isn't from today, e.g. NSE holidays or IBJA closed.
 - **No duplicates:** titles already on the channel are skipped, so re-running a day is safe.
 - **One failure never blocks the rest.** The run is marked ❌ (GitHub emails you) only if something actually failed.
-- **Cover frame:** the first beat shows a real photo of the person in the news (e.g. Jensen Huang for
-  Nvidia), the company logo and the key number. Shorts have no thumbnail in the feed, so this opening frame
-  is the thumbnail. Pictures come only from Wikimedia Commons via Wikidata (free licenses; NC/ND and
+- **Cover frame:** Shorts have no thumbnail in the feed, so the opening frame is the thumbnail. It shows the
+  hook in 2-4 big words, never a chart, in one of 4 layouts (big text, number, question mark, photo of the
+  person in the news) and 4 colour schemes, rotated so two Shorts in a row never look the same. Pictures come only from Wikimedia Commons via Wikidata (free licenses; NC/ND and
   fair-use files are refused) and are credited in the description. No free photo: logo only; no free logo:
   the company name. Real people are never AI-generated. Story parts open on a close-up of a character with
   the hook text; `partNN.cover.jpg` / `short.cover.jpg` is that frame.

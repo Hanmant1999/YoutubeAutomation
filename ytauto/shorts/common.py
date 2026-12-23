@@ -7,9 +7,8 @@ from ytauto.assets.voice import DEFAULT_VOICE, synthesize
 from ytauto.config import DATA_DIR, load_niche
 from ytauto.video.assemble import Segment, render
 
-DISCLAIMER_SPOKEN = "सिर्फ़ जानकारी के लिए, निवेश की सलाह नहीं। रोज़ के अपडेट्स के लिए सब्सक्राइब करें।"
-DISCLAIMER_TEXT = ("Educational content only, not investment advice. We are not SEBI registered. "
-                   "Please do your own research or consult a registered adviser.")
+DISCLAIMER_SPOKEN = "सिर्फ़ जानकारी के लिए, निवेश की सलाह नहीं।"
+DISCLAIMER_TEXT = "Not SEBI registered. Educational only, not investment advice."
 
 
 class Skip(Exception):
@@ -44,6 +43,11 @@ def work_dir(slug: str) -> Path:
 def build(plan: ShortPlan, voice: str = DEFAULT_VOICE) -> Path:
     out_dir = DATA_DIR / "output" / plan.slug
     work = out_dir / "_work"
+    from ytauto.newsroom.rules import fit_title
+    question = str(plan.extra.get("pinned_comment") or "").strip()
+    if question:   # every Short ends on one direct comment question (rules.py)
+        plan.script.append(("question", question))
+        plan.frames["question"] = plan.frames[plan.script[-2][0]]
     print("> Generating voiceover")
     segments = []
     for key, text in plan.script:
@@ -52,8 +56,10 @@ def build(plan: ShortPlan, voice: str = DEFAULT_VOICE) -> Path:
     print("> Assembling video")
     mp4 = render(segments, out_dir / "short.mp4")
     ch = channel()
+    hashtags = [w for w in plan.title.split() if w.startswith("#") and w != "#shorts"]
     meta = {
-        "title": plan.title[:100],
+        "title": fit_title(plan.title, hashtags),
+        "hook_seconds": round(segments[0].duration, 2), "hook_start": 0.0,
         "description": plan.description + "\n\n" + DISCLAIMER_TEXT,
         "tags": [t for t in [ch.get("name", ""), "share market", "stock market hindi", *plan.tags] if t][:30],
         "category_id": "27",                 # Education

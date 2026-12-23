@@ -61,14 +61,15 @@ def make_short(voice: str = DEFAULT_VOICE, include_sme: bool = False, only_today
 
     countdown = list(reversed(list(enumerate(picks, start=1))))
     top = picks[0]
-    hook = f"किस IPO का GMP सबसे ज़्यादा है? {top['name']} का करीब {spoken(top['gmp_pct'], 0)} प्रतिशत! देखिए टॉप {len(picks)}।"
-    script = [("intro", hook)]
+    hook = "किस IPO का GMP सबसे ज़्यादा है?"
+    script = [("hook", hook), ("intro", f"{top['name']} का करीब {spoken(top['gmp_pct'], 0)} प्रतिशत! देखिए टॉप {len(picks)}।")]
     script += [(f"ipo{rank}", ipo_line(rank, r)) for rank, r in countdown]
     script.append(("outro", "GMP अनौपचारिक है और बदल सकता है। " + DISCLAIMER_SPOKEN))
 
     print("> Rendering frames")
     frames = {"intro": charts.hbar_frame(work / "intro.png", LABEL, pretty, "IPO GMP TODAY",
-                                         [(short_name(r["name"]), r["gmp_pct"]) for r in picks], handle)}
+                                         [(short_name(r["name"]), r["gmp_pct"]) for r in picks], handle),
+              "hook": charts.outro_frame(work / "hook.png", "IPO GMP", "WHO'S TOP?", handle)}
     for rank, r in countdown:
         fields = [("Price", f"₹{r['price']:,.0f}"), ("GMP", f"₹{r['gmp']:g}"),
                   ("Est. listing", f"₹{r['price'] + r['gmp']:,.0f}"),
@@ -85,12 +86,14 @@ def make_short(voice: str = DEFAULT_VOICE, include_sme: bool = False, only_today
 
     return build(ShortPlan(
         slug=slug, script=script, frames=frames,
-        title=f"IPO GMP Today | {', '.join(r['name'] for r in picks)} | {pretty} #shorts",
+        title=f"{short_name(top['name'])} IPO: GMP क्या कह रहा है? #shorts #ipo",
         description=(f"IPO grey market premium (GMP) for open and upcoming IPOs, {pretty}.\n\n"
                      + "\n".join(f"#{i} {r['name']}: price ₹{r['price']:,.0f}, GMP ₹{r['gmp']:g} "
                                  f"({r['gmp_pct']:+.2f}%), {STATUS[r['status']].lower()}"
                                  for i, r in enumerate(picks, 1))
-                     + f"\n\nGMP data: {GMP_URL} (unofficial, indicative only).\n\n#ipo #ipogmp #ipoalert #shorts"),
+                     + f"\n\nGMP data: {GMP_URL} (unofficial, indicative only). Aap kis IPO mein apply kar rahe hain? Comment karein."
+                     "\n\n#shorts #ipo #ipogmp"),
         tags=["ipo gmp today", "ipo gmp", "upcoming ipo", "ipo review hindi", *[r["name"] for r in picks]],
-        extra={"market_date": today.isoformat()},
+        extra={"market_date": today.isoformat(), "format": "data_ipo", "category": "ipo", "news_age_hours": 0,
+               "pinned_comment": "क्या आप इनमें से किसी IPO में apply करेंगे? Comment में YES या NO लिखो"},
     ), voice=voice)

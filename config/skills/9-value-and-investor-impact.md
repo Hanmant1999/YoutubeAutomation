@@ -16,5 +16,5 @@ The viewer should finish the Short thinking: "I understood something useful. I s
 **Value test**: if the viewer could get it all from the headline, the script is not good enough. Explain one thing the headline does not.
 
 **Ending**
-- Ask for an opinion on this exact story: "आपको क्या लगता है...? Comment में बताओ".
-- Then one short line: like if the information helped, subscribe for more like it. Give the reason, do not beg.
+- An optional short like/subscribe line, then the LAST line: one direct, easy question on this exact story
+  that asks for a comment ("Comment में YES या NO लिखो", "A या B?"). Easy questions get answered.

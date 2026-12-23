@@ -1,0 +1,40 @@
+name: Weekly Report
+
+# Every Sunday ~8 PM IST: top 3 / bottom 3 Shorts of the week from state/stats.csv, nudge the topic and
+# format weights the newsroom ranks with (state/weights.json), write state/weekly_report.md.
+on:
+  schedule:
+    - cron: "30 14 * * 0"
+  workflow_dispatch:
+
+concurrency:
+  group: weekly-report
+  cancel-in-progress: false
+
+permissions:
+  contents: write        # commits state/
+
+jobs:
+  weekly:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+
+      - name: Install Python + dependencies
+        run: uv sync --frozen
+
+      - name: Weekly learning loop
+        env:
+          YT_TOKEN_JSON: ${{ secrets.YT_TOKEN_JSON }}
+          PYTHONIOENCODING: utf-8
+          PYTHONUNBUFFERED: "1"
+        run: uv run ytauto weekly
+
+      - name: Save channel memory (state/)
+        if: always()
+        run: bash scripts/save_state.sh "Weekly report + weights"

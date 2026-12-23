@@ -39,6 +39,9 @@ def main() -> None:
 
     sub.add_parser("demand", help="show what people are searching on YouTube + Google right now (free)")
 
+    sub.add_parser("engage", help="post question comments, log 24h stats, draft comment replies (every 2 hours)")
+    sub.add_parser("weekly", help="weekly report: top/bottom 3 Shorts, update topic + format weights (Sundays)")
+
     sub.add_parser("whoami", help="sign in and show which YouTube channel uploads will go to")
 
     lg = sub.add_parser("login", help="sign in to a channel with permission to upload and edit videos")
@@ -113,6 +116,12 @@ def main() -> None:
         fmts = [f.strip() for f in args.formats.split(",") if f.strip()] if args.formats else None
         sys.exit(run_daily(fmts, upload_videos=not args.no_upload, privacy=args.privacy,
                            only_today=not args.any_date, count=args.count))
+    elif args.cmd == "engage":
+        from ytauto.engage import run_engage
+        sys.exit(run_engage())
+    elif args.cmd == "weekly":
+        from ytauto.weekly import run_weekly
+        sys.exit(run_weekly())
     elif args.cmd == "demand":
         from ytauto.newsroom.demand import as_text, search_demand
         print(as_text(search_demand()))

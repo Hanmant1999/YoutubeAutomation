@@ -16,18 +16,20 @@ KINDS = {
     "gainers": {
         "label": "NIFTY 50 · TOP GAINERS",
         "headline": "TOP 3 GAINERS",
-        "hook": "आज निफ्टी 50 में सबसे ज़्यादा किसने कमाया? ये रहे आज के टॉप 3 गेनर्स।",
+        "hook": "आज निफ्टी 50 में सबसे ज़्यादा किसने कमाया?",
         "move": "{pct} प्रतिशत की तेज़ी",
         "title": "Top 3 Gainers Today",
         "title_hi": "आज के टॉप 3 गेनर्स",
+        "title_q": "आज Nifty में सबसे ज़्यादा कौन उछला? 📈",
     },
     "losers": {
         "label": "NIFTY 50 · TOP LOSERS",
         "headline": "TOP 3 LOSERS",
-        "hook": "आज निफ्टी 50 में सबसे ज़्यादा कौन गिरा? ये रहे आज के टॉप 3 लूज़र्स।",
+        "hook": "आज निफ्टी 50 में सबसे ज़्यादा कौन गिरा?",
         "move": "{pct} प्रतिशत की गिरावट",
         "title": "Top 3 Losers Today",
         "title_hi": "आज के टॉप 3 लूज़र्स",
+        "title_q": "आज Nifty में सबसे ज़्यादा कौन गिरा? 📉",
     },
 }
 
@@ -74,11 +76,12 @@ def make_short(kind: str = "gainers", voice: str = DEFAULT_VOICE, handle: str | 
     syms = ", ".join(s["symbol"] for s in stats)
     return build(ShortPlan(
         slug=slug, script=script, frames=frames,
-        title=f"{spec['title_hi']} | {syms} | {pretty_date} #shorts",
+        title=f"{spec['title_q']} #shorts #nifty50",
         description=(f"{spec['title']} on NSE Nifty 50 ({pretty_date}).\n\n"
                      + "\n".join(f"#{i} {s['symbol']} {s['pct_change']:+.2f}%  close ₹{s['close']:,.2f}"
                                  for i, s in enumerate(stats, 1))
-                     + "\n\nData: NSE closing prices.\n\n#stockmarket #sharemarket #nifty50 #shorts"),
+                     + "\n\nData: NSE closing prices. Rozana aise updates ke liye subscribe karein.\n\n#shorts #nifty50 #stockmarket"),
         tags=["nifty 50", spec["title"].lower(), "stock market news today", *[s["symbol"] for s in stats]],
-        extra={"market_date": market_date},
+        extra={"market_date": market_date, "format": f"data_{kind}", "category": "stock", "news_age_hours": 0,
+               "pinned_comment": "इनमें से कौन सा share आपके पास है? Comment में लिखो"},
     ), voice=voice)

@@ -149,7 +149,7 @@ def recent_uploads(limit: int = 50) -> list[dict]:
     out = []
     for vid, it in zip(ids, items):
         when = datetime.fromisoformat(it["snippet"]["publishedAt"].replace("Z", "+00:00"))
-        out.append({"title": it["snippet"]["title"], "views": views.get(vid, 0),
+        out.append({"id": vid, "title": it["snippet"]["title"], "views": views.get(vid, 0), "uploaded": when,
                     "hours_ago": max((now - when).total_seconds() / 3600, 0)})
     return sorted(out, key=lambda r: r["hours_ago"])
 
@@ -211,3 +211,25 @@ def upload(video_dir: Path, privacy: str = "private", publish_at: str | None = N
     meta_path.write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"  uploaded: {meta['youtube']['url']} (privacy: {meta['youtube']['privacy']})")
     return vid
+
+
+def comment_client():
+    """A client allowed to write comments (youtube.force-ssl). `ytauto login finance` grants it."""
+    return youtube("finance", tuple(EDIT_SCOPES))
+
+
+def post_comment(video_id: str, text: str) -> str:
+    """Posts `text` as a top-level comment from the channel itself; returns the comment id (50 quota units).
+    The YouTube Data API cannot pin comments: pin it in YouTube Studio > Comments (or the Studio app)."""
+    body = {"snippet": {"videoId": video_id, "topLevelComment": {"snippet": {"textOriginal": text}}}}
+    resp = comment_client().commentThreads().insert(part="snippet", body=body).execute()
+    return resp["id"]
+
+
+def privacy_of(ids: list[str]) -> dict[str, str]:
+    """{video id: public|private|unlisted} (1 unit per 50 videos)."""
+    out = {}
+    for i in range(0, len(ids), 50):
+        for v in youtube().videos().list(part="status", id=",".join(ids[i:i + 50])).execute().get("items", []):
+            out[v["id"]] = v["status"]["privacyStatus"]
+    return out

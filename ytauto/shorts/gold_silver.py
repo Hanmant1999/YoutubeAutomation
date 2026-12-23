@@ -46,9 +46,9 @@ def make_short(voice: str = DEFAULT_VOICE, only_today: bool = False) -> Path:
     big_move = max(abs(g_p), abs(s_p))
     if big_move >= 1:
         mover, p = ("सोना", g_p) if abs(g_p) >= abs(s_p) else ("चांदी", s_p)
-        hook = f"आज {mover} {spoken(abs(p))} प्रतिशत {'उछला' if p > 0 else 'टूटा'}! देखिए आज का सोना-चांदी का भाव।"
+        hook = f"आज {mover} {spoken(abs(p))} प्रतिशत {'उछला' if p > 0 else 'टूटा'}!"
     else:
-        hook = "सोना खरीदने से पहले देख लीजिए आज का भाव। ये रहे आज के सोना-चांदी के रेट।"
+        hook = "सोना खरीदने से पहले: आज का भाव क्या है?"
 
     def trend(name, pct, fem=False):
         word = ("बढ़ी" if fem else "बढ़ा") if pct > 0 else ("घटी" if fem else "घटा")
@@ -79,14 +79,15 @@ def make_short(voice: str = DEFAULT_VOICE, only_today: bool = False) -> Path:
 
     return build(ShortPlan(
         slug=slug, script=script, frames=frames,
-        title=f"आज का सोना-चांदी भाव | Gold {inr(g24[-1])} | Silver {inr(sv[-1])} | {pretty} #shorts",
+        title=f"Gold आज {'महंगा' if g_p > 0 else 'सस्ता'} हुआ, कितना? #shorts #goldrate",
         description=(f"Gold & silver rates today ({pretty}), IBJA closing rates.\n\n"
                      f"Gold 24K: {inr(g24[-1])} / 10 g ({g_p:+.2f}%, {g_d:+,.0f})\n"
                      f"Gold 22K: {inr(g22[-1])} / 10 g ({g22_p:+.2f}%)\n"
                      f"Silver 999: {inr(sv[-1])} / kg ({s_p:+.2f}%, {s_d:+,.0f})\n\n"
                      "Source: IBJA (ibjarates.com). Rates exclude GST and making charges.\n\n"
-                     "#goldrate #silverrate #goldpricetoday #shorts"),
+                     "Rozana gold rate ke liye subscribe karein.\n\n#shorts #goldrate #silverrate"),
         tags=["gold rate today", "silver rate today", "gold price today", "aaj ka sone ka bhav", "chandi ka bhav",
               "ibja rate"],
-        extra={"market_date": d.isoformat()},
+        extra={"market_date": d.isoformat(), "format": "data_gold", "category": "gold_silver", "news_age_hours": 0,
+               "pinned_comment": "आप अभी Gold खरीदेंगे या रुकेंगे? Comment में लिखो"},
     ), voice=voice)

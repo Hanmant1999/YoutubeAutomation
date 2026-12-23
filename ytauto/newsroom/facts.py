@@ -69,7 +69,7 @@ def build_fact_pack(topic: dict, headlines: list[dict], snapshot: dict, extra: l
         except Exception as e:  # noqa: BLE001
             print(f"  ! chart {k} unavailable: {e}")
     fmt = topic.get("format", "")
-    if fmt in ("market_pulse", "money_update", "concept_from_news") or not charts:
+    if fmt in ("top_list", "watching_week", "poll") or not charts:
         lines.append("[market today] " + json.dumps(snapshot, ensure_ascii=False))
     return {**topic, "facts": "\n".join(lines), "charts": charts, "headline_map": headline_map,
             "today": str(date.today())}
