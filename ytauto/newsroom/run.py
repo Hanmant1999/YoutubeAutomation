@@ -17,8 +17,8 @@ from ytauto.runtime import now_ist, today_ist
 from ytauto.shorts.common import DISCLAIMER_TEXT
 from ytauto.story import seo
 
-MOODS = {"breaking_news": "tense", "myth_vs_fact": "mystery", "poll": "adventure", "top_list": "adventure",
-         "watching_week": "inspiring"}
+MOODS = {"breaking_news": "tense", "lesson": "inspiring", "myth_vs_fact": "mystery", "poll": "adventure",
+         "top_list": "adventure", "watching_week": "inspiring"}
 DEFAULT_CTA = "ऐसे ही आसान market updates के लिए channel subscribe कर लीजिए।"
 BASE_TAGS = ["share market", "stock market news", "शेयर बाजार", "share market news hindi", "finance talk"]
 

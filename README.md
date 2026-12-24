@@ -56,11 +56,12 @@ Output:
 
 `.github/workflows/daily-shorts.yml` runs `ytauto daily` every day at about **7 AM and 7 PM IST** on
 GitHub's servers: research the day's market news, build the Shorts, then upload each one. In each run the first video goes
-public on upload and the next ones are scheduled 2 hours apart (7, 9, 11 AM; 7, 9 PM;
-`daily.publish_gap_hours` in `config/niche.yaml`). Each run makes **one** Short: max 2 a day, at least 6 hours apart (`daily.max_per_day`, `min_gap_hours`).
+public on upload and the next ones are scheduled 2 hours apart: the morning run makes **3** Shorts (7, 9, 11 AM),
+the evening run **2** (7, 9 PM), max 5 a day (`daily` in `config/niche.yaml`: `count_morning`, `count_afternoon`,
+`publish_gap_hours`, `min_gap_hours`, `max_per_day`).
 
 **Growth rules** (`config/skills/0-growth-rules.md` for Gemini, checked again in `ytauto/newsroom/rules.py`):
-only news under 6 hours old; topics ranked by trend score × learned weights; formats rotate (breaking news,
+only news under 6 hours old; topics ranked by trend score × learned weights; formats rotate (breaking news, lesson,
 myth vs fact, poll, top 3/5, what I'm watching this week), never the same twice in a row; whole title under 60
 characters with max 1 emoji and max 3 hashtags; the first line is a question or shocking fact; the last line is
 one comment question, which is also posted as a comment. Before every upload the run ticks the output checklist
@@ -72,7 +73,7 @@ on its Summary page; a video that fails it is held back, not uploaded.
 | Workflow | When | What |
 |---|---|---|
 | Engagement | every 2 hours | posts each Short's question comment once it is public (**pin it by hand**: the YouTube API cannot pin), logs 24h stats, drafts replies to new comments for you to review |
-| Weekly Report | Sundays ~8 PM IST | top 3 / bottom 3, raises the weights of what worked and lowers the rest, writes `state/weekly_report.md` |
+| Weekly Report | Sundays ~8 PM IST | top 3 / bottom 3, raises the weights of what worked and lowers the rest, writes `state/weekly_report.md`; then Gemini rewrites `config/skills/5-channel-evidence.md` from the stats (`ytauto review`, checked in code, logged in `state/strategy_log.md`) |
 
 Posting comments needs the `youtube.force-ssl` permission: `uv run ytauto login finance` grants it; paste the new
 `token.json` into the `YT_TOKEN_JSON` secret if the Engagement run says the permission is missing.

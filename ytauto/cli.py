@@ -41,6 +41,8 @@ def main() -> None:
 
     sub.add_parser("engage", help="post question comments, log 24h stats, draft comment replies (every 2 hours)")
     sub.add_parser("weekly", help="weekly report: top/bottom 3 Shorts, update topic + format weights (Sundays)")
+    rv = sub.add_parser("review", help="Gemini rewrites config/skills/5-channel-evidence.md from the stats (Sundays)")
+    rv.add_argument("--dry-run", action="store_true", help="print the new text, save nothing")
 
     sub.add_parser("whoami", help="sign in and show which YouTube channel uploads will go to")
 
@@ -122,6 +124,9 @@ def main() -> None:
     elif args.cmd == "weekly":
         from ytauto.weekly import run_weekly
         sys.exit(run_weekly())
+    elif args.cmd == "review":
+        from ytauto.review import run_review
+        sys.exit(run_review(write=not args.dry_run))
     elif args.cmd == "demand":
         from ytauto.newsroom.demand import as_text, search_demand
         print(as_text(search_demand()))

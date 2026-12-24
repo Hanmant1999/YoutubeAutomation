@@ -10,13 +10,15 @@ import re
 from collections import Counter
 
 TITLE_MAX = 60
-FORMATS = ["breaking_news", "myth_vs_fact", "poll", "top_list", "watching_week"]
-FORMAT_NAMES = {"breaking_news": "Breaking news explainer", "myth_vs_fact": "Myth vs fact",
+FORMATS = ["breaking_news", "lesson", "myth_vs_fact", "poll", "top_list", "watching_week"]
+FORMAT_NAMES = {"breaking_news": "Breaking news explainer",
+                "lesson": "Lesson from today's news: before you decide, check this",
+                "myth_vs_fact": "Myth vs fact",
                 "poll": "Poll / which would you pick", "top_list": "Top 3 / Top 5 list",
                 "watching_week": "What I'm watching this week"}
 CATEGORIES = ["gold_silver", "ipo", "stock", "market", "rbi_macro", "personal_finance", "global"]
-TITLE_PATTERNS = ["why_question", "what_next", "number_list", "myth_check", "dilemma", "which_pick",
-                  "warning", "watchlist", "hidden_truth"]
+TITLE_PATTERNS = ["before_you", "mistake", "why_question", "what_next", "number_list", "myth_check", "dilemma",
+                  "which_pick", "warning", "watchlist", "hidden_truth"]
 
 _EMOJI = re.compile("[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF\u2190-\u21FF\u2300-\u23FF]\uFE0F?")
 _GREETINGS = re.compile(r"दोस्तों|नमस्ते|नमस्कार|स्वागत|hello|\bhi\b|namaste|dosto|welcome|finance talk|फाइनेंस टॉक|"

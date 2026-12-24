@@ -4,8 +4,8 @@ mode "newsroom" (default): research what is buzzing today (trending Shorts, news
 Gemini pick topics and write fact-checked scripts, render them. If that produces no video at all
 (Gemini down, no fresh news), one classic data format fills in. Passing --formats runs only the classic formats.
 
-Growth rules (config/niche.yaml daily + ytauto/newsroom/rules.py): max 2 Shorts a day, at least 6 hours apart,
-and every video passes the output checklist before it is uploaded. Every upload is logged in state/.
+Growth rules (config/niche.yaml daily + ytauto/newsroom/rules.py): max_per_day Shorts a day, at least min_gap_hours
+apart, and every video passes the output checklist before it is uploaded. Every upload is logged in state/.
 
 One video failing never stops the others. Exit code is 1 only if something actually failed.
 """
@@ -52,7 +52,8 @@ def run_daily(formats: list[str] | None = None, upload_videos: bool = True, priv
     cfg = load_niche()
     daily_cfg = cfg.get("daily", {})
     mode = "classic" if formats else daily_cfg.get("mode", "newsroom")
-    # Growth rules: max 2 Shorts a day, at least 6 hours apart (one per run: ~7 AM and ~7 PM IST).
+    # Growth rules (niche.yaml): per-day limit and spacing; the first Short of a run goes public at once,
+    # the rest are scheduled `gap` hours apart (morning 7/9/11 AM, evening 7/9 PM IST).
     max_per_day = int(daily_cfg.get("max_per_day", 2))
     min_gap = float(daily_cfg.get("min_gap_hours", 6))
     max_age = float(daily_cfg.get("max_news_age_hours", 6))

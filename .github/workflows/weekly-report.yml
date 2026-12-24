@@ -1,7 +1,8 @@
 name: Weekly Report
 
 # Every Sunday ~8 PM IST: top 3 / bottom 3 Shorts of the week from state/stats.csv, nudge the topic and
-# format weights the newsroom ranks with (state/weights.json), write state/weekly_report.md.
+# format weights the newsroom ranks with (state/weights.json), write state/weekly_report.md, then let Gemini
+# rewrite config/skills/5-channel-evidence.md from the evidence.
 on:
   schedule:
     - cron: "30 14 * * 0"
@@ -35,6 +36,15 @@ jobs:
           PYTHONUNBUFFERED: "1"
         run: uv run ytauto weekly
 
+      # Gemini rewrites config/skills/5-channel-evidence.md (what works on our channel) from the stats.
+      # Checked in code before saving; skipped with too little data; never fails the run (ytauto/review.py).
+      - name: Automatic strategy review
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PYTHONIOENCODING: utf-8
+          PYTHONUNBUFFERED: "1"
+        run: uv run ytauto review
+
       - name: Save channel memory (state/)
         if: always()
-        run: bash scripts/save_state.sh "Weekly report + weights"
+        run: bash scripts/save_state.sh "Weekly report + weights" config/skills/5-channel-evidence.md

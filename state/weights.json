@@ -1,0 +1,22 @@
+{
+  "format": {
+    "lesson": 1.25
+  },
+  "category": {
+    "ipo": 1.3,
+    "stock": 1.15,
+    "personal_finance": 1.1,
+    "rbi_macro": 1.0,
+    "market": 0.8,
+    "global": 0.8,
+    "gold_silver": 0.7
+  },
+  "history": [
+    {
+      "date": "2026-12-24",
+      "shorts": 92,
+      "subscribers": 158,
+      "note": "Starting priors from the channel's first 92 uploads (median views by topic; see config/skills/5-channel-evidence.md). The weekly report adjusts them from here."
+    }
+  ]
+}

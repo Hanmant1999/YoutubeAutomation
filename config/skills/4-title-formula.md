@@ -2,9 +2,12 @@
 
 - The WHOLE title under 60 characters with hashtags (text 25-45 characters + "#shorts" + max one more).
 - Start with the curiosity hook; keep the keyword people type (Gold, IPO name, stock name) in it.
-- Max 1 emoji. No "|" separated lists. Never lie: clickbait kills retention.
+- No emoji by default (one only for a real warning). No "|" separated lists. Never lie: clickbait kills retention.
+- Specific beats loud: "Supreet IPO Day 2: Apply या Avoid?" beats "IPO में बड़ा खेल? 🚨".
 
 Patterns (label each title with one; no pattern more than twice a week):
+- before_you: "IPO में पैसा लगाने से पहले ये जान लें" (the pattern of our best video ever)
+- mistake: "Home Loan लेते वक्त ये गलती मत करना"
 - why_question: "Gold आज क्यों टूटा?"
 - what_next: "RBI के फैसले के बाद अब क्या?"
 - number_list: "आज के 3 Stocks जो सबसे ज़्यादा उड़े"

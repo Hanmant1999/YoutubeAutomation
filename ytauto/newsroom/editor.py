@@ -76,11 +76,16 @@ Rules:
   similar Shorts + how fresh and big the news is. Be strict: most topics are 30-60, only a real buzz is 80+.
 - Strongly prefer a story that answers something people are searching now (list above), when a headline or the
   market numbers give real facts for it. Never pick a search that has no facts behind it.
-- Strong topics: gold/silver price, Fed/RBI rate decisions, upcoming IPOs, popular stock news, FII/DII moves,
-  famous investors (Vijay Kedia, Shankar Sharma, ...), big Nifty/Sensex levels. Prefer events with a specific
-  upcoming date (results day, IPO opening, policy meeting).
+- Strong topics FOR US (our own views, see the channel-evidence skill): IPOs the viewer must decide on (open
+  now / opening soon / just listed), one named company's big move and its real reason, a money decision many
+  viewers face (FD vs SIP, a loan rate, a tax rule), famous investors' buys. Weak for us: daily gold/silver price
+  (only a record or a 2%+ move), routine Nifty recaps, foreign news with no Indian investor angle.
+  Prefer events with a specific upcoming date (results day, IPO opening, policy meeting).
 - Every candidate must be a different subject, and no two candidates in a row may share a format. Formats:
   breaking_news (breaking news explainer: what happened + why + what it means for your money),
+  lesson (today's news is only the trigger; the Short teaches a durable lesson for a decision many viewers
+        face: "IPO में पैसा लगाने से पहले ये 3 बातें check करो" on an IPO opening today. Still useful in a
+        month, so it keeps getting views. Our best video ever was this kind),
   myth_vs_fact (a common belief about this news vs what the facts say),
   poll ("which would you pick?": two clear options from today's news, viewers vote in the comments;
         options are choices or opinions, never a stock tip),
@@ -120,6 +125,11 @@ WHAT MAKES PEOPLE WATCH TO THE END AND SUBSCRIBE:
   (red) for a fall/crash/risk, "up" for a rise, else "normal".
 - Follow the topic's FORMAT:
   breaking_news: HOOK -> WHAT happened (number, name) -> WHY -> IMPACT on a retail investor -> WATCH next -> QUESTION.
+  lesson: HOOK (the decision the viewer faces, or the costly mistake: "IPO में apply करने से पहले रुको!") ->
+     the news in ONE beat (name + one number from the FACTS) -> 2-3 things to check before deciding, one beat
+     each, where to find it (RHP, company filing, bank's site, the app) and what a red flag looks like ->
+     the one-line rule to remember -> QUESTION. The checks are plain, widely known investor practice; add no
+     number that is not in the FACTS. Never say whether to apply/buy; teach how to judge.
   myth_vs_fact: HOOK ("क्या ये सच है?") -> MYTH (the belief, clearly called a myth, text visual "MYTH: ...") ->
      FACT (what the FACTS say, with a number) -> why it matters for your money -> QUESTION.
   poll: HOOK with the two options -> one fact for option A -> one fact for option B -> what each means for whom ->
@@ -156,10 +166,11 @@ SEO for each video (Hindi audience, mix Devanagari and English keywords people t
 - title_options: 5 titles ranked best to worst. The WHOLE title must stay under 60 characters with
   " #shorts #topic" added, so each title text is 25-45 characters WITHOUT hashtags. Start with a curiosity
   hook ("Gold क्यों टूटा आज?", "OYO IPO: Apply या Skip?", "ये 3 Stocks आज क्यों उड़े?"), keep the trending
-  keyword (Gold, Fed, IPO name, stock name) in it, max 1 emoji (or none), no hashtags, no "|" lists, no dates
+  keyword (Gold, Fed, IPO name, stock name) in it, no emoji (one only for a real warning), no hashtags, no "|" lists, no dates
   unless the date is the news, no ALL CAPS sentences, no clickbait the video does not answer.
-  pattern: one of why_question, what_next, number_list, myth_check, dilemma, which_pick, warning, watchlist,
-  hidden_truth. Give the 5 options at least 3 different patterns.
+  pattern: one of before_you ("IPO में पैसा लगाने से पहले ये जान लें"), mistake ("SIP में ये गलती मत करना"),
+  why_question, what_next, number_list, myth_check, dilemma, which_pick, warning, watchlist, hidden_truth.
+  Give the 5 options at least 3 different patterns.
 - Patterns used twice in the last 7 days (the code rejects a third): {patterns}
 - Do not reuse the wording of these recent titles of ours:
 {recent}
@@ -299,8 +310,9 @@ date, name, or a cause-effect stated as certain.
 
 Do NOT list: a belief the TEXT clearly labels as a myth and then corrects (myth vs fact videos), the two options
 of a poll, opinions asked as questions, requests to comment/like/subscribe, plain definitions, what the viewer
-should watch next, translations/paraphrases of the facts, or possible effects on investors worded as a
-possibility using widely known finance logic.
+should watch next, general investor checklists (what to check before deciding and where to find it),
+translations/paraphrases of the facts, or possible effects on investors worded as a possibility using widely
+known finance logic.
 
 {videos}
 
