@@ -13,7 +13,7 @@ The viewer should finish the Short thinking: "I understood something useful. I s
 3. IMPACT on a retail investor: positive, negative or mixed, for WHOM (holders, new investors, SIP, borrowers, IPO applicants) and HOW it reaches their money.
 4. WATCH: one thing to check next (a date, a level, a document). Never "buy" or "sell".
 
-**Value test**: if the viewer could get it all from the headline, the script is not good enough. Explain one thing the headline does not.
+**Value test**: if the viewer could get it all from the headline, the script is not good enough. Explain at least three things the headline does not (see 6-depth-and-pace.md).
 
 **Ending**
 - An optional short like/subscribe line, then the LAST line: one direct, easy question on this exact story

@@ -41,6 +41,9 @@ def main() -> None:
 
     sub.add_parser("engage", help="post question comments, log 24h stats, draft comment replies (every 2 hours)")
     sub.add_parser("weekly", help="weekly report: top/bottom 3 Shorts, update topic + format weights (Sundays)")
+    tr = sub.add_parser("trends", help="24-hour trend scan of our niche + strategist analysis (runs before every daily run)")
+    tr.add_argument("--count", type=int, default=3, help="slots to plan (default 3)")
+    tr.add_argument("--save", action="store_true", help="also write state/trend_brief.md + trend_history.csv")
     rv = sub.add_parser("review", help="Gemini rewrites config/skills/5-channel-evidence.md from the stats (Sundays)")
     rv.add_argument("--dry-run", action="store_true", help="print the new text, save nothing")
 
@@ -124,6 +127,9 @@ def main() -> None:
     elif args.cmd == "weekly":
         from ytauto.weekly import run_weekly
         sys.exit(run_weekly())
+    elif args.cmd == "trends":
+        from ytauto.newsroom.run import trend_brief
+        sys.exit(trend_brief(args.count, save=args.save))
     elif args.cmd == "review":
         from ytauto.review import run_review
         sys.exit(run_review(write=not args.dry_run))

@@ -150,7 +150,26 @@ def script_problems(video: dict) -> list[str]:
     opts = video.get("title_options") or []
     if opts and not any(title_text_fits(o.get("title", "")) for o in opts if isinstance(o, dict)):
         out.append(f"every title is too long: titles must be at most {TITLE_MAX - 8} characters without hashtags")
+    lo, hi = script_words()
+    n = sum(len(str(b.get("say") or "").split()) for b in beats)
+    if n < lo - 15:   # a little slack: the rewrite is for scripts that only touch the topic
+        out.append(f"the script is too thin ({n} spoken words): write {lo}-{hi} words that teach at least 3 things "
+                   "the headline does not tell (the cause, a term explained, the effect on the viewer's money, "
+                   "what to check and where)")
     return out
+
+
+def voice_rate() -> int:
+    """Narration speed in % faster than normal (niche.yaml daily.voice_rate_percent)."""
+    from ytauto.config import load_niche
+    return int((load_niche().get("daily") or {}).get("voice_rate_percent", 25))
+
+
+def script_words(rate: int | None = None) -> tuple[int, int]:
+    """Spoken words that fill a 45-55 second Short at this voice speed: 110-140 at +25%.
+    (The Hindi voice says about 2 words a second at normal speed, plus pauses between beats.)"""
+    k = 1 + (voice_rate() if rate is None else rate) / 100
+    return int(round(88 * k / 5) * 5), int(round(112 * k / 5) * 5)
 
 
 def checklist(meta: dict, *, previous_format: str, uploads_today: int, max_per_day: int, max_news_age: float) -> dict:

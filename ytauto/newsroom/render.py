@@ -18,7 +18,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 from ytauto.assets.voice import Word, synthesize
-from ytauto.config import DATA_DIR
+from ytauto.config import DATA_DIR, load_niche
 from ytauto.media import ffmpeg_exe
 from ytauto.newsroom.facts import PERIOD_DAYS, series_for
 from ytauto.runtime import caption_font
@@ -26,9 +26,11 @@ from ytauto.story import audio
 
 W, H, FPS = 1080, 1920, 30
 VOICE = "hi-IN-MadhurNeural"
-BASE_RATE = 12
+_daily = (load_niche().get("daily") or {})
+BASE_RATE = int(_daily.get("voice_rate_percent", 25))          # +25% = 1.25x: more knowledge per Short
+MAX_RATE = max(int(_daily.get("max_voice_rate_percent", 40)), BASE_RATE)   # never re-voiced faster than this
 GAP = 0.12
-MAX_SECONDS = 55.0
+MAX_SECONDS = float(_daily.get("max_seconds", 58))
 CARD = (60, 330, 1020, 1130)  # visual area
 NAVY, NAVY2 = (9, 14, 28), (17, 27, 50)
 TEAL, AMBER, GREEN, RED, WHITE = (32, 201, 151), (250, 204, 21), (34, 197, 94), (239, 68, 68), (240, 244, 250)
@@ -641,10 +643,11 @@ def render_video(script: dict, fact_pack: dict, snapshot: dict, handle: str, out
              for b in script["beats"] if str(b.get("say", "")).strip()]
     _tts(beats, 0, DATA_DIR / "cache" / "tts")
     if beats[0].dur > 2.9:   # the hook must land in the first 3 seconds: say it faster
-        _tts(beats[:1], min(25, int(math.ceil((beats[0].dur / 2.9 - 1) * 110))), DATA_DIR / "cache" / "tts")
+        _tts(beats[:1], min(MAX_RATE + 5 - BASE_RATE, int(math.ceil((beats[0].dur / 2.9 - 1) * 110))),
+             DATA_DIR / "cache" / "tts")
     total = _layout(beats)
-    if total > MAX_SECONDS:
-        extra = min(30, int(math.ceil((total / MAX_SECONDS - 1) * 110)))
+    if total > MAX_SECONDS and MAX_RATE > BASE_RATE:
+        extra = min(MAX_RATE - BASE_RATE, int(math.ceil((total / MAX_SECONDS - 1) * 110)))
         print(f"  {total:.1f}s is long, re-voicing {extra:+d}% faster")
         _tts(beats[1:], extra, DATA_DIR / "cache" / "tts")   # beat 1 already has its own speed
         total = _layout(beats)

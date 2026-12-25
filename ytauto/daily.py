@@ -11,6 +11,7 @@ One video failing never stops the others. Exit code is 1 only if something actua
 """
 import json
 import os
+import time
 import traceback
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -102,14 +103,17 @@ def run_daily(formats: list[str] | None = None, upload_videos: bool = True, priv
             traceback.print_exc()
             results.append(("newsroom", "⚠️ research/writing failed", f"{type(e).__name__}: {e}"))
 
-    # The data formats only fill in when the newsroom made nothing (they are the most templated videos).
-    to_try = formats if mode == "classic" else (fallback[:] if not built else [])
-    want = count if mode == "classic" else 1
+    # The data formats fill the run up to `count` when the newsroom made fewer (they are the most templated
+    # videos, so they come last, but a missing Short loses a whole publish slot).
+    to_try = formats if mode == "classic" else fallback[:]
+    want = count
+    if mode == "newsroom" and len(built) < count:
+        print(f"\n> Newsroom made {len(built)} of {count}: topping up with data formats {fallback}")
     for fmt in to_try:
         if len(built) >= want:
             break
         print(f"\n--- {fmt}")
-        if f"data_{fmt}" == state.last_format():
+        if f"data_{fmt}" == state.recent_format():
             print("  skipped: same format as the previous Short")
             continue
         if mode == "newsroom" and fmt == "gold":   # a filler video must not repeat a topic either
@@ -128,13 +132,24 @@ def run_daily(formats: list[str] | None = None, upload_videos: bool = True, priv
             traceback.print_exc()
             results.append((fmt, "❌ build failed", f"{type(e).__name__}: {e}"))
 
-    prev_format = state.last_format()
-    for k, (label, mp4) in enumerate(built):
+    # Upload order = rank order (the newsroom built them best first; data fillers come last), so the
+    # strongest Short goes public at once and the rest follow every `gap` hours in score order.
+    prev_format = state.recent_format()
+    queue, deferred, k = list(built), set(), 0
+    while queue:
+        label, mp4 = queue.pop(0)
         meta_path = mp4.parent / "metadata.json"
         meta = json.loads(meta_path.read_text(encoding="utf-8"))
         checks = rules.checklist(meta, previous_format=prev_format, uploads_today=uploads_today,
                                  max_per_day=max_per_day, max_news_age=max_age)
         failed = [f"{item} ({detail})" for item, (ok, detail) in checks.items() if not ok]
+        # Only the format repeats (the Short planned in between failed): try it again after the next one.
+        if (failed and queue and label not in deferred
+                and all(f.startswith("Format differs") for f in failed)):
+            print(f"\n--- {label}: same format as the previous Short, moved after the next one")
+            deferred.add(label)
+            queue.append((label, mp4))
+            continue
         meta["checklist"] = {item: ok for item, (ok, _) in checks.items()}
         meta_path.write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
         print(f"\n--- checklist {label}")
@@ -151,10 +166,11 @@ def run_daily(formats: list[str] | None = None, upload_videos: bool = True, priv
             # at least `gap` hours after the channel's previous Short went public
             if slots:
                 publish_at = _publish_time(slots[k] if k < len(slots) else None)
+                k += 1
             else:
                 due = last_public + timedelta(hours=gap) if last_public else None
                 publish_at = _rfc(due) if due and due - datetime.now(timezone.utc) > timedelta(minutes=20) else None
-            vid = upload(mp4.parent, privacy=privacy, publish_at=publish_at, existing_titles=existing)
+            vid = _upload_retry(upload, mp4.parent, privacy=privacy, publish_at=publish_at, existing_titles=existing)
             meta = json.loads(meta_path.read_text(encoding="utf-8"))
             if not vid:
                 results.append((label, "⏭️ skipped", "already on the channel"))
@@ -180,6 +196,26 @@ def run_daily(formats: list[str] | None = None, upload_videos: bool = True, priv
     _report(results)
     failed = any("❌" in status for _, status, _ in results)
     return 1 if failed or not built else 0
+
+
+QUOTA_HINT = ("YouTube API daily quota used up (10,000 units per Google project, an upload costs 1,600; "
+              "it resets at 13:30 IST). Ask for more at console.cloud.google.com > YouTube Data API > Quotas")
+
+
+def _upload_retry(upload, folder: Path, **kw):
+    """One retry after a short wait: a dropped connection must not cost a Short. A quota refusal is
+    final for the day, so it is reported plainly instead of retried."""
+    for attempt in (1, 2):
+        try:
+            return upload(folder, **kw)
+        except Exception as e:  # noqa: BLE001
+            text = str(e)
+            if "quotaExceeded" in text or "uploadLimitExceeded" in text or "dailyLimitExceeded" in text:
+                raise RuntimeError(f"{QUOTA_HINT}. API said: {text[:200]}") from e
+            if attempt == 2:
+                raise
+            print(f"  ! upload failed ({type(e).__name__}: {text[:200]}); retrying in 30s")
+            time.sleep(30)
 
 
 def _report(results) -> None:

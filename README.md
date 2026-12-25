@@ -41,6 +41,7 @@ uv run ytauto short ipo                 # IPO GMP: top 3 open/upcoming mainboard
 uv run ytauto upload data/output/<folder> [--privacy private|unlisted|public] [--publish-at 2026-12-09T12:30:00Z]
 uv run ytauto check                     # verify the YouTube key (1 unit)
 uv run ytauto demand                    # what people are searching on YouTube + Google now (free)
+uv run ytauto trends                    # 24h trend scan: niche stories, coverage, momentum + strategist verdicts
 uv run ytauto research --keywords 3     # cheap test run (~310 units)
 uv run ytauto research                  # full daily run (~2,100 units)
 ```
@@ -66,6 +67,14 @@ myth vs fact, poll, top 3/5, what I'm watching this week), never the same twice 
 characters with max 1 emoji and max 3 hashtags; the first line is a question or shocking fact; the last line is
 one comment question, which is also posted as a comment. Before every upload the run ticks the output checklist
 on its Summary page; a video that fails it is held back, not uploaded.
+
+**24-hour trend scan** (`ytauto/newsroom/trendscan.py`, before every topic pick): ~850 niche headlines of the
+last 24 hours from 20 feeds (Google News per content pillar in English and Hindi, Business Standard, NDTV Profit,
+BusinessLine, ET, Livemint) are grouped into stories by Gemini (flash-lite, to spare the flash quota). The code
+counts headlines, outlets, Hindi coverage, momentum (rising/steady/fading), trending YouTube Shorts on the story and
+our own Shorts on it; Gemini then gives each story a verdict (cover_now, lesson_angle, watch, skip) and plans the
+run. The brief goes to the editor and the run's Summary page, `state/trend_brief.md` and `state/trend_history.csv`.
+If the scan fails, the run carries on without it.
 
 **Channel memory (`state/`)** is committed back to the repo by the workflows: `shorts_log.csv` (every upload),
 `stats.csv` (views/likes/comments 24h after going public), `reply_drafts.md`, `weights.json`, `weekly_report.md`.

@@ -11,6 +11,7 @@ import json
 import re
 
 from ytauto.config import ROOT
+from ytauto.newsroom import rules
 from ytauto.story.gemini import generate_json
 
 SKILL_FILE = ROOT / "config" / "shorts_skill.md"
@@ -46,6 +47,16 @@ views_per_hour = speed, outlier = views / subscribers, high outlier = topic beat
 
 What people in India are SEARCHING right now on YouTube and Google:
 {demand}
+
+THE LAST 24 HOURS IN OUR NICHE: our trend scan clustered every niche headline into stories (counts measured by
+code) and our strategist judged each one. Follow its plan where the story has a headline under {max_age:g} hours
+old in the list below; prefer cover_now and lesson_angle stories; do not pick a "skip" story. You may still pick
+something else when a fresh headline is clearly bigger, and say why in why_now.
+Our own numbers: Shorts on stories many outlets were covering (an IPO everyone was asking about, a stock people
+hold moving hard) got 25-211 views; niche themes only 1-2 headlines mentioned (sector supply chains, foreign
+trade talks, "chemical stocks") got 5-8. A retail investor must already have heard of the subject. Even a lesson
+hangs on today's biggest story, never on an obscure one.
+{landscape}
 
 Today's news headlines (numbered):
 {headlines}
@@ -124,7 +135,10 @@ WHAT MAKES PEOPLE WATCH TO THE END AND SUBSCRIBE:
   "3 STOCKS", "MYTH या FACT?", "FD या SIP?". It must NOT repeat beat 1 word for word. hook_tone "warning"
   (red) for a fall/crash/risk, "up" for a rise, else "normal".
 - Follow the topic's FORMAT:
-  breaking_news: HOOK -> WHAT happened (number, name) -> WHY -> IMPACT on a retail investor -> WATCH next -> QUESTION.
+  breaking_news: HOOK -> WHAT happened (number, name) -> WHY (the cause, 1-2 beats) -> EXPLAIN the one term or
+     mechanism a new investor would not know (what a GMP / anchor book / OFS / P/E / repo rate actually is, in plain
+     words) -> IMPACT on a retail investor, for whom and how -> WHAT TO CHECK yourself (where, what a red flag
+     looks like) -> WATCH next -> QUESTION.
   lesson: HOOK (the decision the viewer faces, or the costly mistake: "IPO में apply करने से पहले रुको!") ->
      the news in ONE beat (name + one number from the FACTS) -> 2-3 things to check before deciding, one beat
      each, where to find it (RHP, company filing, bank's site, the app) and what a red flag looks like ->
@@ -134,16 +148,23 @@ WHAT MAKES PEOPLE WATCH TO THE END AND SUBSCRIBE:
      FACT (what the FACTS say, with a number) -> why it matters for your money -> QUESTION.
   poll: HOOK with the two options -> one fact for option A -> one fact for option B -> what each means for whom ->
      QUESTION "आप कौन सा चुनेंगे? Comment में A या B लिखो". Never recommend one.
-  top_list: HOOK ("आज के 3 ...") -> item 3, item 2, item 1 (countdown, one fact each) -> QUESTION.
-  watching_week: HOOK -> 3 dated events/levels from the FACTS, one beat each -> why they matter -> QUESTION.
+  top_list: HOOK ("आज के 3 ...") -> item 3, item 2, item 1 (countdown: the fact AND why it moved / what it
+     means, two beats each) -> the common thread or the risk in the list -> QUESTION.
+  watching_week: HOOK -> 3 dated events/levels from the FACTS, each with why it matters for your money ->
+     QUESTION.
 - ENDING (last 5 seconds): the LAST beat is ONE direct question that asks for a comment and is easy to answer,
   e.g. "क्या आप इस IPO में apply करेंगे? Comment में YES या NO लिखो". Nothing after it. Put a short
   like/subscribe line (max 8 words, vary it, never "follow") BEFORE the question, or leave it out.
 - comment_question: the exact same question; it is posted as our pinned comment.
-- VALUE: teach one thing the headline alone does not tell. The viewer must feel "this was useful for me".
+- DEPTH (config/skills/6-depth-and-pace.md): never just announce the topic and stop. After the news beat, teach
+  at least 3 things the headline alone does not tell (the cause, a term explained, the effect on their money,
+  what to check and where). Every beat after the hook gives the viewer a NEW fact or idea; no filler beats
+  ("ये बहुत important है", "देखते हैं आगे क्या होता है", repeating the title). The viewer must finish
+  knowing something they can use: "this was useful for me".
 - Speak to the viewer ("आपके पैसे", "अगर आपके पास ... है"). Short punchy sentences, max 16 words per beat.
 - Add one "pattern interrupt" in the middle (a surprising comparison or "लेकिन असली बात ये है...").
-- 70 to 100 spoken words per video in total (30-45 seconds). 6-10 beats.
+- LENGTH: the voice runs at {pace}, so there is room: {words} spoken words per video in total (45-55 seconds),
+  9-13 beats. Use the room for knowledge, not padding.
 - FACTS: use ONLY facts and numbers that appear in that topic's FACTS block. Never invent numbers, dates,
   names or reasons. If a reason isn't given, say "experts के मुताबिक" only when a headline says so, or skip it.
   IMPACT may also use basic, widely known finance logic (e.g. a higher repo rate can make loans costlier), worded
@@ -222,15 +243,17 @@ def _fmt_trending(shorts: list[dict], k: int = 25) -> str:
 def _fmt_headlines(items: list[dict]) -> str:
     return "\n".join(f"{i}. [{h['source']}, {h['hours_ago']}h ago] {h['title']}"
                      + (f" | {h['summary'][:250]}" if h.get("summary") else "")
+                     + (f" (story: {h['story']})" if h.get("story") else "")
                      + (f" (explains the search '{h['search']}')" if h.get("search") else "")
                      for i, h in enumerate(items, start=1))
 
 
 def pick_topics(n: int, today: str, shorts: list[dict], headlines: list[dict], snapshot: dict,
                 recent: str, demand: str = "(not available today)", last_format: str = "",
-                weights: str = "", max_age: float = 6) -> list[dict]:
+                weights: str = "", max_age: float = 6, landscape: str = "") -> list[dict]:
     prompt = PICK_PROMPT.format(n=n, today=today, trending=_fmt_trending(shorts), headlines=_fmt_headlines(headlines),
                                 demand=demand, last_format=last_format or "(none yet)",
+                                landscape=landscape or "(trend scan not available this run)",
                                 weights=weights or "(not learned yet)", max_age=max_age,
                                 snapshot=json.dumps(snapshot, ensure_ascii=False),
                                 recent=recent or "(none)",
@@ -256,7 +279,8 @@ def write_scripts(today: str, topics: list[dict], keywords: list[str], feedback:
                       f"SEARCH PHRASES: {', '.join(t.get('search_phrases') or []) or '(none)'}\n"
                       f"FACTS:\n{t['facts']}")
     prompt = WRITE_PROMPT.format(today=today, visuals=VISUALS, keywords=", ".join(keywords[:40]), recent=recent or "(none)",
-                                 patterns=patterns or "(none)",
+                                 patterns=patterns or "(none)", pace=f"{1 + rules.voice_rate() / 100:.2f}x speed",
+                                 words="{}-{}".format(*rules.script_words()),
                                  topics="\n\n".join(blocks), skill=skill_guide())
     if feedback:
         prompt += "\n\nIMPORTANT, fix these problems from your previous attempt:\n" + feedback

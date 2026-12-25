@@ -30,7 +30,9 @@ def _version(name: str) -> tuple:
     return tuple(float(n) for n in nums[:1]) or (0.0,)
 
 
-def candidate_models(key: str) -> list[str]:
+def candidate_models(key: str, lite: bool = False) -> list[str]:
+    """Models to try, best first. lite=True puts the "flash-lite" models first: they have their own free-tier
+    quota (each model allows only ~20 requests a day), so simple jobs like sorting headlines spare the flash quota."""
     forced = os.getenv("GEMINI_MODEL", "").strip()
     if forced:
         return [forced]
@@ -48,8 +50,10 @@ def candidate_models(key: str) -> list[str]:
     pro = [m for m in models if "pro" in m and not any(s in m for s in _SKIP)]
     pro.sort(key=lambda m: (("preview" in m or "exp" in m), [-v for v in _version(m)]))
     fallback = ["gemini-flash-latest", "gemini-2.5-flash"]
+    lites = [m for m in models if "flash-lite" in m and not any(s in m for s in _SKIP if s != "lite")]
+    lites.sort(key=lambda m: (("preview" in m or "exp" in m), [-v for v in _version(m)], "latest" in m, len(m)))
     out: list[str] = []
-    for m in flash[:4] + fallback + pro[:2]:
+    for m in (lites[:3] if lite else []) + flash[:4] + fallback + pro[:2]:
         if m not in out:
             out.append(m)
     return out
@@ -81,9 +85,10 @@ def _as_object(result, expect: str | None) -> dict:
 
 
 def generate_json(prompt: str, temperature: float = 0.9, max_tokens: int = 32768,
-                  video_url: str | None = None, expect: str | None = None) -> dict:
+                  video_url: str | None = None, expect: str | None = None, lite: bool = False) -> dict:
     """Send one prompt, get a parsed JSON object back. Tries other models on quota/overload errors.
 
+    lite: try the flash-lite models first (simple jobs; spares the flash quota).
     expect: the key whose list the prompt asks for (e.g. "videos"); a bare list reply is put under it.
 
     video_url: a public YouTube link for Gemini to watch along with the prompt. If Gemini can't read it
@@ -99,7 +104,7 @@ def generate_json(prompt: str, temperature: float = 0.9, max_tokens: int = 32768
                              "responseMimeType": "application/json"},
     }
     errors = []
-    for model in candidate_models(key):
+    for model in candidate_models(key, lite=lite):
         for attempt in range(3):
             try:
                 r = requests.post(f"{API}/models/{model}:generateContent", params={"key": key},
@@ -108,6 +113,9 @@ def generate_json(prompt: str, temperature: float = 0.9, max_tokens: int = 32768
                 errors.append(f"{model}: {e}")
                 time.sleep(5 * (attempt + 1))
                 continue
+            if r.status_code == 429 and "PerDay" in r.text:
+                errors.append(f"{model}: daily free-tier quota used up")
+                break  # waiting will not help until the quota resets: try the next model at once
             if r.status_code in (429, 500, 502, 503, 504):
                 errors.append(f"{model}: HTTP {r.status_code}")
                 time.sleep(15 * (attempt + 1))

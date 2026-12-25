@@ -12,7 +12,7 @@ from pathlib import Path
 from ytauto.config import DATA_DIR, load_niche
 from collections import Counter
 
-from ytauto.newsroom import demand, editor, facts, memory, render, rules, sources, state
+from ytauto.newsroom import demand, editor, facts, memory, render, rules, sources, state, trendscan
 from ytauto.runtime import now_ist, today_ist
 from ytauto.shorts.common import DISCLAIMER_TEXT
 from ytauto.story import seo
@@ -20,6 +20,7 @@ from ytauto.story import seo
 MOODS = {"breaking_news": "tense", "lesson": "inspiring", "myth_vs_fact": "mystery", "poll": "adventure",
          "top_list": "adventure", "watching_week": "inspiring"}
 DEFAULT_CTA = "ऐसे ही आसान market updates के लिए channel subscribe कर लीजिए।"
+SPARE = 2   # extra topics written per run, used only when a script or render fails
 BASE_TAGS = ["share market", "stock market news", "शेयर बाजार", "share market news hindi", "finance talk"]
 
 
@@ -93,10 +94,28 @@ def news_age(topic: dict, headlines: list[dict]) -> float | None:
     return min(ages) if ages else None
 
 
+# How much the 24-hour trend scan's verdict moves a candidate. Topics outside every big story of the day
+# (a niche angle the editor found on its own) rank lower: they got 5-8 views, the stories people
+# are already reading about got 25-200+.
+VERDICT_BOOST = {"cover_now": 1.4, "lesson_angle": 1.2, "watch": 1.0, "skip": 0.6}
+OFF_SCAN = 0.8
+
+
+def scan_story(t: dict, headlines: list[dict], stories: list[dict]) -> dict | None:
+    """The trend-scan story this candidate is about: through its headlines, else by subject name."""
+    tagged = {headlines[i - 1].get("story") for i in t.get("headline_ids") or []
+              if isinstance(i, int) and 0 < i <= len(headlines)} - {None}
+    for s in stories:
+        if s["story"] in tagged:
+            return s
+    name = f"{t.get('subject') or ''} {t.get('topic') or ''}"
+    return next((s for s in stories if memory.same_subject(s.get("subject") or s["story"], name)), None)
+
+
 def rank(candidates: list[dict], headlines: list[dict], recent: list[dict], n: int, cooldown: float,
-         max_age: float, last_format: str) -> list[dict]:
-    """Fresh, non-repeated candidates ranked by trend score x learned weights; the top n, with no format
-    used twice in a row (counting the channel's previous Short)."""
+         max_age: float, last_format: str, stories: list[dict] | None = None) -> list[dict]:
+    """Fresh, non-repeated candidates ranked by trend score x learned weights x the trend scan's verdict;
+    the top n, with no format used twice in a row (counting the channel's previous Short)."""
     fresh = []
     for t in candidates:
         age = news_age(t, headlines)
@@ -112,7 +131,12 @@ def rank(candidates: list[dict], headlines: list[dict], recent: list[dict], n: i
             trend = float(t.get("trend_score") or 50)
         except (TypeError, ValueError):
             trend = 50.0
-        t["score"] = round(trend * state.weight_of("format", t["format"])
+        boost = 1.0
+        if stories:
+            s = scan_story(t, headlines, stories)
+            boost = VERDICT_BOOST.get(s.get("verdict"), 1.0) if s else OFF_SCAN
+            t["trend_story"] = s["story"] if s else ""
+        t["score"] = round(trend * boost * state.weight_of("format", t["format"])
                            * state.weight_of("category", t.get("category", "")), 1)
         fresh.append(t)
     fresh.sort(key=lambda t: t["score"], reverse=True)
@@ -131,6 +155,19 @@ def rank(candidates: list[dict], headlines: list[dict], recent: list[dict], n: i
     return out
 
 
+def trend_brief(count: int = 3, save: bool = False) -> int:
+    """`ytauto trends`: the 24-hour trend scan on its own (no videos), printed."""
+    recent = []
+    try:
+        from ytauto.publish.uploader import recent_uploads
+        recent = recent_uploads()
+    except (Exception, SystemExit) as e:  # noqa: BLE001
+        print(f"  ! our uploads unavailable ({e}); 'covered by us' will be 0")
+    slot = "morning run, before the market opens" if now_ist().hour < 12 else "evening run, after the market closed"
+    print(trendscan.scan(research(), recent, count, slot, save=save)["brief"])
+    return 0
+
+
 def make_videos(count: int, recent: list[dict] | None = None) -> list[tuple[str, Path | Exception]]:
     """Returns [(label, mp4 path or the exception)] for up to `count` videos.
     recent: our latest uploads (uploader.recent_uploads), so no topic is repeated."""
@@ -145,17 +182,32 @@ def make_videos(count: int, recent: list[dict] | None = None) -> list[tuple[str,
     if today_ist().weekday() >= 5:
         slot = slot.split(",")[0] + ", market closed today (weekend)"
 
+    landscape, stories = "", []
+    try:  # 24-hour trend scan + strategist analysis; the editor still works without it
+        scan = trendscan.scan(r, recent, count, slot)
+        landscape, stories = scan["brief"], scan["stories"]
+        known = {h["title"] for h in r["headlines"]}
+        r["headlines"] += [h for h in scan["headlines"] if h["title"] not in known]
+        if os.getenv("GITHUB_STEP_SUMMARY"):
+            with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as fh:
+                fh.write(landscape + "\n")
+    except Exception as e:  # noqa: BLE001
+        print(f"  ! trend scan unavailable, picking from the headlines alone: {type(e).__name__}: {e}")
+
     print("> Editor: choosing today's topics")
     max_age = float(daily.get("max_news_age_hours", 6))
-    last_format = state.last_format()
+    last_format = state.recent_format()   # best topic first, unless the previous Short is under 6h old
     w = state.weights()
     weights = "\n".join(f"- {kind} {k}: {v:.2f}" for kind in ("format", "category") for k, v in w[kind].items())
     # spare candidates: stale news, repeats of our recent videos and back-to-back formats are dropped
     candidates = editor.pick_topics(count + 7, f"{today} ({slot})", r["shorts"], r["headlines"], r["snapshot"],
                                     memory.as_text(recent), demand=demand.as_text(r["searches"]),
-                                    last_format=last_format, weights=weights, max_age=max_age)
-    topics = rank(candidates, r["headlines"], recent, count, float(daily.get("topic_cooldown_hours", 48)),
-                  max_age, last_format)
+                                    last_format=last_format, weights=weights, max_age=max_age,
+                                    landscape=landscape)
+    # SPARE extra topics are written too: a script dropped by the fact checks or a failed render is
+    # replaced by the next one instead of leaving the run a video short.
+    topics = rank(candidates, r["headlines"], recent, count + SPARE, float(daily.get("topic_cooldown_hours", 48)),
+                  max_age, last_format, stories)
     packs = []
     for t in topics:
         extra = sources.topic_news(t.get("search_query") or t["topic"], limit=10)
@@ -187,11 +239,19 @@ def make_videos(count: int, recent: list[dict] | None = None) -> list[tuple[str,
             print(f"  ! dropped topic {i}: {msg}")
 
     results: list[tuple[str, Path | Exception]] = []
+    errors: list[tuple[str, Exception]] = []
     date_tag = now_ist().strftime("%Y-%m-%d_%H%M")
     templates = state.recent_templates(2)      # thumbnails: no template more than twice in a row
-    for n, i in enumerate(sorted(ok), start=1):
+    print(f"> {len(ok)} script(s) passed the checks for {count} video(s)")
+    prev = last_format
+    for n, i in enumerate(sorted(ok), start=1):   # topic order = rank order: the best first
+        if len(results) >= count:
+            break
         v, pack = ok[i], packs[i]
-        label = f"news{n}: {pack['topic'][:50]}"
+        if pack.get("format") == prev and len(ok) - n >= count - len(results):
+            print(f"  - skipped (a spare takes its place): {pack['topic'][:50]} would repeat the {prev} format")
+            continue
+        label = f"#{len(results) + 1} (score {pack.get('score')}): {pack['topic'][:50]}"
         out_dir = DATA_DIR / "output" / f"{date_tag}_news{n}"
         out_dir.mkdir(parents=True, exist_ok=True)
         try:
@@ -202,9 +262,12 @@ def make_videos(count: int, recent: list[dict] | None = None) -> list[tuple[str,
             _write_meta(out_dir, v, pack, keywords, secs, used)
             print(f"  done: {secs:.1f}s  {v.get('title')}")
             results.append((label, out_dir / "short.mp4"))
+            prev = pack.get("format")
         except Exception as e:  # noqa: BLE001
             traceback.print_exc()
-            results.append((label, e))
+            errors.append((label, e))
+    if len(results) < count:   # errors only matter when the spares could not cover them
+        results += errors[:count - len(results)]
     (DATA_DIR / "output" / f"{date_tag}_research.json").write_text(
         json.dumps({"topics": topics, "trending": r["shorts"][:30], "headlines": r["headlines"],
                     "snapshot": r["snapshot"], "searches": r["searches"], "tags": r["tags"]}, ensure_ascii=False, indent=2), encoding="utf-8")

@@ -19,7 +19,9 @@ current plan and its targets.
 
 1. `git pull` (the workflows commit `state/` to the remote), then read `state/shorts_log.csv` (format,
    category, title pattern, thumbnail style per upload), `state/stats.csv` (views/likes/comments 24h after
-   publishing), `state/weekly_report.md`, `state/weights.json` and `state/strategy_log.md`.
+   publishing), `state/weekly_report.md`, `state/weights.json`, `state/strategy_log.md`, and
+   `state/trend_history.csv` (every story the 24h trend scan saw, its coverage and verdict: compare what was big
+   in the niche with what we made and how it did).
 2. Run `uv run python .claude/skills/channel-review/scripts/channel_stats.py` (about 5 API units). It prints
    subscribers, median views by topic, week, upload bursts, emoji and #shorts, plus every video, best first.
 3. Optional, for market context: `uv run ytauto demand` (what India is searching now, free).

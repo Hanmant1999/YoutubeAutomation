@@ -9,6 +9,8 @@ Each workflow writes its own files, so two runs never edit the same file at once
 - reply_drafts.md    engagement run: reply drafts for review (nothing is posted automatically)
 - weights.json       weekly run: topic + format weights learned from the stats
 - weekly_report.md   weekly run: top 3 / bottom 3 and what changed
+- trend_brief.md     daily run: the latest 24-hour trend scan (ytauto/newsroom/trendscan.py)
+- trend_history.csv  daily run: every scanned story with its metrics and verdict, one row per story per scan
 """
 import csv
 import json
@@ -93,6 +95,21 @@ def log_upload(meta: dict, public_at: datetime, comment_id: str = "") -> None:
 def last_format() -> str:
     rows = log()
     return rows[-1]["format"] if rows else ""
+
+
+FORMAT_GAP_HOURS = 6.0
+
+
+def recent_format(hours: float = FORMAT_GAP_HOURS) -> str:
+    """The previous Short's format, but only if it went public less than `hours` ago (or is still scheduled).
+    Across a longer gap nobody notices a repeat, and the run's best topic must be allowed to go first."""
+    rows = log()
+    if not rows:
+        return ""
+    t = when(rows[-1].get("public_at", ""))
+    if t and datetime.now(timezone.utc) - t > timedelta(hours=hours):
+        return ""
+    return rows[-1]["format"]
 
 
 def title_patterns(days: int = 7) -> Counter:

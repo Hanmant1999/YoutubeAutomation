@@ -27,13 +27,19 @@ daily:
   # hours, and within topic_memory_days it returns only if something new happened.
   topic_cooldown_hours: 48
   topic_memory_days: 7
-  # Only when the newsroom made no video at all (no fresh news, Gemini down): ONE of these data Shorts, in this order.
+  # When the newsroom made fewer videos than the run's count: data Shorts fill the gap, in this order.
   # Order from our views: top gainers did best of these, daily gold price worst (config/skills/5-channel-evidence.md).
   fallback_formats: [gainers, ipo, wrap, losers, gold]
   # Hours between Shorts of the same run (never less than min_gap_hours).
   publish_gap_hours: 2
   # Optional instead: fixed IST times for video 1..n of a run, e.g. ["10:00", "12:00"] (overrides the gap).
   publish_slots_ist: []
+  # Narration speed of the news Shorts, in % faster than normal (25 = 1.25x). Faster voice = more knowledge
+  # in the same Short (config/skills/6-depth-and-pace.md). The script length follows it (110-140 words at 25).
+  voice_rate_percent: 25
+  # Longest Short in seconds; a longer script is re-voiced up to max_voice_rate_percent, never faster.
+  max_seconds: 58
+  max_voice_rate_percent: 40
 
 # What people are searching on YouTube + Google right now (free, no API units). Guides the newsroom's topics,
 # titles and tags. See it any time with: uv run ytauto demand

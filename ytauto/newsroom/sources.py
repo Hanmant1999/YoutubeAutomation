@@ -37,11 +37,11 @@ def _strip(s: str) -> str:
     return re.sub(r"\s+", " ", s).strip()
 
 
-def news(max_age_hours: int = 30, limit: int = 60) -> list[dict]:
-    """Recent market headlines, de-duplicated, newest first."""
+def news(max_age_hours: int = 30, limit: int = 60, feeds: list[tuple[str, str]] | None = None) -> list[dict]:
+    """Recent market headlines, de-duplicated, newest first. feeds: (source, RSS url) pairs, default FEEDS."""
     now = datetime.now(timezone.utc)
     items, seen = [], set()
-    for source, url in FEEDS:
+    for source, url in feeds or FEEDS:
         try:
             xml = retry(lambda: requests.get(url, headers=UA, timeout=20).content, attempts=2, what=f"feed {source}")
             root = ET.fromstring(xml)
