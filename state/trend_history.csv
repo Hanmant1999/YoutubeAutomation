@@ -1,0 +1,16 @@
+scanned_at,rank,story,subject,category,headlines,outlets,hindi,newest_hours,momentum,yt_shorts,covered_by_us,verdict
+2026-12-25T19:04+05:30,1,"EQT-backed Straive files draft papers for a ₹3,000 crore IPO entirely via offer for sale (OFS).",Straive IPO,ipo,18,17,2,0.2,rising,0,0,cover_now
+2026-12-25T19:04+05:30,2,"Carlyle-backed Quest Global files draft red herring prospectus (DRHP) with SEBI for a ₹10,766 crore IPO.",Quest Global IPO,ipo,15,15,1,0.9,steady,0,0,watch
+2026-12-25T19:04+05:30,3,"NSE and BSE remain closed on December 25 on account of Christmas, with markets set to reopen on Monday.",Stock Market Holiday,market,15,14,8,8.9,fading,0,0,skip
+2026-12-25T19:04+05:30,4,"Carlsberg India makes a strong stock market debut, listing at a healthy premium over its issue price.",Carlsberg India IPO,ipo,13,11,2,5.7,steady,4,0,watch
+2026-12-25T19:04+05:30,5,KKR-backed Vertis Infrastructure Trust files draft papers with SEBI for an InvIT IPO.,Vertis Infrastructure Trust InvIT IPO,ipo,5,5,1,0.2,rising,0,0,skip
+2026-12-25T19:04+05:30,6,Transline Technologies IPO sees strong anchor investor interest and positive cash flow ahead of opening.,Transline Technologies IPO,ipo,6,6,3,4.4,steady,0,0,watch
+2026-12-25T19:04+05:30,7,Jakson Powergen files confidential IPO papers with SEBI for its upcoming public issue.,Jakson Powergen IPO,ipo,4,4,1,1.5,rising,0,0,watch
+2026-12-25T19:04+05:30,8,"Gold and silver prices witness sharp fluctuations and corrections from recent record highs, raising risk concerns for gold loan NBFCs.",Gold and Silver Prices,gold_silver,4,4,0,1.0,rising,28,5,skip
+2026-12-25T19:04+05:30,9,"RBI issues new rules regarding digital fraud refunds, UPI, and ATM transaction timelines effective January 1.",RBI Rules,rbi_macro,3,3,1,1.6,rising,2,0,cover_now
+2026-12-25T19:04+05:30,10,SEBI invites applications for 184 Officer Grade A (Assistant Manager) vacancies.,SEBI Recruitment,rbi_macro,3,3,1,3.4,rising,1,1,skip
+2026-12-25T19:04+05:30,11,"India's forex reserves decline by $1.17 billion to $700.87 billion, largely due to falling gold holdings.",India Forex Reserves,rbi_macro,2,2,0,0.7,rising,0,0,skip
+2026-12-25T19:04+05:30,12,"CDSL and NSDL expand consolidated account statements (CAS) to display bank deposits, FDs, and mutual funds in one view.",CDSL Account Statements,personal_finance,4,3,2,5.9,steady,0,1,watch
+2026-12-25T19:04+05:30,13,Oswal Cables raises funds from anchor investors ahead of its IPO opening.,Oswal Cables IPO,ipo,3,3,1,5.8,steady,0,0,watch
+2026-12-25T19:04+05:30,14,Baanganga Gold and Vardaan Biotech secure SEBI approval to launch their public IPOs.,Baanganga Gold IPO,ipo,4,4,2,23.0,fading,28,5,skip
+2026-12-25T19:04+05:30,15,Delhi police and law enforcement arrest multiple individuals across states in major online stock market and IPO investment frauds.,Stock Market Fraud,market,4,4,2,11.4,fading,0,0,skip
