@@ -29,3 +29,18 @@ scanned_at,rank,story,subject,category,headlines,outlets,hindi,newest_hours,mome
 2026-12-26T07:06+05:30,13,"Bank of Maharashtra experiences a cyber fraud and data leak scare, leading to extensive police investigations and market watch.",Bank of Maharashtra,stock,3,2,0,8.1,fading,0,0,watch
 2026-12-26T07:06+05:30,14,"Indian forex reserves fall by $1.17 billion to $700.87 billion, largely due to declining gold holdings as per RBI data.",RBI Forex Reserves,rbi_macro,2,2,0,12.7,fading,1,0,skip
 2026-12-26T07:06+05:30,15,"NSE becomes the world's fifth-largest listed exchange by market cap, overtaking major global peers.",NSE,market,2,2,1,15.0,fading,0,0,skip
+2026-12-26T19:06+05:30,1,Gold and silver prices witness notable weekly corrections and fluctuations across Indian cities and MCX,Gold and Silver Prices,gold_silver,49,26,21,1.7,steady,29,4,skip
+2026-12-26T19:06+05:30,2,"Indian stock markets suffer steepest weekly losses in two months amid relentless FII selling, rising US bond yields, and weak global cues",Indian Stock Market Weekly Correction,market,12,10,6,0.4,rising,0,0,watch
+2026-12-26T19:06+05:30,3,"EQT-backed AI and data services firm Straive files for a ₹3,000 crore IPO in India",Straive IPO,ipo,8,8,0,2.6,steady,0,1,skip
+2026-12-26T19:06+05:30,4,India's primary market boom sees record IPO fund-raising touching ₹2.2 lakh crore in the year 2026,India IPO Boom 2026,ipo,6,6,2,4.7,rising,0,0,lesson_angle
+2026-12-26T19:06+05:30,5,"Quest Global files draft papers with SEBI for a massive ₹10,766 crore IPO focused on debt reduction and expansion",Quest Global IPO,ipo,6,5,1,2.9,steady,0,0,cover_now
+2026-12-26T19:06+05:30,6,Carlsberg India makes a strong stock market debut with shares jumping up to 20% on listing day,Carlsberg India IPO,ipo,6,5,1,1.9,steady,1,0,watch
+2026-12-26T19:06+05:30,7,SpiceJet denies fund diversion and false overseas property claims by Ajay Singh while addressing pending salary issues and airport office evictions,SpiceJet Crisis and Revival,stock,5,3,2,1.3,rising,0,0,skip
+2026-12-26T19:06+05:30,8,"Reliance Industries to acquire a 52% stake in Hathway, drawing attention to the cable and broadband stock's historical returns",Reliance Industries Hathway Acquisition,stock,2,2,1,1.6,rising,0,1,skip
+2026-12-26T19:06+05:30,9,"Grasim Industries taps ADB for ₹1,380 crore in debt funding through NCDs",Grasim Industries Debt Funding,stock,2,2,0,1.3,rising,0,0,skip
+2026-12-26T19:06+05:30,10,"Housing sales across top 9 cities drop 8% in Q4 2026 with new supply falling 16%, hitting Delhi-NCR the hardest",Housing Sales Q4 2026,market,2,2,0,1.3,rising,0,0,skip
+2026-12-26T19:06+05:30,11,Olectra Greentech bags an ₹800 crore BMTC contract to supply 700 more electric buses to Bengaluru,Olectra Greentech Contract,stock,2,2,1,1.1,rising,0,0,watch
+2026-12-26T19:06+05:30,12,Bank of Maharashtra faces a ₹92 crore cyberattack case linked to a Pune auto driver,Bank of Maharashtra Cyberattack,stock,2,2,1,3.9,rising,0,0,lesson_angle
+2026-12-26T19:06+05:30,13,"Dr. Reddy's CEO Erez Israeli is stepping down after nearly nine years, sparking leadership transition discussions",Dr. Reddy's CEO Transition,stock,2,2,0,2.3,steady,1,0,skip
+2026-12-26T19:06+05:30,14,"India's foreign exchange reserves dip by over $1 billion to $700.87 billion, largely pressured by gold price drops",India Forex Reserves,rbi_macro,2,2,0,4.8,steady,0,0,skip
+2026-12-26T19:06+05:30,15,"New financial rules, banking norms, SMS alerts, digital fraud compensation, and tax changes taking effect from January 1, 2027",January 2027 Financial Rules,personal_finance,2,2,0,2.5,steady,2,0,cover_now
