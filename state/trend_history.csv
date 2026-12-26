@@ -14,3 +14,18 @@ scanned_at,rank,story,subject,category,headlines,outlets,hindi,newest_hours,mome
 2026-12-25T19:04+05:30,13,Oswal Cables raises funds from anchor investors ahead of its IPO opening.,Oswal Cables IPO,ipo,3,3,1,5.8,steady,0,0,watch
 2026-12-25T19:04+05:30,14,Baanganga Gold and Vardaan Biotech secure SEBI approval to launch their public IPOs.,Baanganga Gold IPO,ipo,4,4,2,23.0,fading,28,5,skip
 2026-12-25T19:04+05:30,15,Delhi police and law enforcement arrest multiple individuals across states in major online stock market and IPO investment frauds.,Stock Market Fraud,market,4,4,2,11.4,fading,0,0,skip
+2026-12-26T07:06+05:30,1,Gold and silver prices update across Indian cities and MCX amidst market correction and global trends.,Gold and Silver,gold_silver,43,20,21,0.2,steady,30,4,skip
+2026-12-26T07:06+05:30,2,"Straive files draft papers with SEBI for a Rs 3,000 crore IPO entirely through an Offer for Sale (OFS) backed by EQT.",Straive IPO,ipo,22,20,3,5.8,steady,0,1,lesson_angle
+2026-12-26T07:06+05:30,3,"Indian stock markets remained closed for Christmas on December 25, with trading set to resume on Monday.",Stock Market Holiday,market,22,19,14,8.0,fading,1,0,skip
+2026-12-26T07:06+05:30,4,"FII outflows surge during the Christmas week, while domestic institutional investors (DIIs) step in to cushion the Indian market.",FII-DII Flows,market,7,7,2,1.0,steady,0,0,cover_now
+2026-12-26T07:06+05:30,5,"Carlyle-backed Quest Global files draft papers with SEBI for a massive Rs 10,766 crore IPO.",Quest Global IPO,ipo,8,8,0,7.8,fading,0,0,watch
+2026-12-26T07:06+05:30,6,"Carlsberg India shares make a strong debut and list on the stock exchanges, capturing investor interest.",Carlsberg India IPO,ipo,8,8,1,7.1,fading,7,0,skip
+2026-12-26T07:06+05:30,7,Transline Technologies IPO opens with positive financial momentum and Samsung-linked anchor investors.,Transline Technologies IPO,ipo,6,6,2,13.0,fading,0,0,watch
+2026-12-26T07:06+05:30,8,Vertis Infrastructure Trust files draft papers for its InvIT public offer.,Vertis Infrastructure Trust IPO,ipo,5,5,1,11.0,fading,0,0,skip
+2026-12-26T07:06+05:30,9,Jakson Powergen files for its IPO through the confidential route with SEBI.,Jakson Powergen IPO,ipo,5,5,2,8.3,fading,0,0,skip
+2026-12-26T07:06+05:30,10,"SEBI and depository updates, including unified account statements and rules affecting mutual fund and broker distributors.",SEBI,rbi_macro,5,2,3,8.8,fading,1,1,watch
+2026-12-26T07:06+05:30,11,"Railway PSU stocks like RVNL, IRCON, and IRCTC announce dividend record dates as investors eye year-end payouts.",RVNL and Railway Stocks,stock,5,2,2,9.8,fading,0,0,lesson_angle
+2026-12-26T07:06+05:30,12,"SEBI takes action against 12 entities, including 5 Indore-based companies, for running illegal algo-trading investment advisory schemes.",SEBI Action,market,1,1,1,1.1,steady,1,1,cover_now
+2026-12-26T07:06+05:30,13,"Bank of Maharashtra experiences a cyber fraud and data leak scare, leading to extensive police investigations and market watch.",Bank of Maharashtra,stock,3,2,0,8.1,fading,0,0,watch
+2026-12-26T07:06+05:30,14,"Indian forex reserves fall by $1.17 billion to $700.87 billion, largely due to declining gold holdings as per RBI data.",RBI Forex Reserves,rbi_macro,2,2,0,12.7,fading,1,0,skip
+2026-12-26T07:06+05:30,15,"NSE becomes the world's fifth-largest listed exchange by market cap, overtaking major global peers.",NSE,market,2,2,1,15.0,fading,0,0,skip

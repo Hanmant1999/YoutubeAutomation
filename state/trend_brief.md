@@ -1,40 +1,51 @@
-# 24-hour trend brief (25 Dec 2026 19:04 IST, evening run, after the market closed)
+# 24-hour trend brief (26 Dec 2026 07:06 IST, morning run, market closed today (weekend))
 
-631 headlines scanned from the last 24 hours, grouped into stories.
+524 headlines scanned from the last 24 hours, grouped into stories.
 
-**Mood:** With domestic stock markets shut for Christmas, retail focus has shifted to upcoming mainboard IPO filings and year-end banking changes. Investors are seeking clarity on new regulatory timelines taking effect from January 1 while sizing up fresh DRHP submissions.
+**Mood:** With markets closed for the extended Christmas weekend, retail investors are focused on checking next week's holiday calendar and upcoming IPOs like Oswal Cables and Shriram Food. Meanwhile, anxiety lingers over persistent FII selling and cyber fraud reports hitting public sector banks.
 
 | # | Story | Category | Headlines | Outlets | Hindi | Newest | Momentum | YT Shorts | Ours (7d) | Verdict |
 |---:|---|---|---:|---:|---:|---:|---|---:|---:|---|
-| 1 | EQT-backed Straive files draft papers for a ₹3,000 crore IPO entirely via offer for sale (OFS). | ipo | 18 | 17 | 2 | 0.2h | rising | 0 | 0 | cover_now |
-| 2 | Carlyle-backed Quest Global files draft red herring prospectus (DRHP) with SEBI for a ₹10,766 crore IPO. | ipo | 15 | 15 | 1 | 0.9h | steady | 0 | 0 | watch |
-| 3 | NSE and BSE remain closed on December 25 on account of Christmas, with markets set to reopen on Monday. | market | 15 | 14 | 8 | 8.9h | fading | 0 | 0 | skip |
-| 4 | Carlsberg India makes a strong stock market debut, listing at a healthy premium over its issue price. | ipo | 13 | 11 | 2 | 5.7h | steady | 4 | 0 | watch |
-| 5 | KKR-backed Vertis Infrastructure Trust files draft papers with SEBI for an InvIT IPO. | ipo | 5 | 5 | 1 | 0.2h | rising | 0 | 0 | skip |
-| 6 | Transline Technologies IPO sees strong anchor investor interest and positive cash flow ahead of opening. | ipo | 6 | 6 | 3 | 4.4h | steady | 0 | 0 | watch |
-| 7 | Jakson Powergen files confidential IPO papers with SEBI for its upcoming public issue. | ipo | 4 | 4 | 1 | 1.5h | rising | 0 | 0 | watch |
-| 8 | Gold and silver prices witness sharp fluctuations and corrections from recent record highs, raising risk concerns for gold loan NBFCs. | gold_silver | 4 | 4 | 0 | 1h | rising | 28 | 5 | skip |
-| 9 | RBI issues new rules regarding digital fraud refunds, UPI, and ATM transaction timelines effective January 1. | rbi_macro | 3 | 3 | 1 | 1.6h | rising | 2 | 0 | cover_now |
-| 10 | SEBI invites applications for 184 Officer Grade A (Assistant Manager) vacancies. | rbi_macro | 3 | 3 | 1 | 3.4h | rising | 1 | 1 | skip |
-| 11 | India's forex reserves decline by $1.17 billion to $700.87 billion, largely due to falling gold holdings. | rbi_macro | 2 | 2 | 0 | 0.7h | rising | 0 | 0 | skip |
-| 12 | CDSL and NSDL expand consolidated account statements (CAS) to display bank deposits, FDs, and mutual funds in one view. | personal_finance | 4 | 3 | 2 | 5.9h | steady | 0 | 1 | watch |
-| 13 | Oswal Cables raises funds from anchor investors ahead of its IPO opening. | ipo | 3 | 3 | 1 | 5.8h | steady | 0 | 0 | watch |
-| 14 | Baanganga Gold and Vardaan Biotech secure SEBI approval to launch their public IPOs. | ipo | 4 | 4 | 2 | 23h | fading | 28 | 5 | skip |
-| 15 | Delhi police and law enforcement arrest multiple individuals across states in major online stock market and IPO investment frauds. | market | 4 | 4 | 2 | 11.4h | fading | 0 | 0 | skip |
+| 1 | Gold and silver prices update across Indian cities and MCX amidst market correction and global trends. | gold_silver | 43 | 20 | 21 | 0.2h | steady | 30 | 4 | skip |
+| 2 | Straive files draft papers with SEBI for a Rs 3,000 crore IPO entirely through an Offer for Sale (OFS) backed by EQT. | ipo | 22 | 20 | 3 | 5.8h | steady | 0 | 1 | lesson_angle |
+| 3 | Indian stock markets remained closed for Christmas on December 25, with trading set to resume on Monday. | market | 22 | 19 | 14 | 8h | fading | 1 | 0 | skip |
+| 4 | FII outflows surge during the Christmas week, while domestic institutional investors (DIIs) step in to cushion the Indian market. | market | 7 | 7 | 2 | 1h | steady | 0 | 0 | cover_now |
+| 5 | Carlyle-backed Quest Global files draft papers with SEBI for a massive Rs 10,766 crore IPO. | ipo | 8 | 8 | 0 | 7.8h | fading | 0 | 0 | watch |
+| 6 | Carlsberg India shares make a strong debut and list on the stock exchanges, capturing investor interest. | ipo | 8 | 8 | 1 | 7.1h | fading | 7 | 0 | skip |
+| 7 | Transline Technologies IPO opens with positive financial momentum and Samsung-linked anchor investors. | ipo | 6 | 6 | 2 | 13h | fading | 0 | 0 | watch |
+| 8 | Vertis Infrastructure Trust files draft papers for its InvIT public offer. | ipo | 5 | 5 | 1 | 11h | fading | 0 | 0 | skip |
+| 9 | Jakson Powergen files for its IPO through the confidential route with SEBI. | ipo | 5 | 5 | 2 | 8.3h | fading | 0 | 0 | skip |
+| 10 | SEBI and depository updates, including unified account statements and rules affecting mutual fund and broker distributors. | rbi_macro | 5 | 2 | 3 | 8.8h | fading | 1 | 1 | watch |
+| 11 | Railway PSU stocks like RVNL, IRCON, and IRCTC announce dividend record dates as investors eye year-end payouts. | stock | 5 | 2 | 2 | 9.8h | fading | 0 | 0 | lesson_angle |
+| 12 | SEBI takes action against 12 entities, including 5 Indore-based companies, for running illegal algo-trading investment advisory schemes. | market | 1 | 1 | 1 | 1.1h | steady | 1 | 1 | cover_now |
+| 13 | Bank of Maharashtra experiences a cyber fraud and data leak scare, leading to extensive police investigations and market watch. | stock | 3 | 2 | 0 | 8.1h | fading | 0 | 0 | watch |
+| 14 | Indian forex reserves fall by $1.17 billion to $700.87 billion, largely due to declining gold holdings as per RBI data. | rbi_macro | 2 | 2 | 0 | 12.7h | fading | 1 | 0 | skip |
+| 15 | NSE becomes the world's fifth-largest listed exchange by market cap, overtaking major global peers. | market | 2 | 2 | 1 | 15h | fading | 0 | 0 | skip |
 
-**1. EQT-backed Straive files draft papers for a ₹3,000 crore IPO entirely via offer for sale (OFS).** (cover_now, breaking_news)
-- Why trending: EQT-backed Straive submitted draft papers to SEBI for a ₹3,000 crore public issue structured entirely as an offer for sale.
-- Investor angle: IPO applicants evaluating whether to invest when zero fresh capital enters the business balance sheet.
-- Short: Straive का ₹3,000 करोड़ IPO पूरी तरह OFS है: पैसा लगाने से पहले समझें कि कंपनी को एक भी रुपया क्यों नहीं मिलता।
+**2. Straive files draft papers with SEBI for a Rs 3,000 crore IPO entirely through an Offer for Sale (OFS) backed by EQT.** (lesson_angle, lesson)
+- Why trending: EQT-backed AI services firm Straive filed draft papers with SEBI for a Rs 3,000 crore public issue.
+- Investor angle: Retail IPO applicants evaluating whether to subscribe to a 100% offer-for-sale issue.
+- Short: IPO में 100% Offer for Sale (OFS) का क्या मतलब होता है और पैसा लगाने से पहले प्रमोटर एग्जिट कैसे चेक करें।
 
-**9. RBI issues new rules regarding digital fraud refunds, UPI, and ATM transaction timelines effective January 1.** (cover_now, lesson)
-- Why trending: RBI announced updated consumer protection frameworks for cyber fraud compensation and failed UPI/ATM transaction turnaround times starting January 1.
-- Investor angle: Every retail saver and UPI user seeking protection against digital theft and transaction failures.
-- Short: 1 जनवरी से UPI या ATM में पैसे अटके तो रोजाना ₹100 हर्जाना कैसे मिलेगा: RBI के नए नियमों का सीधा हिसाब।
+**4. FII outflows surge during the Christmas week, while domestic institutional investors (DIIs) step in to cushion the Indian market.** (cover_now, breaking_news)
+- Why trending: FII outflows reached nearly Rs 13,800 crore over Christmas week while domestic funds absorbed the selling pressure.
+- Investor angle: Mutual fund SIP holders wondering if foreign selling will derail their long-term equity returns.
+- Short: FII लगातार बेच रहे हैं और DII खरीद रहे हैं: नए SIP निवेशकों के पोर्टफोलियो पर इसका क्या असर होता है।
+
+**11. Railway PSU stocks like RVNL, IRCON, and IRCTC announce dividend record dates as investors eye year-end payouts.** (lesson_angle, lesson)
+- Why trending: Railway PSUs announced corporate action and dividend record dates for the final week of December.
+- Investor angle: Dividend seekers considering whether buying shares right before record date makes financial sense.
+- Short: Dividend Record Date से ठीक पहले शेयर खरीदने पर टैक्स और शेयर भाव पर क्या असर पड़ता है।
+
+**12. SEBI takes action against 12 entities, including 5 Indore-based companies, for running illegal algo-trading investment advisory schemes.** (cover_now, breaking_news)
+- Why trending: SEBI passed orders restraining 12 entities for running unauthorized algo-trading and advisory operations.
+- Investor angle: Retail traders getting lured into guaranteed-return algo-trading software and Telegram advisory scams.
+- Short: Algo Trading के नाम पर गारंटीड रिटर्न का वादा: SEBI की कार्रवाई के बाद समझें गैर-कानूनी एडवाइजरी कैसे पहचानें।
 
 **Plan for this run (best first):**
-1. Story 9 (RBI Rules), lesson: Offers immediate protective value for every viewer's daily banking ahead of the January 1 RBI deadline without market noise.
-2. Story 1 (Straive IPO), breaking_news: Breaks fresh evening DRHP filing news while teaching first-time IPO bidders how to evaluate a 100% OFS issue.
+1. Story 4 (FII-DII Flows), breaking_news: Fresh 1h-old story explaining FII selling vs DII buying for retail mutual fund and equity investors on a weekend.
+2. Story 2 (Straive IPO), lesson: Under 6h old IPO filing news used to teach new investors the risks of a 100% OFS issue without repeating yesterday's exact title.
+3. Story 12 (SEBI Action), breaking_news: Very fresh 1.1h-old SEBI enforcement action directly protecting new investors from algo-trading advisory fraud.
 
-**Unanswered question (lesson idea):** नए रिटेल निवेशक अक्सर नहीं जानते कि 100% OFS आईपीओ में जुटाया गया पैसा कंपनी के कर्ज या विस्तार में नहीं, बल्कि पुराने प्रमोटर्स की जेब में जाता है।
+**Unanswered question (lesson idea):** How to check if an algo trading service or Telegram tip channel is officially registered with SEBI before paying fees.
 
