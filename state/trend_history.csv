@@ -59,3 +59,18 @@ scanned_at,rank,story,subject,category,headlines,outlets,hindi,newest_hours,mome
 2026-12-27T07:04+05:30,13,Financial rule changes and compliance deadlines approach for Indian taxpayers and bank customers ahead of January 2027,Tax and Banking Rules,personal_finance,2,2,1,14.5,fading,3,1,skip
 2026-12-27T07:04+05:30,14,WeWork India secures a major managed office deal with Amgen Tech in Hyderabad,WeWork India,stock,2,2,1,8.5,fading,0,0,skip
 2026-12-27T07:04+05:30,15,Bank of Maharashtra experiences a cyberattack with investigations pointing toward local connections,Bank of Maharashtra,stock,2,2,0,8.4,fading,0,0,skip
+2026-12-27T19:09+05:30,1,"Gold and silver prices outlook, technical forecasts, and market trends for 2027 following volatile trading sessions",Gold and Silver,gold_silver,40,16,5,0.4,rising,37,3,skip
+2026-12-27T19:09+05:30,2,Tata Trusts move Bombay High Court to include Tata Sons IPO approval and related matters in ongoing lawsuits,Tata Sons,stock,7,7,0,2.7,rising,0,0,watch
+2026-12-27T19:09+05:30,3,"Multiple upcoming IPOs worth over ₹1,000 crore scheduled to open next week with new market debuts",IPO Market,ipo,7,5,0,1.3,rising,0,0,cover_now
+2026-12-27T19:09+05:30,4,An overview of India's record-breaking IPO boom in 2026 raising nearly ₹2.2 lakh crores,India IPOs,ipo,4,4,0,5.0,steady,0,0,skip
+2026-12-27T19:09+05:30,5,Olectra Greentech shares in focus after bagging an ₹800-crore order for 700 electric buses from BMTC,Olectra Greentech,stock,3,2,1,3.0,rising,0,0,watch
+2026-12-27T19:09+05:30,6,Eternal (Zomato/Blinkit) stock in focus amid ₹500 crore order milestone and a ₹98.5 crore tax demand,Eternal,stock,2,2,0,1.2,rising,0,0,cover_now
+2026-12-27T19:09+05:30,7,WeWork India secures a ₹464 crore workspace deal with Amgen in Hyderabad,WeWork India,stock,2,2,0,1.2,rising,0,0,skip
+2026-12-27T19:09+05:30,8,Saraswat Bank and Karur Vysya Bank report temporary suspension of digital/mobile banking services following cyber incidents,Banking Cyber Incidents,rbi_macro,2,2,0,1.6,rising,1,1,lesson_angle
+2026-12-27T19:09+05:30,9,"Gold ETFs attract record inflows of over ₹58,476 crore in 2026 despite price corrections",Gold ETFs,personal_finance,2,2,1,1.9,rising,37,3,skip
+2026-12-27T19:09+05:30,10,Reports surface of Japan's Sumitomo Mitsui planning an $8.1 billion acquisition of Yes Bank,Yes Bank,stock,2,1,0,1.2,rising,0,0,watch
+2026-12-27T19:09+05:30,11,"Indian stock markets record massive FII outflows exceeding ₹1 lakh crore in 2026, impacting Nifty and Sensex performance",FII Flows,market,4,4,0,6.9,fading,1,0,skip
+2026-12-27T19:09+05:30,12,"Real Estate trends show Delhi-NCR beating Mumbai as Godrej Properties' biggest sales market, alongside overall housing sales drops",Godrej Properties,stock,2,2,1,2.6,steady,0,0,skip
+2026-12-27T19:09+05:30,13,"Carlsberg India shares make strong market debut, closing significantly higher than offer price",Carlsberg India,ipo,2,2,0,5.5,steady,0,0,skip
+2026-12-27T19:09+05:30,14,India's foreign exchange reserves dip by $1.17 billion to $700.87 billion due to gold price drops,Forex Reserves,rbi_macro,3,3,0,8.8,fading,0,0,skip
+2026-12-27T19:09+05:30,15,"CRED receives RBI approval to acquire 100% control of NBFC Newtap Finance, impacting its lending AUM",CRED,rbi_macro,2,1,0,0.9,steady,0,0,watch
