@@ -1,50 +1,46 @@
-# 24-hour trend brief (26 Dec 2026 19:06 IST, evening run, market closed today (weekend))
+# 24-hour trend brief (27 Dec 2026 07:04 IST, morning run, market closed today (weekend))
 
-393 headlines scanned from the last 24 hours, grouped into stories.
+531 headlines scanned from the last 24 hours, grouped into stories.
 
-**Mood:** Indian stock markets wrapped up the week on a weak note with heavy FII selling, leaving retail investors cautious over global cues. Meanwhile, excitement around record 2026 IPO fund-raising and upcoming 2027 financial rule changes is keeping retail audience interest high over the weekend.
+**Mood:** Market sentiment is cautious over the weekend following sharp weekly losses in benchmark indices driven by continuous FII selling and rising crude oil prices. Meanwhile, retail interest remains heavily focused on the booming primary market as India closes out a record year for IPO fundraising.
 
 | # | Story | Category | Headlines | Outlets | Hindi | Newest | Momentum | YT Shorts | Ours (7d) | Verdict |
 |---:|---|---|---:|---:|---:|---:|---|---:|---:|---|
-| 1 | Gold and silver prices witness notable weekly corrections and fluctuations across Indian cities and MCX | gold_silver | 49 | 26 | 21 | 1.7h | steady | 29 | 4 | skip |
-| 2 | Indian stock markets suffer steepest weekly losses in two months amid relentless FII selling, rising US bond yields, and weak global cues | market | 12 | 10 | 6 | 0.4h | rising | 0 | 0 | watch |
-| 3 | EQT-backed AI and data services firm Straive files for a ₹3,000 crore IPO in India | ipo | 8 | 8 | 0 | 2.6h | steady | 0 | 1 | skip |
-| 4 | India's primary market boom sees record IPO fund-raising touching ₹2.2 lakh crore in the year 2026 | ipo | 6 | 6 | 2 | 4.7h | rising | 0 | 0 | lesson_angle |
-| 5 | Quest Global files draft papers with SEBI for a massive ₹10,766 crore IPO focused on debt reduction and expansion | ipo | 6 | 5 | 1 | 2.9h | steady | 0 | 0 | cover_now |
-| 6 | Carlsberg India makes a strong stock market debut with shares jumping up to 20% on listing day | ipo | 6 | 5 | 1 | 1.9h | steady | 1 | 0 | watch |
-| 7 | SpiceJet denies fund diversion and false overseas property claims by Ajay Singh while addressing pending salary issues and airport office evictions | stock | 5 | 3 | 2 | 1.3h | rising | 0 | 0 | skip |
-| 8 | Reliance Industries to acquire a 52% stake in Hathway, drawing attention to the cable and broadband stock's historical returns | stock | 2 | 2 | 1 | 1.6h | rising | 0 | 1 | skip |
-| 9 | Grasim Industries taps ADB for ₹1,380 crore in debt funding through NCDs | stock | 2 | 2 | 0 | 1.3h | rising | 0 | 0 | skip |
-| 10 | Housing sales across top 9 cities drop 8% in Q4 2026 with new supply falling 16%, hitting Delhi-NCR the hardest | market | 2 | 2 | 0 | 1.3h | rising | 0 | 0 | skip |
-| 11 | Olectra Greentech bags an ₹800 crore BMTC contract to supply 700 more electric buses to Bengaluru | stock | 2 | 2 | 1 | 1.1h | rising | 0 | 0 | watch |
-| 12 | Bank of Maharashtra faces a ₹92 crore cyberattack case linked to a Pune auto driver | stock | 2 | 2 | 1 | 3.9h | rising | 0 | 0 | lesson_angle |
-| 13 | Dr. Reddy's CEO Erez Israeli is stepping down after nearly nine years, sparking leadership transition discussions | stock | 2 | 2 | 0 | 2.3h | steady | 1 | 0 | skip |
-| 14 | India's foreign exchange reserves dip by over $1 billion to $700.87 billion, largely pressured by gold price drops | rbi_macro | 2 | 2 | 0 | 4.8h | steady | 0 | 0 | skip |
-| 15 | New financial rules, banking norms, SMS alerts, digital fraud compensation, and tax changes taking effect from January 1, 2027 | personal_finance | 2 | 2 | 0 | 2.5h | steady | 2 | 0 | cover_now |
+| 1 | Gold and silver prices continue to fluctuate across Indian cities with experts sharing price trends and 2027 outlooks | gold_silver | 51 | 26 | 12 | 0.3h | steady | 37 | 4 | skip |
+| 2 | India's IPO market reaches a record Rs 2.2 lakh crore in 2026 with multiple new companies filing papers and launching issues | ipo | 38 | 28 | 12 | 4.6h | steady | 0 | 0 | cover_now |
+| 3 | Indian stock markets face sharp weekly losses and selling pressure amid FII outflows and rising crude prices | market | 39 | 23 | 10 | 1.3h | steady | 0 | 0 | cover_now |
+| 4 | Several companies including Gail are set to go ex-dividend next week offering payout and buyback opportunities | stock | 4 | 3 | 4 | 16.1h | fading | 1 | 1 | skip |
+| 5 | Michael Burry dumps his Nvidia stake and shifts focus to Broadcom and other AI chip stocks | global | 2 | 2 | 0 | 5h | steady | 0 | 0 | skip |
+| 6 | Transline Technologies prepares for its upcoming IPO as operating cash flows turn positive | ipo | 2 | 2 | 0 | 2h | steady | 0 | 0 | lesson_angle |
+| 7 | India's foreign exchange reserves slip by $1.17 billion to $700.87 billion, largely dragged down by gold holdings | rbi_macro | 3 | 3 | 0 | 6.9h | fading | 0 | 0 | skip |
+| 8 | Bharat Forge leads a consortium to build India's AMCA fighter prototype project after bagging major defence orders | stock | 3 | 2 | 1 | 7.6h | fading | 0 | 0 | skip |
+| 9 | Carlsberg India shares close significantly above their offer price following a successful market debut | ipo | 2 | 2 | 0 | 11.2h | fading | 1 | 0 | skip |
+| 10 | Motilal Oswal remains bullish on select midcap and smallcap stocks, highlighting strong investment opportunities | stock | 2 | 2 | 1 | 10.1h | fading | 1 | 0 | skip |
+| 11 | Housing sales across top Indian cities decline in Q4 2026, according to recent real estate reports | rbi_macro | 2 | 2 | 1 | 11.6h | fading | 0 | 0 | skip |
+| 12 | Reliance Industries moves to acquire stakes in Hathway and other entities as part of its ongoing expansion | stock | 2 | 2 | 1 | 13.6h | fading | 0 | 1 | skip |
+| 13 | Financial rule changes and compliance deadlines approach for Indian taxpayers and bank customers ahead of January 2027 | personal_finance | 2 | 2 | 1 | 14.5h | fading | 3 | 1 | skip |
+| 14 | WeWork India secures a major managed office deal with Amgen Tech in Hyderabad | stock | 2 | 2 | 1 | 8.5h | fading | 0 | 0 | skip |
+| 15 | Bank of Maharashtra experiences a cyberattack with investigations pointing toward local connections | stock | 2 | 2 | 0 | 8.4h | fading | 0 | 0 | skip |
 
-**4. India's primary market boom sees record IPO fund-raising touching ₹2.2 lakh crore in the year 2026** (lesson_angle, lesson)
-- Why trending: Primary market data showing a historic ₹2.2 lakh crore raised via IPOs in 2026.
-- Investor angle: Retail IPO bidders looking back at listing performance and trends of 2026.
-- Short: 2026 में IPOs ने बनाया ₹2.2 लाख करोड़ का रिकॉर्ड: रिटेल निवेशकों के लिए 3 जरूरी सबक।
+**2. India's IPO market reaches a record Rs 2.2 lakh crore in 2026 with multiple new companies filing papers and launching issues** (cover_now, top_list)
+- Why trending: Annual data showed India's primary market reached a record ₹2.2 lakh crore mop-up in 2026 as several new mainboard and SME draft issues surfaced.
+- Investor angle: Retail IPO applicants tracking upcoming issues and deciding whether to rely on GMP trends or business fundamentals.
+- Short: 2026 के रिकॉर्ड ₹2.2 लाख करोड़ IPO बूम के बीच अगले हफ्ते आने वाले IPOs में GMP से पहले क्या 3 चीजें चेक करें
 
-**5. Quest Global files draft papers with SEBI for a massive ₹10,766 crore IPO focused on debt reduction and expansion** (cover_now, breaking_news)
-- Why trending: Engineering services firm Quest Global filed draft papers with SEBI for a ₹10,766 crore IPO.
-- Investor angle: Future IPO applicants evaluating the massive issue size and debt reduction plan.
-- Short: Quest Global का ₹10,766 करोड़ का IPO: DRHP भरने के बाद समझें कंपनी का Debt प्लान।
+**3. Indian stock markets face sharp weekly losses and selling pressure amid FII outflows and rising crude prices** (cover_now, watching_week)
+- Why trending: Domestic equities suffered significant weekly pullbacks due to persistent foreign institutional outflows and firm crude prices ahead of 2026's final trading week.
+- Investor angle: Retail equity holders and index investors planning their watchlists and risk management for Monday's market opening.
+- Short: 2026 के आखिरी हफ्ते में बाजार खुलने से पहले FII सेलिंग और क्रूड ऑयल से जुड़े 3 मुख्य ट्रिगर्स
 
-**12. Bank of Maharashtra faces a ₹92 crore cyberattack case linked to a Pune auto driver** (lesson_angle, lesson)
-- Why trending: Investigation into a ₹92 crore cyber fraud involving Bank of Maharashtra customer accounts.
-- Investor angle: Bank account holders and digital banking users worried about cybersecurity risks.
-- Short: बैंक अकाउंट में साइबर फ्रॉड हो जाए तो RBI के नियमों के तहत तुरंत क्या करें?
-
-**15. New financial rules, banking norms, SMS alerts, digital fraud compensation, and tax changes taking effect from January 1, 2027** (cover_now, top_list)
-- Why trending: Multiple banking, credit card, and digital payment rules updating from January 1, 2027.
-- Investor angle: Every retail investor and credit card/savings account holder preparing for new norms.
-- Short: 1 जनवरी 2027 से बदल रहे हैं ये 4 जरूरी वित्तीय नियम: अपनी जेब पर असर समझें।
+**6. Transline Technologies prepares for its upcoming IPO as operating cash flows turn positive** (lesson_angle, lesson)
+- Why trending: Transline Technologies highlighted positive operating cash flows in recent regulatory filings as it moves closer to its IPO launch.
+- Investor angle: First-time IPO investors learning how to separate paper profits from actual cash generation before applying.
+- Short: किसी भी IPO में अप्लाई करने से पहले कंपनी का Operating Cash Flow चेक करना क्यों जरूरी है
 
 **Plan for this run (best first):**
-1. Story 15 (January 2027 Financial Rules), top_list: Crucial weekend utility content for every retail investor ahead of the 1st January 2027 rule changes.
-2. Story 5 (Quest Global IPO), breaking_news: Fresh DRHP filing for a massive ₹10,766 crore mainboard IPO taps into our channel's strongest topic.
+1. Story 3 (Indian Stock Market), watching_week: With the market opening tomorrow for the final week of 2026 after sharp weekly falls, retail investors need a calm assessment of FII flows and key triggers.
+2. Story 2 (IPO Market 2026), top_list: Capitalizes on high search interest for upcoming IPOs like Oswal Cables and Shriram Food by explaining what parameters to evaluate instead of chasing GMP.
+3. Story 6 (Transline Technologies), lesson: Uses fresh IPO filings to teach our core audience how to verify whether a company actually generates cash from operations before investing.
 
-**Unanswered question (lesson idea):** क्या 1 जनवरी 2027 से डिजिटल बैंक फ्रॉड होने पर बैंक नुकसान की भरपाई करेगा?
+**Unanswered question (lesson idea):** रिटेल निवेशक लगातार सर्च कर रहे हैं कि नए साल में IPO GMP पर भरोसा करें या नहीं, लेकिन कोई यह नहीं समझा रहा कि ग्रे मार्केट प्रीमियम लिस्टिंग के दिन अचानक क्यों गायब हो जाता है।
 
