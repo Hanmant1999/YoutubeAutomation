@@ -17,3 +17,15 @@ Each `/channel-review` adds an entry: the numbers used, what changed and why, an
 - Did `lesson` Shorts beat breaking_news on 24h views (need 3+ of each)?
 - Did the weekly median rise above 22? Any comments yet?
 - Traffic source of the 2,649-view video (ask the user what Studio shows).
+
+## 2026-12-28: automatic review (Gemini, 11 Shorts with 24h stats)
+
+**Changes**
+- Prioritized 'stock' category (median 28.5 views, n=4) over 'personal_finance' (median 5 views, n=3).
+- Deprioritized 'myth_vs_fact' format (median 5 views, n=3) in favor of 'lesson' format (median 14 views, n=5).
+- Shifted recommended upload timing to 'evening' run (median 15.5 views, n=6) over 'morning' run (median 5 views, n=5) and emphasized 'number_punch' thumbnail hooks (median 28 views, n=3).
+
+**Check next review**
+- Median views for 'stock' category Shorts stay at or above 28.5 views.
+- 'evening' run uploads continue to outpace 'morning' uploads in views.
+- Overall median views across all Shorts improves from 11 views toward 25+ views.
