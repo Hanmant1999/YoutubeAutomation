@@ -74,3 +74,18 @@ scanned_at,rank,story,subject,category,headlines,outlets,hindi,newest_hours,mome
 2026-12-27T19:09+05:30,13,"Carlsberg India shares make strong market debut, closing significantly higher than offer price",Carlsberg India,ipo,2,2,0,5.5,steady,0,0,skip
 2026-12-27T19:09+05:30,14,India's foreign exchange reserves dip by $1.17 billion to $700.87 billion due to gold price drops,Forex Reserves,rbi_macro,3,3,0,8.8,fading,0,0,skip
 2026-12-27T19:09+05:30,15,"CRED receives RBI approval to acquire 100% control of NBFC Newtap Finance, impacting its lending AUM",CRED,rbi_macro,2,1,0,0.9,steady,0,0,watch
+2026-12-28T07:02+05:30,1,"Gold and silver prices witness a sharp correction and remain volatile heading into the new year, while gold ETFs hit record inflows in 2026.",Gold & Silver,gold_silver,36,14,17,0.8,steady,37,2,watch
+2026-12-28T07:02+05:30,2,Indian stock markets face cautious opening and weekly pressures amid FII outflows and global cues ahead of the final trading week of 2026.,Indian Stock Market,market,19,10,1,0.1,steady,0,0,watch
+2026-12-28T07:02+05:30,3,"Four IPOs worth around Rs 1,000 to 1,036 crore are set to open in the final week of December 2026.",Upcoming IPOs,ipo,6,6,0,0.3,steady,0,0,cover_now
+2026-12-28T07:02+05:30,4,YES Bank board to meet for fundraising and considering preferential allotment amid reports of SMFG looking to increase its stake.,YES Bank,stock,5,4,1,0.5,steady,0,0,cover_now
+2026-12-28T07:02+05:30,5,Tata Trusts move to amend lawsuits against Tata Sons in Bombay High Court regarding the proposed Tata Sons IPO.,Tata Sons IPO,ipo,5,5,0,11.6,fading,0,0,skip
+2026-12-28T07:02+05:30,6,"Axis Bank and Saraswat Bank report cybersecurity incidents, assuring customers that core operations remain unaffected.",Axis Bank & Saraswat Bank,stock,3,2,0,0.2,rising,0,0,cover_now
+2026-12-28T07:02+05:30,7,"Sagar Defence Engineering IPO fully subscribed on the final day of bidding, with SEBI examining pre-IPO investments.",Sagar Defence Engineering IPO,ipo,2,2,0,0.5,rising,1,1,skip
+2026-12-28T07:02+05:30,8,Hotel Polo Towers makes its stock market debut after its IPO.,Hotel Polo Towers,ipo,3,3,0,5.4,steady,0,0,skip
+2026-12-28T07:02+05:30,9,Carlsberg India shares post strong gains on their market debut.,Carlsberg India,ipo,3,3,0,1.6,steady,0,0,skip
+2026-12-28T07:02+05:30,10,Data Analytics firm Straive files for a ₹30 billion Indian IPO.,Straive IPO,ipo,1,1,0,0.2,steady,0,1,skip
+2026-12-28T07:02+05:30,11,"Quest Global files draft papers with SEBI for a ₹10,766 crore IPO.",Quest Global IPO,ipo,1,1,0,4.1,steady,0,0,skip
+2026-12-28T07:02+05:30,12,"Eternal shares in focus as Blinkit, Zomato, and District hit a ₹500 crore order milestone over Christmas.",Eternal,stock,2,2,0,13.2,fading,0,0,skip
+2026-12-28T07:02+05:30,13,WeWork India secures a ₹464 crore workspace deal with Amgen Tech in Hyderabad.,WeWork India,stock,2,2,0,13.2,fading,0,0,skip
+2026-12-28T07:02+05:30,14,Olectra Greentech secures an ₹800-crore order for 700 electric buses.,Olectra Greentech,stock,2,2,1,15.1,fading,0,0,skip
+2026-12-28T07:02+05:30,15,Foreign Portfolio Investors (FPIs) pull out over ₹1 lakh crore from Indian equities in 2026.,FII / DII Flows,market,2,2,0,18.9,fading,2,0,skip
