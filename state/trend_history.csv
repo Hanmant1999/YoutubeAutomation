@@ -89,3 +89,18 @@ scanned_at,rank,story,subject,category,headlines,outlets,hindi,newest_hours,mome
 2026-12-28T07:02+05:30,13,WeWork India secures a ₹464 crore workspace deal with Amgen Tech in Hyderabad.,WeWork India,stock,2,2,0,13.2,fading,0,0,skip
 2026-12-28T07:02+05:30,14,Olectra Greentech secures an ₹800-crore order for 700 electric buses.,Olectra Greentech,stock,2,2,1,15.1,fading,0,0,skip
 2026-12-28T07:02+05:30,15,Foreign Portfolio Investors (FPIs) pull out over ₹1 lakh crore from Indian equities in 2026.,FII / DII Flows,market,2,2,0,18.9,fading,2,0,skip
+2026-12-28T19:06+05:30,1,"Anjali LabTech makes a stellar stock market debut, listing at nearly a 50% premium over its IPO price.",Anjali LabTech IPO,ipo,20,18,6,0.8,rising,1,0,cover_now
+2026-12-28T19:06+05:30,2,"Gold and silver prices witness sharp declines and corrections, with investors tracking global cues and rate outlooks.",Gold Silver,gold_silver,26,12,18,0.5,steady,32,2,skip
+2026-12-28T19:06+05:30,3,Indian IPO market reaches a record high in 2026 with ₹1.97 lakh crore mobilised and a massive ₹3.56 lakh crore pipeline for 2027.,IPO Market 2027,ipo,18,14,0,1.4,rising,0,0,cover_now
+2026-12-28T19:06+05:30,4,"Indian stock markets recover from early losses with Sensex closing 340 points higher and Nifty near 25,390.",Sensex Nifty Market,market,12,12,9,0.2,rising,0,0,skip
+2026-12-28T19:06+05:30,5,US chip stocks fall pre-market and in global trade following reports of tighter US export curbs on China.,US China Chip Curbs,global,15,8,9,0.9,rising,1,0,skip
+2026-12-28T19:06+05:30,6,Yes Bank shares surge following reports of Japan's SMFG planning to raise its stake above 51% and the bank's announcement to review fundraising on Dec 30.,Yes Bank,stock,12,9,5,1.3,steady,5,0,cover_now
+2026-12-28T19:06+05:30,7,"Transline Technologies IPO opens for subscription, witnessing steady demand on Day 1.",Transline Technologies IPO,ipo,8,8,1,0.9,rising,2,0,watch
+2026-12-28T19:06+05:30,8,"Oswal Cables IPO opens for bidding, drawing mixed reviews from brokerages.",Oswal Cables IPO,ipo,8,8,0,2.6,steady,0,0,watch
+2026-12-28T19:06+05:30,9,Renewable energy and wind power stocks like Suzlon Energy and Inox Wind rally significantly following government policy expectations.,Suzlon Energy Inox Wind,stock,6,6,4,1.2,rising,0,0,watch
+2026-12-28T19:06+05:30,10,"Banks like Axis Bank and Bank of India face cyber incidents and data breach concerns, impacting stock prices.",Bank Cyber Attacks,stock,9,6,3,1.8,steady,1,0,skip
+2026-12-28T19:06+05:30,11,IRCTC declares its highest-ever interim dividend of ₹6 per share following a stock split.,IRCTC Dividend,stock,6,5,2,0.4,rising,0,1,watch
+2026-12-28T19:06+05:30,12,Supreet Chemicals IPO allotment status is announced by the company's registrars.,Supreet Chemicals IPO,ipo,5,5,0,2.4,rising,0,1,skip
+2026-12-28T19:06+05:30,13,Cyient DLM shares crash 20% after cutting its Q3 FY27 revenue growth guidance.,Cyient DLM,stock,6,6,2,4.0,steady,0,0,watch
+2026-12-28T19:06+05:30,14,Indian Rupee touches a one-month low against the US dollar amid an upbeat dollar and foreign capital outflows.,Rupee vs US Dollar,rbi_macro,8,5,2,2.8,steady,0,0,skip
+2026-12-28T19:06+05:30,15,Global airlines and cruise line stocks tumble following US military strikes on Cuba and rising geopolitical tensions.,Airline and Cruise Stocks,global,8,3,6,1.2,rising,0,0,skip
