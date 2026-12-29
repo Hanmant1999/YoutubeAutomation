@@ -1,10 +1,36 @@
 # Pictures for the film library. Pushing a change to this file runs .github/workflows/film-pictures.yml, which draws every
 # entry that is not yet on the `pictures` branch (FLUX.1-schnell, Apache-2.0, on GitHub's own machines) and saves it there.
-seeds: [21, 22]
-character: "Full body 2D cartoon character, clean thick dark outlines, bright flat colours, animation model sheet style. {who} A-pose reference for rigging: both arms hanging straight down, slightly spread out from the body, empty relaxed hands beside the hips, a visible gap between arms and waist, legs slightly apart. Three-quarter view facing right. Whole body from head to toe, one single character, plain white background, no text."
+# Each character is drawn once per pose line (the number is the seed), each place once.
+place_seed: 21
+poses:
+  31: "Full body 2D cartoon character, clean thick dark outlines, bright flat colours. {who} Standing in a relaxed A-pose, front view with the body turned slightly to the right, both arms fully visible, held a little away from the body on the left and on the right, white space between each arm and the waist, open empty hands, two separate legs apart, both feet visible. Whole body from head to toe, one single character, plain white background, no text."
+  32: "2D cartoon animation character turnaround sheet, front view only, clean thick dark outlines, bright flat colours. {who} The character faces the viewer with the head turned slightly to the right, arms lowered diagonally and spread away from the body like the letter A, both hands empty and visible, legs apart, both feet visible. Whole body from head to toe, only one figure, plain white background, no text."
 place: "2D cartoon animation background, clean dark outlines, flat colours, rich detail. {what} Seen straight from the side at eye level, empty flat ground across the bottom third. No people, no text."
 characters:
   farmer: "A thin 35 year old Indian village farmer, black hair, black moustache, kind face, mouth closed, plain cream cotton kurta shirt, white cotton trousers, simple sandals."
   girl: "A 10 year old Indian village schoolgirl, two black braids with red ribbons, big hopeful eyes, small smile, mouth closed, yellow short kurta, red loose trousers, sandals."
+  boy: "A 10 year old Indian village schoolboy, short messy black hair, big bright eyes, small smile, mouth closed, light blue shirt, brown shorts, sandals."
+  oldfather: "A thin 65 year old Indian village father, short white hair, white moustache, wrinkled gentle face, mouth closed, plain light grey kurta shirt, white cotton trousers, simple sandals."
+  mother: "A 35 year old Indian village mother, black hair tied in a low bun, small red bindi, gentle tired face, mouth closed, plain green salwar kameez with short kurta, loose trousers, sandals."
+  grandmother: "A 70 year old Indian grandmother, white hair in a bun, round wrinkled kind face, mouth closed, plain white short kurta, loose white trousers, light brown shawl around the shoulders, sandals."
+  teacher: "A 55 year old Indian village school teacher, grey hair, round glasses, clean shaven kind face, mouth closed, white shirt, brown sleeveless waistcoat, dark trousers, black shoes."
+  moneylender: "A fat 50 year old rich Indian village moneylender, black oiled hair, thick curled moustache, proud stern face, mouth closed, maroon short kurta, gold chain, white trousers, black shoes."
+  officer: "A 28 year old confident Indian woman government officer, black hair in a neat bun, thin glasses, calm smile, mouth closed, navy blue blazer, white shirt, navy trousers, black shoes."
+  youngman: "A 24 year old Indian young man, neat black hair, clean shaven honest face, mouth closed, light blue full sleeve shirt, dark grey trousers, black shoes."
+  youngwoman: "A 22 year old Indian young woman, long black hair in one braid, soft smile, mouth closed, orange short kurta, dark blue trousers, sandals."
+  boss: "A 50 year old Indian company boss, short grey hair, trimmed grey moustache, serious face, mouth closed, black business suit, white shirt, red tie, black shoes."
+  doctor: "A 40 year old Indian woman doctor, black hair in a ponytail, caring face, mouth closed, short white doctor coat, light blue shirt, dark trousers, black shoes."
+  clerk: "A 45 year old Indian office clerk, thinning black hair, thin moustache, glasses, tired face, mouth closed, beige half sleeve shirt, brown trousers, black shoes."
+  guard: "A 40 year old Indian security guard, black moustache, blue cap, serious face, mouth closed, light blue uniform shirt, dark blue trousers, black boots."
 places:
   home: "Inside a poor Indian village mud house: warm brown walls, a small window, a wooden cot, a clay water pot, shelf with brass pots."
+  village: "An Indian village lane in daylight: mud houses with tiled roofs, a stone well, a big banyan tree, distant hills, blue sky."
+  farm: "Green Indian farm fields in daylight: rows of crops, a small hut, coconut and neem trees, distant hills, wide sky."
+  dryfarm: "A drought stricken Indian farm: cracked dry brown soil, withered crops, one bare tree, harsh pale sky."
+  school: "Inside a simple Indian village classroom: green blackboard without writing, wooden benches at the back, a window with trees outside, pale yellow walls."
+  office: "Inside an Indian government office: a large wooden desk at the back, shelves with files, a ceiling fan, a window, light green walls."
+  hospital: "Inside an Indian hospital corridor: white and light blue walls, a row of empty chairs, a door with a round window, a potted plant."
+  street: "An Indian city street in daylight: small shops with coloured awnings, apartment buildings, a parked auto rickshaw at the back, electric poles."
+  bighouse: "Outside a rich Indian village mansion: carved wooden door, white pillars, wide steps at the back, flower pots, courtyard."
+  river: "A calm wide Indian river bank in daylight: stone steps at the back, a small temple in the distance, green trees, soft clouds."
+  cityroom: "Inside a small modest Indian city apartment room: a narrow bed, a study table with books and a lamp, a window showing city buildings, light blue walls."
