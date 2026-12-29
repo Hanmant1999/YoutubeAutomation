@@ -1,0 +1,9 @@
+codec_name=h264
+width=1920
+height=1080
+duration=113.416667
+codec_name=aac
+duration=113.421333
+duration=113.437663
+size=101156069
+    I:         -14.3 LUFS
