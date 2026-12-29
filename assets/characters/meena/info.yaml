@@ -1,0 +1,52 @@
+name: Meena
+gender: female
+age: young
+about: young woman or teenage girl, dark skin, black hair, blue hairband, green t-shirt,
+  purple shorts
+keywords: []
+faces: right
+size: 0.78
+same_canvas: true
+mouths:
+  idle:
+  - 0.44
+  - 0.4423
+  - 0.5768
+  - 0.5022
+  talk:
+  - 0.4376
+  - 0.4374
+  - 0.5768
+  - 0.5005
+  point:
+  - 0.488
+  - 0.4473
+  - 0.5912
+  - 0.4872
+  shock:
+  - 0.4664
+  - 0.459
+  - 0.5432
+  - 0.5271
+  fear:
+  - 0.476
+  - 0.449
+  - 0.5528
+  - 0.5171
+  hold:
+  - 0.4928
+  - 0.4407
+  - 0.5984
+  - 0.4806
+  angry:
+  - 0.488
+  - 0.4473
+  - 0.5912
+  - 0.4872
+  sad:
+  - 0.476
+  - 0.449
+  - 0.5528
+  - 0.5171
+source: 'Toon Characters by Kenney (https://kenney.nl/assets/toon-characters-1), licence
+  CC0 1.0: free for commercial use, credit optional'

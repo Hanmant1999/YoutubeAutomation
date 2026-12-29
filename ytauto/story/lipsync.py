@@ -54,9 +54,9 @@ def _ask_mouth(img: Image.Image) -> dict | None:
             "generationConfig": {"responseMimeType": "application/json", "temperature": 0}}
     key = api_key()
     errors = []
-    for model in candidate_models(key):
+    for model in candidate_models(key)[:3]:  # an optional extra: do not wait for every model
         try:
-            r = requests.post(f"{API}/models/{model}:generateContent", params={"key": key}, json=body, timeout=90)
+            r = requests.post(f"{API}/models/{model}:generateContent", params={"key": key}, json=body, timeout=25)
         except requests.RequestException as e:
             errors.append(f"{model}: {type(e).__name__}")
             continue
@@ -73,6 +73,13 @@ def _ask_mouth(img: Image.Image) -> dict | None:
             d = {x.get("label"): x.get("box_2d") for x in d if isinstance(x, dict)}
         return d
     raise RuntimeError("; ".join(errors[-4:]))
+
+
+def locate_mouth(picture: Path) -> tuple[float, float, float, float] | None:
+    """mouth_box for a library picture: the caller stores the answer, so no cache file is left behind."""
+    box = mouth_box(picture)
+    picture.with_suffix(".mouth.json").unlink(missing_ok=True)
+    return box
 
 
 def mouth_box(sprite_path: Path) -> tuple[float, float, float, float] | None:
@@ -175,14 +182,20 @@ def _skin(sprite: np.ndarray, x0: int, y0: int, x1: int, y1: int) -> tuple[int, 
     return tuple(int(v) for v in np.median(px, axis=0))
 
 
-def mouth_sprites(sprite: Image.Image, box: tuple[float, float, float, float]) -> dict[str, Image.Image]:
+def skin_colour(sprite: Image.Image, box: tuple[float, float, float, float]) -> tuple[int, int, int]:
+    w, h = sprite.size
+    return _skin(np.asarray(sprite), int(box[0] * w), int(box[1] * h), int(box[2] * w), int(box[3] * h))
+
+
+def mouth_sprites(sprite: Image.Image, box: tuple[float, float, float, float],
+                  skin: tuple[int, int, int] | None = None) -> dict[str, Image.Image]:
     """The sprite (at its final on-screen size) with each open mouth shape painted on."""
     w, h = sprite.size
     x0, y0, x1, y1 = int(box[0] * w), int(box[1] * h), int(box[2] * w), int(box[3] * h)
     mw = max(x1 - x0, 6)
     cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
     arr = np.asarray(sprite)
-    skin = _skin(arr, x0, y0, x1, y1)
+    skin = skin or _skin(arr, x0, y0, x1, y1)
     lip = tuple(int(c * 0.55) for c in (skin[0], skin[1] * 0.8, skin[2] * 0.8))
     ss = 4  # draw 4x larger and shrink, for smooth edges
     pad = int(mw * 0.9)

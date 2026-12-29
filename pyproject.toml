@@ -19,6 +19,7 @@ dependencies = [
     "requests>=2.31",
     "pillow>=10",
     "numpy>=1.26",
+    "skia-python>=144.1",
 ]
 
 [project.optional-dependencies]

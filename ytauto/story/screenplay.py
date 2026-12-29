@@ -60,8 +60,8 @@ EMOTIONS = ["neutral", "happy", "sad", "angry", "shock", "fear", "tense", "funny
 MOODS = ["mystery", "emotional", "happy", "tense", "adventure", "horror", "funny", "inspiring"]
 
 PROMPT = """You are a screenwriter for a vertical-video YouTube Shorts story series. Convert the STORY
-below into a serialized screenplay that a simple animation engine can play: illustrated character
-cut-outs standing on illustrated backgrounds, each line voiced, with captions.
+below into a serialized screenplay that a simple animation engine can play: jointed cartoon characters
+who act and talk on illustrated backgrounds, each line voiced, with captions.
 
 LANGUAGE for everything spoken and shown: {language}. Writing rules: {write}
 Visual descriptions ("look" fields) must always be in English.
@@ -92,7 +92,8 @@ places, real jobs, real problems, no magic or ghosts unless the STORY itself has
 CHARACTERS: list every character who appears or speaks (max 6; merge minor ones into "narrator").
 Each needs a precise, fixed English "look" used to draw them identically in every scene: age,
 build, skin tone, face, hair, facial hair, exact clothing with colors, one distinctive accessory.
-No text, no background in the look. Animals are allowed as characters (describe them likewise).
+No text, no background in the look. {animals}
+{saved}
 
 LOCATIONS: max 8. English "look" = an empty establishing shot of the place (no people), time of
 day and lighting, matching the story's era and region.
@@ -104,7 +105,8 @@ Return ONLY JSON with exactly this shape:
   "genre": "e.g. thriller / folk tale / romance / horror / moral story / comedy",
   "mood": one of {moods},
   "characters": [{{"id": "c1", "name": "name in target language", "gender": "male|female",
-                  "age": "child|young|adult|old", "look": "English visual description"}}],
+                  "age": "child|young|adult|old", "look": "English visual description",
+                  "actor": "id of a saved character, or empty"}}],
   "locations": [{{"id": "l1", "name": "short English name", "look": "English visual description"}}],
   "parts": [{{
      "part": 1,
@@ -114,7 +116,8 @@ Return ONLY JSON with exactly this shape:
         "location": "l1",
         "characters": ["c1", "c2"],
         "beats": [{{"speaker": "narrator or a character id", "text": "spoken line",
-                    "emotion": one of {emotions}, "camera": "wide|close"}}]
+                    "emotion": one of {emotions}, "camera": "wide|close",
+                    "action": what the speaker does, one of {actions}, or "" to just talk}}]
      }}],
      "cta": "short spoken line (max 20 words) asking viewers to LIKE the video if they liked it and
              SUBSCRIBE to the channel for the next part (last part: subscribe for more such stories).
@@ -140,11 +143,25 @@ def parts_rule(parts: str) -> str:
             "long ones 15-30, never more than 30). Do not pad and do not rush")
 
 
-def make_screenplay(story: str, language: str, parts: str = "auto") -> dict:
+def _saved_characters() -> str:
+    from ytauto.story import library
+    rows = [f"  {i}: {d.get('gender', '')} {d.get('age', '')}, {d.get('about') or ', '.join(map(str, d.get('keywords') or []))}"
+            for i in library.ids() for d in [library.info(i)]]
+    return ("" if not rows else "SAVED CHARACTERS (ready pictures): when one fits a role, put its id in \"actor\". "
+            "Their drawing style differs from the normal characters, so use saved ones for all the people or for none:\n"
+            + "\n".join(rows))
+
+
+def make_screenplay(story: str, language: str, parts: str = "auto", animals: bool = False) -> dict:
+    """animals: False when characters are drawn offline, which knows only people (and the saved characters)."""
+    from ytauto.story.actors import ACTIONS
     lang = LANGUAGES[language]
     prompt = PROMPT.format(language=language, write=lang["write"], parts_rule=parts_rule(parts),
                            words=lang["words_per_part"], moods=" | ".join(MOODS),
-                           emotions=" | ".join(EMOTIONS), story=story.strip())
+                           emotions=" | ".join(EMOTIONS), actions=" | ".join(ACTIONS), saved=_saved_characters(),
+                           animals="Animals are allowed as characters (describe them likewise)." if animals else
+                           "Characters must be people. An animal may be a character only if it is a saved character "
+                           "below; otherwise the narrator tells what it does.", story=story.strip())
     # 20-30 parts of Devanagari JSON plus the model's thinking need a large output budget
     return fix_ctas(normalize(generate_json(prompt, max_tokens=65536)), language)
 
@@ -179,6 +196,7 @@ def normalize(sp: dict) -> dict:
             "gender": "female" if str(c.get("gender", "")).lower().startswith("f") else "male",
             "age": c.get("age") if c.get("age") in ("child", "young", "adult", "old") else "adult",
             "look": str(c.get("look") or c.get("name") or "a person"),
+            "actor": re.sub(r"[^a-z0-9_]", "", str(c.get("actor") or "").lower()),
         })
     sp["characters"] = chars[:6]
     char_ids = {c["id"] for c in sp["characters"]}
@@ -210,7 +228,8 @@ def normalize(sp: dict) -> dict:
                     present.append(spk)
                 beats.append({"speaker": spk, "text": text,
                               "emotion": b.get("emotion") if b.get("emotion") in EMOTIONS else "neutral",
-                              "camera": "close" if b.get("camera") == "close" else "wide"})
+                              "camera": "close" if b.get("camera") == "close" else "wide",
+                              "action": str(b.get("action") or "").strip().lower()})
             if beats:
                 # keep speakers on screen first if a scene lists too many characters
                 speakers = [b["speaker"] for b in beats if b["speaker"] != "narrator"]

@@ -1,0 +1,43 @@
+# Asha at 21 as a picture puppet. Picture: FLUX.1-schnell (Apache-2.0) through AI Horde, seed 21. Points are pixels of asha_pic.png.
+base: student
+image: asha_pic.png
+mirror: true            # she faces left in the picture
+joints:
+  head: [175, 5]
+  neck: [180, 285]
+  pelvis: [170, 690]
+  shoulder_n: [275, 350]
+  elbow_n: [290, 540]
+  wrist_n: [282, 660]
+  hand_n: [275, 790]
+  shoulder_f: [85, 350]
+  elbow_f: [38, 530]
+  wrist_f: [35, 660]
+  hand_f: [50, 795]
+  hip_n: [225, 740]
+  knee_n: [240, 960]
+  ankle_n: [240, 1195]
+  toe_n: [228, 1265]
+  hip_f: [105, 740]
+  knee_f: [110, 960]
+  ankle_f: [120, 1195]
+  toe_f: [35, 1260]
+arms:
+  n: [[262, 350], [246, 440], [253, 560], [253, 648], [264, 655], [240, 745], [243, 766], [262, 806], [290, 802], [316, 745], [337, 650],
+      [326, 540], [304, 380], [288, 328]]
+  f: [[80, 328], [98, 360], [70, 430], [56, 470], [52, 560], [50, 650], [54, 710], [79, 742], [80, 762], [64, 810], [30, 785], [8, 740],
+      [0, 650], [22, 520], [46, 430]]
+under:                    # trousers behind the hands
+  - {color: [245, 232, 200], shape: [[228, 655], [282, 655], [291, 815], [228, 815]], edge: [[282, 655], [291, 815]]}
+  - {color: [245, 232, 200], shape: [[54, 738], [90, 728], [90, 815], [57, 815]], edge: [[54, 738], [57, 815]]}
+not_arm: [[245, 232, 200], [205, 188, 152]]     # trousers, trousers in shadow
+cap: 45
+head_scale: 1.25
+ink: 1.1                # the picture already has its own outlines
+width: {head: 115, torso: 150, thigh: 70, shin: 55, foot: 45}
+face:
+  eyes: [[120, 152], [188, 152]]
+  eye: [22, 21]
+  mouth: [150, 210]
+  mouth_w: 17
+  mouth_h: 20

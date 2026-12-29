@@ -1,0 +1,47 @@
+title: बाबूजी का झूठ
+# original story. Build: uv run ytauto film stories/babuji-ka-jhooth.film.txt   (format: ytauto/film/longfilm.py)
+N  man            m  -3     9
+K  girl           f  42     19
+A  asha_pic        f   8     15
+O  officer        f   2    11
+B  man            m -10     7
+C  coolie_pic         m -12    5
+CL coolie_load_pic    m -12    5
+F  father_old     m -16    1
+M  woman          f -10     7
+D  grandma        f -28    1
+T  teacher        m -18     7
+S  moneylender    m -22    13
+J  clerk          m  14     17
+JO clerk_old      m   2     9
+G  guard          m   6     9
+Z  roommate       f  20     19
+R  coolie_friend  m   4    11
+P  doctor         m  12     15
+I1 panel_man      m  -8     9
+I2 panel_woman    f  -4    11
+L  girl_blue      f  50     19
+
+=== -
+@ station_pic storm lonely rain rain cut | CL 1750 sad ; A 420 sad
+> CL to:1000 slow
+{cam=wide} N उसकी लाल क़मीज़ भीगकर बदन से चिपक गई थी। हर क़दम पर, वो जैसे ख़ुद को समझा रहा था।
+{cam=close:CL} CL sad idle: बस, बीस क़दम और। बीस क़दम। आशा की फ़ीस। बस बीस क़दम।
+{cam=close:A sfx=boom hold=1.0} N आशा का सामान, हाथ से छूट गया। वो आवाज़। वो आवाज़, वो लाखों में पहचान सकती थी।
+@ station_pic storm lonely rain rain cut | C 1000 kneel sad ; A 420 shock
+{sfx=thunder,boom flash shake} N और तभी, उसका पैर फिसला। संदूक़ गिरे। और वो बूढ़ा कुली, घुटनों पर आ गया।
+{cam=wide} A cry shock: बाबूजी!
+> C shock
+{cam=close:C} . 2.2
+C shock kneel: आशा? तू, तू यहाँ?
+> A to:700 run
+N रामदीन ने सबसे पहले क्या किया, जानते हैं? उन्होंने अपनी लाल क़मीज़ को, दोनों हाथों से छुपाने की कोशिश की।
+C worry kneel: ये, ये तो बस आज के लिए बिटिया। दफ़्तर की छुट्टी थी, तो सोचा...
+A cry: बाबूजी! बस कीजिए!
+. 1.8
+A cry: छह साल! छह साल से आप यही कर रहे हैं? पंखा, कुर्सी, साहब लोग! सब झूठ था?
+{hold=0.8} C tender kneel: झूठ कहाँ बोला बिटिया। बहुत बड़ा दफ़्तर है मेरा। देख। छत आसमान की है। हवा भी ख़ूब आती है।
+> A kneel cry
+{cam=two:A,C} A cry: आपके पैर, बाबूजी। आपके पैरों से ख़ून आ रहा है।
+C tender kneel: बोझ उठाने से आदमी नहीं थकता पगली। आदमी तब थकता है, जब बोझ का कोई मतलब ना हो।
+{hold=1.0} C tender kneel: मेरे सिर पर संदूक़ कहाँ था? मेरे सिर पर तो, तेरा सपना था।

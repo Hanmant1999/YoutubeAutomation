@@ -1,0 +1,50 @@
+name: Zombie
+about: funny green zombie boy, black hair, purple jacket
+keywords:
+- zombie
+faces: right
+size: 0.78
+same_canvas: true
+mouths:
+  idle:
+  - 0.4616
+  - 0.4972
+  - 0.5696
+  - 0.537
+  talk:
+  - 0.4664
+  - 0.4955
+  - 0.572
+  - 0.537
+  point:
+  - 0.4592
+  - 0.5022
+  - 0.5456
+  - 0.5254
+  shock:
+  - 0.4784
+  - 0.5038
+  - 0.5456
+  - 0.562
+  fear:
+  - 0.488
+  - 0.4955
+  - 0.5552
+  - 0.5553
+  hold:
+  - 0.464
+  - 0.4955
+  - 0.5504
+  - 0.5188
+  angry:
+  - 0.4592
+  - 0.5022
+  - 0.5456
+  - 0.5254
+  sad:
+  - 0.488
+  - 0.4955
+  - 0.5552
+  - 0.5553
+source: 'Toon Characters by Kenney (https://kenney.nl/assets/toon-characters-1), licence
+  CC0 1.0: free for commercial use, credit optional'

@@ -1,0 +1,51 @@
+name: Rohan
+gender: male
+age: young
+about: young man or teenage boy, fair skin, brown hair, green shirt, backpack straps
+keywords: []
+faces: right
+size: 0.78
+same_canvas: true
+mouths:
+  idle:
+  - 0.4496
+  - 0.5121
+  - 0.5912
+  - 0.567
+  talk:
+  - 0.452
+  - 0.5088
+  - 0.5888
+  - 0.5653
+  point:
+  - 0.4304
+  - 0.5238
+  - 0.5192
+  - 0.5653
+  shock:
+  - 0.4784
+  - 0.5271
+  - 0.5336
+  - 0.5719
+  fear:
+  - 0.488
+  - 0.5171
+  - 0.5432
+  - 0.5636
+  hold:
+  - 0.4352
+  - 0.5154
+  - 0.524
+  - 0.5586
+  angry:
+  - 0.4304
+  - 0.5238
+  - 0.5192
+  - 0.5653
+  sad:
+  - 0.488
+  - 0.5171
+  - 0.5432
+  - 0.5636
+source: 'Toon Characters by Kenney (https://kenney.nl/assets/toon-characters-1), licence
+  CC0 1.0: free for commercial use, credit optional'

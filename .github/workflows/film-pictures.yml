@@ -1,0 +1,84 @@
+name: Film pictures
+
+# Draws new characters and places for the film library with an open model (FLUX.1-schnell, Apache-2.0) on the runner itself:
+# no picture service, no key, no daily limit. Results go to the `pictures` branch; main is not changed.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [ytauto/film/pictures.yaml]
+
+concurrency:
+  group: film-pictures
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      names: ${{ steps.p.outputs.names }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: p
+        run: |
+          pip install -q pyyaml
+          git fetch -q --depth 1 origin pictures && git worktree add -q have FETCH_HEAD || mkdir -p have
+          names=$(python tools/film_pictures.py list have); echo "$names"
+          echo "names=$names" >> "$GITHUB_OUTPUT"
+
+  draw:
+    needs: plan
+    if: needs.plan.outputs.names != '[]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 12        # leaves machines free for the daily Shorts
+      matrix:
+        name: ${{ fromJSON(needs.plan.outputs.names) }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Get the picture program and model
+        run: |
+          pip install -q pyyaml
+          mkdir -p "$RUNNER_TEMP/m" && cd "$RUNNER_TEMP/m"
+          get() { curl -fsSL --retry 5 --retry-delay 10 -o "$1" "$2"; }
+          get sd.zip https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1352-400a530/sd-master-400a530-bin-Linux-Ubuntu-24.04-x86_64.zip
+          unzip -q sd.zip -d sd && chmod -R +x sd
+          H=https://huggingface.co/second-state/FLUX.1-schnell-GGUF/resolve/main
+          get flux.gguf $H/flux1-schnell-Q4_0.gguf & get t5xxl.gguf $H/t5xxl-Q4_0.gguf & get clip_l.gguf $H/clip_l-f16.gguf & get ae.safetensors $H/ae.safetensors &
+          wait; ls -la; df -h . | tail -1; free -g | head -2; find sd -type f | head -20
+      - name: Draw
+        run: |
+          M="$RUNNER_TEMP/m"; SD=$(find "$M/sd" -type f \( -name sd-cli -o -name sd \) | head -1)
+          export LD_LIBRARY_PATH="$(dirname "$SD")"
+          time python tools/film_pictures.py draw "${{ matrix.name }}" "$SD" "$M" out
+      - uses: actions/upload-artifact@v7
+        with:
+          name: pic-${{ matrix.name }}
+          path: out/*.png
+          retention-days: 7
+
+  save:
+    needs: draw
+    if: ${{ !cancelled() && needs.draw.result != 'skipped' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          path: new
+          pattern: pic-*
+          merge-multiple: true
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch -q --depth 1 origin pictures; then git worktree add -q -B pictures pic FETCH_HEAD; else git worktree add -q --orphan -b pictures pic; fi
+          cp new/*.png pic/ && cd pic && git add . && git commit -qm "New film pictures [skip ci]" && git push origin pictures

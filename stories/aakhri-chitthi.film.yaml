@@ -1,0 +1,138 @@
+# आख़िरी चिट्ठी (The Last Letter): original story.
+# Build: uv run ytauto film stories/aakhri-chitthi.film.yaml      (what each field means: ytauto/film/film.py)
+title: आख़िरी चिट्ठी
+cast:
+  narrator: {voice: hi-IN-SwaraNeural, pitch: -3, rate: -4}
+  kaka: {kind: postman, voice: hi-IN-MadhurNeural, pitch: -10, rate: -8}
+  kaka_home: {kind: postman_home, voice: hi-IN-MadhurNeural, pitch: -10, rate: -8}
+  amma: {kind: grandma, voice: hi-IN-SwaraNeural, pitch: -26, rate: -16}
+  munni: {kind: girl, voice: hi-IN-SwaraNeural, pitch: 42, rate: 6}
+  master: {kind: clerk, voice: hi-IN-MadhurNeural, pitch: 12, rate: 2}
+  arjun: {kind: soldier, voice: hi-IN-MadhurNeural, pitch: 4, rate: 0}
+
+scenes:
+  # 1. cold open: the storm
+  - {set: hill_path, time: storm, music: tense, amb: rain, fx: [rain, fog], lead: 0.5,
+     actors: {kaka: {x: 250, pose: bag, emo: worry, hold: torch}},
+     beats: [
+       {say: "बारह साल से, रघु काका एक माँ से झूठ बोल रहे थे।", cam: "mid:kaka", flash: [0.1], do: {kaka: {to: 1500, gait: slow}}},
+       {say: "आज उनकी नौकरी का आख़िरी दिन था। और आज, उन्हें सच बताना था।", cam: "wide", push: 0.1, flash: [2.6]},
+       {who: kaka, say: "हे भगवान... बस इतनी हिम्मत दे दे।", emo: fear, cam: "close:kaka", flash: [0.2], shake: [0.3], tremble: [kaka], hold: 0.6}]}
+
+  # 2. title
+  - {set: hill_path, time: morning, music: warm, amb: birds, fx: [birds, dust], trans: flash,
+     beats: [
+       {pause: 4.2, cam: "wide:700", push: 0.08, title: "आख़िरी चिट्ठी", subtitle: "एक डाकिये की कहानी", sfx: [[chime, 0.1, 0.3]]}]}
+
+  # 3. the postman and the question
+  - {set: hill_path, time: day, music: warm, amb: birds, fx: [birds], trans: zoom,
+     actors: {kaka: {x: 60, emo: happy}, munni: {x: -520, emo: happy}},
+     beats: [
+       {say: "तीस साल से रघु काका, पहाड़ के हर घर तक चिट्ठियाँ पहुँचाते थे।", cam: "mid:kaka", do: {kaka: {to: 1000}}},
+       {say: "धूप हो, या बर्फ़। उनका रास्ता कभी नहीं रुका।", cam: "wide", hold: 0.2},
+       {who: munni, say: "काका! काका! रुको ना!", emo: happy, cam: "two:munni,kaka", do: {munni: {x: 120, to: 610, gait: run}, kaka: {face: -1, after: 0.8}}, hold: 0.3},
+       {who: kaka, say: "अरे मुन्नी! आज स्कूल नहीं जाना?", emo: happy, cam: "two:munni,kaka"},
+       {who: munni, say: "जाऊँगी। पहले ये बताओ! आप सबकी चिट्ठी लाते हो। पर आपको चिट्ठी कौन लिखता है?", emo: neutral, cam: "close:munni", zoom: 2.9, do: {munni: {pose: point, after: 2.6}}},
+       {pause: 1.3, cam: "close:kaka", do: {kaka: {emo: sad}}},
+       {who: kaka, say: "अरे पगली! डाकिये को भला कौन चिट्ठी लिखेगा?", emo: tender, cam: "close:kaka", do: {munni: {pose: idle}}},
+       {say: "काका हँस दिए। पर उनके घर में, उनका इंतज़ार करने वाला कोई नहीं था।", cam: "wide:1150", move: true, push: -0.02, do: {kaka: {to: 2200, emo: sad}, munni: {pose: wave, after: 0.6}}, hold: 0.3}]}
+
+  # 4. Amma's house
+  - {set: porch, time: day, music: warm, amb: birds, trans: slide,
+     actors: {amma: {x: 850, pose: sit, emo: neutral, face: -1}, kaka: {x: -80, emo: happy}},
+     beats: [
+       {say: "गाँव के आख़िरी घर में सावित्री अम्मा रहती थीं। उनका बेटा अर्जुन, फ़ौज में था।", cam: "wide:1080", push: 0.07, do: {kaka: {to: 480, after: 1.6}}},
+       {who: amma, say: "रघु! आ गया तू? मेरे अर्जुन की चिट्ठी आई?", emo: happy, cam: "two:kaka,amma", do: {amma: {pose: sit_offer}}},
+       {who: kaka, say: "आई है अम्मा, आई है! लो, सुनो।", emo: happy, cam: "two:kaka,amma", do: {kaka: {pose: read, hold: letter}, amma: {pose: sit, after: 0.8}}, sfx: [[paper, 0.2, 0.4]]},
+       {who: kaka, say: "प्यारी माँ। मैं यहाँ बिल्कुल ठीक हूँ। तुम अपना ख़याल रखना। मैं जल्दी घर आऊँगा।", insert: {}, voice_over: true},
+       {pause: 1.5, cam: "close:amma", zoom: 2.9, do: {amma: {emo: sad}, kaka: {pose: idle, hold: none}}},
+       {who: amma, say: "हर बार यही लिखता है... जल्दी आऊँगा।", emo: tender, cam: "close:amma", zoom: 2.9},
+       {who: amma, say: "चल बैठ। रोटी गरम है। खाए बिना जाने नहीं दूँगी।", emo: happy, cam: "two:kaka,amma", do: {amma: {pose: sit_offer, hold: plate}}},
+       {say: "अम्मा पढ़ना नहीं जानती थीं। इसलिए हर चिट्ठी, काका ही पढ़कर सुनाते थे।", cam: "wide:960", move: true, push: -0.02, hold: 0.3}]}
+
+  # 5. the secret
+  - {set: kaka_room, time: night, music: lonely, amb: crickets, trans: fade,
+     actors: {kaka_home: {x: 795, pose: sit_write, emo: sad, hold: pen}},
+     beats: [
+       {say: "पर उस रात, काका के कमरे में एक राज़ जाग रहा था।", cam: "wide:960", push: 0.14},
+       {say: "वो चिट्ठी अर्जुन ने नहीं लिखी थी।", cam: "mid:kaka_home", hold: 0.3},
+       {who: kaka_home, say: "प्यारी माँ... मैं यहाँ... बिल्कुल ठीक हूँ...", emo: cry, cam: "close:kaka_home", push: 0.1, hold: 0.4},
+       {say: "हर चिट्ठी, काका ख़ुद लिखते थे। अर्जुन के नाम से।", cam: "close:kaka_home", do: {kaka_home: {pose: sit_cry, hold: none}}, sfx: [[boom, 0.1, 0.5]], hold: 0.4}]}
+
+  # 6. twelve years ago
+  - {set: snowfield, time: snow, music: lonely, amb: wind, fx: [snow, fog], trans: flash,
+     actors: {arjun: {x: 500, pose: idle, emo: neutral}},
+     beats: [
+       {say: "बारह साल पहले, एक बर्फ़ीले तूफ़ान में, अर्जुन देश के लिए शहीद हो गया था।", cam: "wide:820", push: 0.1, do: {arjun: {to: 1000, gait: slow}}},
+       {pause: 1.6, cam: "mid:arjun", do: {arjun: {pose: salute, emo: happy}}},
+       {say: "ख़बर की सरकारी चिट्ठी, काका के ही हाथ में आई थी।", insert: {official: true, full: true}, sfx: [[paper, 0, 0.4], [boom, 0.4, 0.4]]}]}
+  - {set: porch, time: sunset, music: lonely, amb: wind, trans: dissolve,
+     actors: {amma: {x: 850, pose: sit, emo: happy, face: -1}, kaka: {x: 380, pose: hold, emo: worry, hold: envelope}},
+     beats: [
+       {say: "पर अम्मा की आँखों में इंतज़ार देखकर, वो उसे कभी दे नहीं पाए।", cam: "two:kaka,amma", push: 0.06, do: {kaka: {pose: bag, hold: none, emo: sad, after: 2.6}}, hold: 0.6}]}
+
+  # 7. the last day is coming
+  - {set: post_office, time: day, music: tense, amb: room, trans: slide,
+     actors: {master: {x: 1420, face: -1, emo: happy, back: true}, kaka: {x: 700, emo: neutral}},
+     beats: [
+       {who: master, say: "रघु! कल तुम्हारा आख़िरी दिन है। परसों से नया डाकिया आएगा।", emo: happy, cam: "two:kaka,master", do: {master: {pose: point}}},
+       {who: kaka, say: "नया डाकिया? तो फिर... अम्मा की चिट्ठी?", emo: shock, cam: "close:kaka", do: {kaka: {pose: shock}}, shake: [0], sfx: [[boom, 0, 0.5]]},
+       {who: master, say: "क्या हुआ? ख़ुश नहीं हो?", emo: worry, cam: "mid:master", do: {master: {pose: idle}}},
+       {say: "नया डाकिया आते ही, झूठ खुल जाता। काका ने सोच लिया। सच, वो ख़ुद बताएँगे।", cam: "close:kaka", push: 0.1, do: {kaka: {pose: think, emo: worry}}, hold: 0.3}]}
+
+  # 8. back to the storm
+  - {set: hill_path, time: storm, music: tense, amb: rain, fx: [rain, fog], trans: flash,
+     actors: {kaka: {x: 200, pose: bag, emo: worry, hold: torch}},
+     beats: [
+       {say: "और वो आख़िरी शाम, तूफ़ान लेकर आई।", cam: "wide:700", push: 0.12, flash: [0.3], do: {kaka: {to: 1700}}},
+       {pause: 2.0, cam: "mid:kaka", flash: [0.9], shake: [1.0]}]}
+
+  # 9. the truth
+  - {set: amma_room, time: storm, music: tense, amb: rain_inside, trans: fade,
+     actors: {amma: {x: 1190, pose: sit, emo: neutral, face: -1}, kaka: {x: -500, emo: worry}},
+     beats: [
+       {pause: 1.3, cam: "mid:amma", sfx: [[knock, 0.2, 0.7]], do: {amma: {emo: shock, after: 0.4}}},
+       {who: amma, say: "रघु? इतनी बारिश में? पागल है क्या!", emo: worry, cam: "mid:amma", do: {amma: {pose: idle}, kaka: {x: 290, to: 640, gait: slow, after: 0.6}}, flash: [0.5], sfx: [[latch, 0.6, 0.4]]},
+       {who: kaka, say: "अम्मा... आज कोई चिट्ठी नहीं है। आज... सच है।", emo: sad, cam: "two:kaka,amma", tremble: [kaka], hold: 0.4},
+       {who: kaka, say: "अर्जुन... बारह साल पहले ही चला गया था।", emo: cry, cam: "close:kaka", push: 0.09, hold: 0.4},
+       {who: kaka, say: "वो सारी चिट्ठियाँ, मैं लिखता था। मुझे माफ़ कर दो, अम्मा!", emo: cry, cam: "two:kaka,amma", do: {kaka: {pose: kneel_cry}}, flash: [0.1], hold: 0.4}]}
+
+  # 10. she knew
+  - {set: amma_room, time: storm, music: tender, amb: rain_inside, trans: cut, lead: 0.0,
+     actors: {kaka: {x: 640, pose: kneel_cry, emo: cry}, amma: {x: 1190, pose: idle, emo: sad, face: -1}},
+     beats: [
+       {pause: 2.2, cam: "close:amma", push: 0.12},
+       {who: amma, say: "मुझे पता है, रघु।", emo: tender, cam: "close:amma", hold: 0.8},
+       {who: kaka, say: "क्या?", emo: shock, cam: "close:kaka", do: {kaka: {pose: kneel}}, sfx: [[boom, 0, 0.5]], hold: 0.7},
+       {pause: 2.6, cam: "wide:860", cy: 372, zoom: 3.8, push: 0.14, sfx: [[chime, 0.2, 0.15]]},
+       {who: amma, say: "अर्जुन अपनी हर चिट्ठी के कोने में, एक छोटी सी चिड़िया बनाता था। बचपन से।", insert: {bird: true}, voice_over: true, sfx: [[paper, 0, 0.4], [chime, 3.0, 0.2]]},
+       {who: amma, say: "बारह साल पहले, चिड़िया आना बंद हो गई। मैं पढ़ नहीं सकती, रघु। पर माँ हूँ। उसी दिन समझ गई थी।", emo: sad, cam: "close:amma", do: {amma: {pose: heart}}, push: 0.08, hold: 0.5},
+       {who: kaka, say: "तो आपने... कभी कहा क्यों नहीं?", emo: cry, cam: "close:kaka", hold: 0.3},
+       {who: amma, say: "क्योंकि उन चिट्ठियों के बहाने, कोई मेरे घर आता था।", emo: tender, cam: "mid:amma", do: {amma: {to: 935, gait: slow, pose: comfort}}},
+       {who: amma, say: "और मैंने देखा था। तू भी अकेला था। मेरी रोटी के बिना, तू भूखा ही सो जाता।", emo: tender, cam: "two:kaka,amma", push: 0.07, hold: 0.5},
+       {say: "काका समझते थे, वो अम्मा का सहारा हैं। असल में अम्मा, उनका सहारा थीं।", cam: "close:kaka", do: {kaka: {emo: cry}}, hold: 0.3},
+       {who: amma, say: "एक बेटा बर्फ़ ले गई। दूसरा बेटा, डाक लेकर आ गया।", emo: cry, cam: "two:kaka,amma", do: {amma: {pose: bless}}, push: 0.08, hold: 1.6}]}
+
+  # 11. a letter for the postman
+  - {set: kaka_room, time: morning, music: hope, amb: birds, fx: [dust], trans: fade,
+     actors: {kaka_home: {x: 795, pose: sit, emo: sad}, munni: {x: 2500, face: -1, emo: happy, hold: envelope}},
+     beats: [
+       {say: "अगली सुबह। तीस साल में पहली बार, काका को कहीं नहीं जाना था।", cam: "wide:900", push: 0.08},
+       {pause: 1.1, cam: "mid:kaka_home", sfx: [[knock, 0.1, 0.7]], do: {kaka_home: {emo: neutral, after: 0.5}}},
+       {who: munni, say: "डाक! रघु काका के नाम, चिट्ठी आई है!", emo: happy, cam: "two:kaka_home,munni", do: {munni: {x: 1720, to: 1400, gait: run, pose: offer}, kaka_home: {pose: idle, emo: shock, to: 1060, after: 1.4}}},
+       {who: kaka_home, say: "मेरे नाम? मुझे... कौन चिट्ठी लिखेगा?", emo: shock, cam: "two:kaka_home,munni"},
+       {who: munni, say: "खोलो तो सही!", emo: happy, cam: "close:munni", zoom: 2.9},
+       {pause: 1.4, cam: "mid:kaka_home", do: {munni: {hold: none, pose: idle}, kaka_home: {pose: read, hold: letter, emo: neutral}}, sfx: [[paper, 0.1, 0.5]]},
+       {who: amma, say: "रघु बेटा। मुन्नी से लिखना सीख रही हूँ। रोटी ठंडी हो रही है। जल्दी घर आ।", insert: {bird: true, shaky: true}, voice_over: true, sfx: [[chime, 5.0, 0.25]], hold: 0.5},
+       {say: "और कोने में बनी थी... एक छोटी सी चिड़िया।", cam: "close:kaka_home", push: 0.1, do: {kaka_home: {pose: heart, hold: none, emo: cry}}, hold: 0.6},
+       {who: kaka_home, say: "चल मुन्नी! रोटी ठंडी हो रही है!", emo: happy, cam: "two:kaka_home,munni", do: {munni: {pose: cheer}, kaka_home: {pose: point}}, hold: 0.2},
+       {pause: 1.2, cam: "wide:1150", do: {munni: {to: 2500, gait: run}, kaka_home: {to: 2400, gait: run}}}]}
+
+  # 12. home
+  - {set: porch, time: sunset, music: joy, amb: birds, fx: [birds, petals], trans: zoom,
+     actors: {amma: {x: 985, pose: sit_offer, emo: happy, face: -1, hold: plate}, kaka_home: {x: 665, pose: sit, emo: happy}, munni: {x: 360, emo: happy}},
+     beats: [
+       {say: "तीस साल तक सबकी चिट्ठियाँ बाँटने वाले को, आज उसकी पहली चिट्ठी मिली थी।", cam: "two:kaka_home,amma", push: 0.06, do: {munni: {pose: cheer, after: 2.5}}},
+       {say: "कुछ रिश्ते ख़ून से नहीं... इंतज़ार से बनते हैं।", cam: "wide:860", move: true, move_s: 3, push: 0.0, hold: 1.6, sfx: [[chime, 3.0, 0.25]], do: {munni: {pose: idle}}},
+       {say: "आपकी ज़िंदगी में ऐसा कौन है, जिसका आप इंतज़ार करते हैं? कमेंट में उनका नाम लिखिए।", cam: "two:munni,amma", move: true, do: {munni: {pose: wave}}},
+       {say: "और ऐसी ही कहानियों के लिए, चैनल को सब्सक्राइब कीजिए।", cam: "two:munni,amma", hold: 2.0}]}

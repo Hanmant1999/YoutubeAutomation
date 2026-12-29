@@ -144,12 +144,13 @@ If a run ever fails with "sign-in expired", repeat steps 2 and 3.
 1. **Screenplay** (Gemini free API): the story is split into parts of ~30-35 s (one plot step each, up to 30 parts). Each part opens with a hook,
    parts 2+ start with a one-line recap, and every part but the last ends on a cliffhanger. Lines become
    character dialogue with emotions and camera directions, and a fixed visual "look" is written for every character.
-2. **Characters**: each character is drawn **once** (fixed prompt + seed, Pollinations free image API), the
-   background is removed (rembg), and the same cut-out is reused in every scene, so characters look identical
-   across all parts.
-3. **Backgrounds**: one illustration for each location.
+2. **Characters, offline**: people are drawn in code by the film engine (`ytauto/film/`), so there is no picture limit and
+   they look the same in every shot. Age, gender, job and clothing colours come from the screenplay. They walk in, point,
+   cry, plead, sit, wave and talk with moving lips. If you saved pictures for a character, those are used instead (below).
+3. **Backgrounds**: one AI illustration for each location; if the free service is busy, the rest of the run uses places
+   drawn in code (`ytauto/story/places.py`: village well, house, room, forest, river, city, office/school, hills, snow).
 4. **Voices** (edge-tts): a different voice/pitch/speed for each character and the narrator.
-5. **Animation**: the speaking character bounces and the others dim, the camera pushes in on "close" lines,
+5. **Animation**: the speaking character acts out the line and the others dim, the camera pushes in on "close" lines,
    shock means shake + hit sound, sad means desaturated, fear/tense means dark vignette, and scenes slide in.
    Captions are word by word, a "Part n/N" badge stays on screen, and an end card says "watch Part n+1".
    Music and sound effects are generated in code (no copyright issues), or use your own royalty-free tracks
@@ -166,6 +167,30 @@ part. Download the **story-shorts-N** artifact: `part01.mp4 ...`, `metadata.md` 
 
 **One-time setup:** repo secret `GEMINI_API_KEY` (free key from https://aistudio.google.com/apikey).
 Optional: `POLLINATIONS_TOKEN` (free account at https://enter.pollinations.ai) for faster, watermark-free images.
+
+**Pictures** (workflow input, or `--pictures`): `mixed` (default) = offline characters + AI backgrounds; `offline` = no
+picture service at all; `ai` = the old way, everything from the AI picture service. Gemini still writes the screenplay in
+every mode; to work without it, re-run an existing one with `--screenplay`.
+
+**Your own character pictures: download once, use in every story.** They are kept in `assets/characters/<id>/`:
+
+```powershell
+uv run ytauto character add moti_dog --gender male --age adult --keywords "dog,puppy" --prompt "a friendly brown street dog"
+uv run ytauto character add moti_dog --pose talk --file moti-mouth-open.png     # shown while he speaks
+uv run ytauto character add moti_dog --pose sad --url https://.../sad-dog.png    # shown on sad lines
+uv run ytauto character list
+```
+
+**Ready-made:** six characters are already saved, each with talking, walking, happy, sad, angry and shocked pictures:
+`meena`, `mohan`, `tara`, `rohan`, `robo`, `zombie` (Toon Characters by Kenney, https://kenney.nl, CC0: free for commercial
+use). Gemini may cast them, or put `"actor": "meena"` on a character in `screenplay.json`.
+
+Use one of `--prompt` (AI, once), `--url` or `--file`; the background is removed for you. A character in a story gets the
+pictures when a keyword appears in its look, or when the screenplay names its id as `actor`. Poses: talk, walk, happy, sad,
+angry, shock, fear, point, cry, sit, ...; a missing one shows the idle picture. Animals need a saved picture. Commit the
+folder so GitHub Actions has it, and only use pictures you may use commercially.
+
+**Full-length 16:9 cartoon** (offline engine): `uv run ytauto film stories/aakhri-chitthi.film.yaml`.
 
 **Locally:** add `GEMINI_API_KEY=...` to `.env`, then
 `uv sync --extra story` and `uv run ytauto story --file stories/x.md --language Hindi --style "2D cartoon"`.

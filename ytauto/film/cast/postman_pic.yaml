@@ -1,0 +1,41 @@
+# Raghu Kaka as a picture puppet (see ytauto/film/cutout.py). Picture: postman_pic.png (Pollinations Flux, prompt in
+# postman_pic.prompt.txt, seed 5, cut out with rembg). All points are pixels of postman_pic.png as stored, before mirroring.
+base: postman            # the vector puppet it replaces: size, colours of held things
+image: postman_pic.png
+mirror: true            # he faces left in the picture; flipped so he faces right like every puppet
+joints:
+  head: [150, 40]       # top of the head
+  neck: [152, 168]      # the head turns about this point
+  pelvis: [150, 515]    # the body leans about this point
+  # n = the arm/leg nearer the viewer (drawn in front), f = the far one (drawn behind the body)
+  shoulder_n: [56, 218]
+  elbow_n: [36, 375]
+  wrist_n: [30, 455]
+  hand_n: [28, 520]
+  shoulder_f: [242, 218]
+  elbow_f: [268, 365]
+  wrist_f: [274, 450]
+  hand_f: [270, 525]
+  hip_n: [108, 525]
+  knee_n: [100, 660]
+  ankle_n: [105, 785]
+  toe_n: [40, 815]
+  hip_f: [195, 525]
+  knee_f: [215, 660]
+  ankle_f: [245, 792]
+  toe_f: [282, 815]
+# outline of each arm, sleeve to fingertips (the body keeps the top `cap` pixels of the sleeve as its shoulder)
+arms:
+  n: [[58, 178], [40, 215], [16, 290], [0, 330], [0, 420], [0, 470], [0, 510], [30, 534], [40, 520], [47, 470],
+      [51, 420], [57, 380], [61, 320], [72, 300], [76, 250], [70, 200]]
+  f: [[232, 178], [250, 185], [275, 230], [296, 300], [296, 420], [296, 470], [296, 520], [270, 540], [249, 530],
+      [245, 470], [245, 400], [243, 350], [239, 315], [226, 300], [221, 250], [222, 200]]
+cap: 40
+head_scale: 1.35      # a bigger head than in the picture, like the vector characters, so faces read in wide shots
+# half thickness of the body parts, in pixels: where one bends into the next
+width: {head: 75, torso: 100, thigh: 50, shin: 40, foot: 32}
+face:
+  eyes: [[115, 90], [162, 90]]     # centres; eye = half width, half height
+  eye: [11, 6]
+  mouth: [140, 141]                 # just under the moustache
+  mouth_w: 11

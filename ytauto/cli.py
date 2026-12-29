@@ -77,6 +77,29 @@ def main() -> None:
     st.add_argument("--gap-hours", type=float, default=2, help="hours between scheduled parts (with --now/--schedule)")
     st.add_argument("--playlist", action="store_true", help="with --now/--schedule: also add the parts to a series playlist")
 
+    st.add_argument("--pictures", choices=["mixed", "offline", "ai"], default="mixed",
+                    help="mixed: offline characters + AI backgrounds (default); offline: no picture service; ai: old way")
+
+    ch = sub.add_parser("character", help="character pictures saved once and reused in every story (assets/characters)")
+    ch.add_argument("do", choices=["add", "list"])
+    ch.add_argument("id", nargs="?", help="short name, e.g. moti_dog")
+    how = ch.add_mutually_exclusive_group()
+    how.add_argument("--prompt", help="draw it once with the free AI picture service")
+    how.add_argument("--url", help="download a picture (only ones you may use commercially)")
+    how.add_argument("--file", help="a picture on this computer")
+    ch.add_argument("--pose", default="idle", help="idle (first), then talk, happy, sad, angry, shock, point, walk, sit ...")
+    ch.add_argument("--name")
+    ch.add_argument("--gender", choices=["male", "female"])
+    ch.add_argument("--age", choices=["child", "young", "adult", "old"])
+    ch.add_argument("--keywords", help="words in a character's look that should pick this picture, e.g. 'dog,puppy'")
+    ch.add_argument("--faces", choices=["left", "right"], help="which way the picture looks")
+    ch.add_argument("--style", default="2D cartoon")
+    ch.add_argument("--licence", help="e.g. CC0, own drawing")
+
+    fm = sub.add_parser("film", help="render a film script (stories/*.film.yaml, or a long story as *.film.txt) into one 16:9 cartoon")
+    fm.add_argument("script")
+    fm.add_argument("--workers", type=int, default=3, help="processes drawing at the same time")
+
     su = sub.add_parser("story-upload", help="upload/schedule the next parts of built stories (continues where it stopped)")
     su.add_argument("folders", nargs="+", help="e.g. data/stories/the-note-in-the-tiffin")
     su.add_argument("--max", default="5", help="max uploads this run, or 'all' (each ~1,600 of 10,000 daily units)")
@@ -163,7 +186,7 @@ def main() -> None:
         only = [int(x) for x in args.only.split(",")] if args.only else None
         out = run_story(story, args.language, args.style, args.parts,
                         screenplay_path=Path(args.screenplay) if args.screenplay else None, name=args.name,
-                        only_parts=only)
+                        only_parts=only, pictures=args.pictures)
         if args.now is not None or args.schedule is not None:
             from ytauto.story.publish import run_uploads
             now = args.now or 0
@@ -174,6 +197,23 @@ def main() -> None:
         elif args.upload:
             from ytauto.story.publish import run_uploads
             sys.exit(run_uploads([out]))
+    elif args.cmd == "character":
+        from ytauto.story import library
+        if args.do == "list":
+            print(library.listing())
+        elif not args.id or not (args.prompt or args.url or args.file):
+            p.error("character add needs an id and one of --prompt, --url, --file")
+        else:
+            library.add(args.id, args.pose, args.prompt, args.url, args.file, args.name, args.gender, args.age,
+                        args.keywords, args.faces, args.style, args.licence)
+    elif args.cmd == "film":
+        from pathlib import Path
+        if args.script.endswith(".txt"):
+            from ytauto.film.longfilm import make_long_film
+            make_long_film(Path(args.script), args.workers)
+        else:
+            from ytauto.film.film import make_film
+            make_film(Path(args.script), args.workers)
     elif args.cmd == "story-upload":
         from pathlib import Path
         from ytauto.story.publish import run_uploads

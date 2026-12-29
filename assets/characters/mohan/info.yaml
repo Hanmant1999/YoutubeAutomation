@@ -1,0 +1,51 @@
+name: Mohan
+gender: male
+age: adult
+about: man, dark skin, black hair and moustache, orange waistcoat over a white shirt
+keywords: []
+faces: right
+size: 0.78
+same_canvas: true
+mouths:
+  idle:
+  - 0.464
+  - 0.4839
+  - 0.56
+  - 0.4988
+  talk:
+  - 0.4688
+  - 0.4872
+  - 0.56
+  - 0.5022
+  point:
+  - 0.4592
+  - 0.5071
+  - 0.548
+  - 0.5204
+  shock:
+  - 0.4712
+  - 0.4806
+  - 0.5384
+  - 0.5204
+  fear:
+  - 0.4832
+  - 0.4772
+  - 0.5504
+  - 0.5105
+  hold:
+  - 0.4592
+  - 0.5005
+  - 0.548
+  - 0.5154
+  angry:
+  - 0.4592
+  - 0.5071
+  - 0.548
+  - 0.5204
+  sad:
+  - 0.4832
+  - 0.4772
+  - 0.5504
+  - 0.5105
+source: 'Toon Characters by Kenney (https://kenney.nl/assets/toon-characters-1), licence
+  CC0 1.0: free for commercial use, credit optional'

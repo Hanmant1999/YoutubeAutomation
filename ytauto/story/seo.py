@@ -141,6 +141,10 @@ def make_metadata(sp: dict, language: str) -> dict:
         n = p["part"]
         m = {**fb[n], **{k: v for k, v in by_part.get(n, {}).items() if v}}
         title = str(m["title"]).strip()
+        if of == 1:                                    # a single video, not a series
+            title = re.sub(r"\s*\|?\s*Part 1(/1)?\b", "", title).strip()
+            m["description"] = re.sub(r"\s*[-–]?\s*Part 1 of 1\b[.,]?|\s*Watch all parts in order in the playlist\.?", "",
+                                      str(m["description"]))
         m["title"] = title[:100]
         m["tags"] = _fit_tags(list(m.get("tags") or [])[:15])  # raw autocomplete is full of unrelated phrases
         tags_hash = [h if str(h).startswith("#") else f"#{h}" for h in (m.get("hashtags") or [])]

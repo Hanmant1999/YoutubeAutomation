@@ -1,0 +1,165 @@
+{
+ "series_title": "रोबो का पहला दोस्त",
+ "series_title_en": "Robo's First Friend",
+ "genre": "emotional friendship story",
+ "mood": "emotional",
+ "characters": [
+  {
+   "id": "c1",
+   "name": "रोहन",
+   "gender": "male",
+   "age": "young",
+   "look": "teenage boy, green shirt",
+   "actor": "rohan"
+  },
+  {
+   "id": "c2",
+   "name": "रोबो",
+   "gender": "male",
+   "age": "adult",
+   "look": "friendly blue robot",
+   "actor": "robo"
+  },
+  {
+   "id": "c3",
+   "name": "मीना",
+   "gender": "female",
+   "age": "young",
+   "look": "teenage girl, green t-shirt",
+   "actor": "meena"
+  }
+ ],
+ "locations": [
+  {
+   "id": "l1",
+   "name": "city street",
+   "look": "evening"
+  },
+  {
+   "id": "l2",
+   "name": "river bank",
+   "look": "evening"
+  },
+  {
+   "id": "l3",
+   "name": "house courtyard",
+   "look": "morning"
+  }
+ ],
+ "parts": [
+  {
+   "part": 1,
+   "mood": "emotional",
+   "hook_text": "इसे कबाड़ में किसने फेंका?",
+   "scenes": [
+    {
+     "location": "l1",
+     "characters": [
+      "c1",
+      "c2"
+     ],
+     "beats": [
+      {
+       "speaker": "c1",
+       "text": "अरे! ये रोबोट रो रहा है?",
+       "emotion": "shock",
+       "camera": "close",
+       "action": ""
+      },
+      {
+       "speaker": "c2",
+       "text": "सबने मुझे कबाड़ कहकर फेंक दिया।",
+       "emotion": "sad",
+       "camera": "close",
+       "action": ""
+      },
+      {
+       "speaker": "c1",
+       "text": "कबाड़? तुम तो कमाल हो!",
+       "emotion": "happy",
+       "camera": "wide",
+       "action": "offer"
+      }
+     ]
+    },
+    {
+     "location": "l2",
+     "characters": [
+      "c3",
+      "c1",
+      "c2"
+     ],
+     "beats": [
+      {
+       "speaker": "c3",
+       "text": "बचाओ! मेरा भाई नदी में गिर गया!",
+       "emotion": "fear",
+       "camera": "close",
+       "action": ""
+      },
+      {
+       "speaker": "c1",
+       "text": "रुको रोबो! पानी में तुम बंद हो जाओगे!",
+       "emotion": "shock",
+       "camera": "close",
+       "action": ""
+      },
+      {
+       "speaker": "c2",
+       "text": "पर वो बच्चा बच जाएगा।",
+       "emotion": "neutral",
+       "camera": "close",
+       "action": ""
+      }
+     ]
+    },
+    {
+     "location": "l3",
+     "characters": [
+      "c1",
+      "c2",
+      "c3"
+     ],
+     "beats": [
+      {
+       "speaker": "narrator",
+       "text": "बच्चा बच गया। पर रोबो हिल नहीं रहा था।",
+       "emotion": "sad",
+       "camera": "wide",
+       "action": ""
+      },
+      {
+       "speaker": "c1",
+       "text": "उठो रोबो! तुम कबाड़ नहीं, मेरे दोस्त हो!",
+       "emotion": "sad",
+       "camera": "close",
+       "action": ""
+      },
+      {
+       "speaker": "c2",
+       "text": "दोस्त? ये शब्द, पहली बार सुना।",
+       "emotion": "happy",
+       "camera": "close",
+       "action": ""
+      },
+      {
+       "speaker": "narrator",
+       "text": "जो दूसरों के काम आए, वो कभी कबाड़ नहीं होता।",
+       "emotion": "happy",
+       "camera": "wide",
+       "action": ""
+      }
+     ]
+    }
+   ],
+   "cta": "लाइक करें, और ऐसी कहानियों के लिए सब्सक्राइब करें!"
+  }
+ ],
+ "seed_queries": [
+  "robot ki kahani",
+  "hindi kahani",
+  "emotional story in hindi",
+  "dosti ki kahani",
+  "moral story in hindi"
+ ]
+}

@@ -1,0 +1,35 @@
+# Ramdeen the old coolie as a picture puppet. Picture: FLUX.1-schnell (Apache-2.0), seed 5; his crossed arms were painted out and
+# replaced by two hanging arms (own pictures, same canvas). Points are pixels of coolie_pic.png.
+base: coolie
+image: coolie_pic.png
+arm_images: {n: coolie_pic_arm_n.png, f: coolie_pic_arm_f.png}
+mirror: true
+joints:
+  head: [200, 12]
+  neck: [222, 352]
+  pelvis: [215, 748]
+  shoulder_n: [264, 455]
+  elbow_n: [268, 590]
+  wrist_n: [258, 705]
+  hand_n: [250, 830]
+  shoulder_f: [190, 452]
+  elbow_f: [172, 588]
+  wrist_f: [156, 700]
+  hand_f: [148, 825]
+  hip_n: [240, 758]
+  knee_n: [235, 910]
+  ankle_n: [248, 1100]
+  toe_n: [165, 1185]
+  hip_f: [180, 758]
+  knee_f: [178, 900]
+  ankle_f: [205, 1085]
+  toe_f: [90, 1145]
+head_scale: 1.0
+ink: 1.1
+width: {head: 130, torso: 135, thigh: 45, shin: 42, foot: 38}
+face:
+  eyes: [[141, 201], [205, 201]]
+  eye: [17, 18]
+  mouth: [160, 300]
+  mouth_w: 17
+  mouth_h: 18

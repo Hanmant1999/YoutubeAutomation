@@ -12,11 +12,15 @@ import os
 import re
 import time
 import unicodedata
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 from ytauto.config import DATA_DIR
-from ytauto.story import audio, images, render, seo
+from ytauto.story import actors, audio, images, render, seo
 from ytauto.story.screenplay import LANGUAGES, STYLES, fix_ctas, load, make_screenplay, word_count
+
+
+PICTURES = ("mixed", "offline", "ai")
 
 
 def slugify(text: str) -> str:
@@ -30,9 +34,23 @@ def read_story(path: Path) -> str:
     return re.sub(r"^---\n.*?\n---\n", "", text, flags=re.S)  # tolerate front matter
 
 
+def _render(job: tuple) -> tuple[dict, float]:
+    """One part, in its own process. The actors are cast again here (same result): drawings cannot cross processes."""
+    p, sp, of, language, cast, sprites, backgrounds, out, offline_people = job
+    t, n = time.time(), p["part"]
+    people = actors.cast_story(sp)[0] if offline_people else {}
+    r = render.render_part(p, sp, n, of, language, cast, sprites, backgrounds,
+                           out / f"part{n:02d}.mp4", out / "_work" / f"part{n:02d}", people=people)
+    return r, time.time() - t
+
+
 def run_story(story: str | None, language: str, style: str, parts: str = "auto",
               screenplay_path: Path | None = None, name: str | None = None,
-              only_parts: list[int] | None = None) -> Path:
+              only_parts: list[int] | None = None, pictures: str = "mixed") -> Path:
+    """pictures: mixed = offline characters, AI backgrounds (offline if the service is busy); offline = no picture service
+    at all; ai = characters and backgrounds from the online service."""
+    if pictures not in PICTURES:
+        raise SystemExit(f"pictures must be one of {list(PICTURES)}")
     if language not in LANGUAGES:
         raise SystemExit(f"language must be one of {list(LANGUAGES)}")
     if style not in STYLES:
@@ -46,7 +64,7 @@ def run_story(story: str | None, language: str, style: str, parts: str = "auto",
         if not story or len(story.strip()) < 80:
             raise SystemExit("The story is empty or too short (need at least a paragraph).")
         print(f"Writing the screenplay with Gemini ({language}, parts: {parts}) ...")
-        sp = make_screenplay(story, language, parts)
+        sp = make_screenplay(story, language, parts, animals=pictures == "ai")
 
     slug = slugify(name or sp.get("series_title_en") or sp["series_title"])
     out = DATA_DIR / "stories" / slug
@@ -60,27 +78,38 @@ def run_story(story: str | None, language: str, style: str, parts: str = "auto",
     for p in sp["parts"]:
         print(f"  part {p['part']}: {len(p['scenes'])} scenes, ~{word_count(p)} words")
 
-    print("Drawing characters and backgrounds (free generator, ~15 s each) ...")
     key = f"{slug}|{style}"
-    sprites = {c["id"]: images.character_image(cast_dir / f"{c['id']}.png", key, c, style) for c in sp["characters"]}
+    people, missing = ({}, [c["id"] for c in sp["characters"]]) if pictures == "ai" else actors.cast_story(sp)
+    for cid, a in people.items():
+        print(f"  {cid}: " + (f"saved pictures of {a.id}" if isinstance(a, actors.PictureActor) else "drawn offline"))
+    if missing and pictures == "offline":
+        for c in sp["characters"]:
+            if c["id"] in missing:
+                images.failures.append(f"character {c['name']}: not a person and no saved picture; left out of the picture "
+                                       f"(add one: uv run ytauto character add <id> --keywords ... --prompt \"{c['look'][:60]}\")")
+        missing = []
+    sprites = {c["id"]: images.character_image(cast_dir / f"{c['id']}.png", key, c, style)
+               for c in sp["characters"] if c["id"] in missing}
+    print("Backgrounds ...")
     used_locs = {sc["location"] for p in sp["parts"] for sc in p["scenes"]}
-    backgrounds = {l["id"]: images.background_image(cast_dir / f"{l['id']}.jpg", key, l, style)
+    backgrounds = {l["id"]: images.background_image(
+                       cast_dir / (f"{l['id']}.offline.jpg" if pictures == "offline" else f"{l['id']}.jpg"), key, l, style,
+                       online=pictures != "offline")
                    for l in sp["locations"] if l["id"] in used_locs}
 
     cast = audio.cast_voices(sp, language)
     (out / "voices.json").write_text(json.dumps(cast, indent=2), encoding="utf-8")
 
+    jobs = [(p, sp, of, language, cast, sprites, backgrounds, out, bool(people)) for p in sp["parts"]
+            if not only_parts or p["part"] in only_parts]
+    # half the processors: ffmpeg needs the rest. AI cut-outs may ask Gemini for mouths, so those go one at a time.
+    workers = 1 if sprites else max(1, min(len(jobs), (os.cpu_count() or 2) // 2))
+    print(f"Rendering {len(jobs)} part(s), {workers} at a time ...")
     results = []
-    for p in sp["parts"]:
-        n = p["part"]
-        if only_parts and n not in only_parts:
-            continue
-        t = time.time()
-        print(f"Rendering part {n}/{of} ...")
-        r = render.render_part(p, sp, n, of, language, cast, sprites, backgrounds,
-                               out / f"part{n:02d}.mp4", out / "_work" / f"part{n:02d}")
-        results.append(r)
-        print(f"  part{n:02d}.mp4  {r['seconds']} s  (rendered in {time.time() - t:.0f} s)")
+    with ProcessPoolExecutor(workers) as pool:
+        for r, took in pool.map(_render, jobs):
+            results.append(r)
+            print(f"  part{r['part']:02d}.mp4  {r['seconds']} s  (rendered in {took:.0f} s)", flush=True)
 
     print("Writing SEO metadata ...")
     meta = seo.make_metadata(sp, language)
@@ -101,9 +130,8 @@ def _summary(out: Path, sp: dict, results: list[dict], md: str, seconds: float) 
         lines += ["", f"⚠️ {len(long)} part(s) are over 45 s (target is 30-35 s): shorten their lines in "
                       "screenplay.json and re-run with --screenplay."]
     if images.failures:
-        lines += ["", "⚠️ Some pictures could not be generated and were replaced by placeholders:"]
+        lines += ["", "⚠️ Some characters have no proper picture:"]
         lines += [f"- {f}" for f in images.failures]
-        lines += ["", "Run the workflow again later to retry (the free picture service is sometimes busy)."]
     text = "\n".join(lines) + "\n\n---\n\n" + md
     print("\n" + "\n".join(lines))
     summary = os.getenv("GITHUB_STEP_SUMMARY")

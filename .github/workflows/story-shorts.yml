@@ -25,6 +25,11 @@ on:
         type: choice
         options: ["2D cartoon", "Anime", "Semi-realistic", "3D animated"]
         default: "2D cartoon"
+      pictures:
+        description: "Pictures: mixed = offline characters + AI backgrounds, offline = no AI pictures, ai = all AI"
+        type: choice
+        options: [mixed, offline, ai]
+        default: mixed
       parts:
         description: "Number of Shorts (auto = as many as the story needs)"
         type: choice
@@ -67,7 +72,8 @@ jobs:
       - name: Install ffmpeg + Indian-language fonts
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq --no-install-recommends ffmpeg fonts-noto-core
+          sudo apt-get install -y -qq --no-install-recommends ffmpeg fonts-noto-core \
+            libegl1 libgl1   # the offline character engine (skia) needs these
           ffmpeg -hide_banner -filters | grep -q subtitles || { echo "ffmpeg lacks libass"; exit 1; }
           fc-list | grep -q NotoSansDevanagari || { echo "Noto Devanagari font missing"; exit 1; }
 
@@ -111,6 +117,7 @@ jobs:
           IN_TEXT: ${{ inputs.story_text }}
           IN_LANGUAGE: ${{ inputs.language }}
           IN_STYLE: ${{ inputs.art_style }}
+          IN_PICTURES: ${{ inputs.pictures }}
           IN_PARTS: ${{ inputs.parts }}
           IN_NAME: ${{ inputs.name }}
           IN_NOW: ${{ inputs.public_now }}
@@ -139,7 +146,7 @@ jobs:
           else
             echo "::error::Give a story_file or paste story_text"; exit 1
           fi
-          args=(--file "$story" --language "$IN_LANGUAGE" --style "$IN_STYLE" --parts "$IN_PARTS")
+          args=(--file "$story" --language "$IN_LANGUAGE" --style "$IN_STYLE" --pictures "$IN_PICTURES" --parts "$IN_PARTS")
           if [ -n "$IN_NAME" ]; then args+=(--name "$IN_NAME"); fi
           if [ "$IN_NOW" != "0" ] || [ "$IN_SCHEDULE" != "0" ]; then
             [ -n "$YT_STORY_TOKEN_JSON" ] || { echo "::error::Secret YT_STORY_TOKEN_JSON is not set"; exit 1; }

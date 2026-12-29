@@ -1,0 +1,10 @@
+# Pictures for the film library. Pushing a change to this file runs .github/workflows/film-pictures.yml, which draws every
+# entry that is not yet on the `pictures` branch (FLUX.1-schnell, Apache-2.0, on GitHub's own machines) and saves it there.
+seeds: [21, 22]
+character: "Full body 2D cartoon character, clean thick dark outlines, bright flat colours, animation model sheet style. {who} A-pose reference for rigging: both arms hanging straight down, slightly spread out from the body, empty relaxed hands beside the hips, a visible gap between arms and waist, legs slightly apart. Three-quarter view facing right. Whole body from head to toe, one single character, plain white background, no text."
+place: "2D cartoon animation background, clean dark outlines, flat colours, rich detail. {what} Seen straight from the side at eye level, empty flat ground across the bottom third. No people, no text."
+characters:
+  farmer: "A thin 35 year old Indian village farmer, black hair, black moustache, kind face, mouth closed, plain cream cotton kurta shirt, white cotton trousers, simple sandals."
+  girl: "A 10 year old Indian village schoolgirl, two black braids with red ribbons, big hopeful eyes, small smile, mouth closed, yellow short kurta, red loose trousers, sandals."
+places:
+  home: "Inside a poor Indian village mud house: warm brown walls, a small window, a wooden cot, a clay water pot, shelf with brass pots."

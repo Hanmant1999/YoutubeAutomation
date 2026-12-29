@@ -22,7 +22,7 @@ from PIL import Image, ImageEnhance
 from ytauto.assets.voice import Word, synthesize
 from ytauto.media import ffmpeg_exe
 from ytauto.runtime import caption_font
-from ytauto.story import audio, lipsync
+from ytauto.story import actors, audio, lipsync
 from ytauto.story.screenplay import LANGUAGES
 
 W, H, FPS = 1080, 1920, 30
@@ -30,6 +30,9 @@ GAP_BEAT, GAP_SCENE, LEAD_IN, TAIL = 0.18, 0.45, 0.15, 1.6
 MAX_SECONDS = 40.0  # parts are written for ~30-35 s; shorter Shorts are watched to the end
 FEET_Y = 0.85 * H
 SLOTS = {1: [0.5], 2: [0.28, 0.72], 3: [0.19, 0.5, 0.81]}
+ACT_SLOTS = {1: [0.5], 2: [0.25, 0.75], 3: [0.17, 0.5, 0.83]}  # actors need room for their arms
+ACT_TALL = {1: 0.50, 2: 0.45, 3: 0.37}  # height of a grown-up actor as a share of the frame
+WALK_IN = 0.9  # seconds an actor takes to walk to their place in a new scene
 BASE_RATE = {"hi": 8, "mr": 5, "en": 5}
 
 
@@ -47,6 +50,7 @@ class Beat:
     end: float = 0.0  # start of the next beat
     switch: float = 0.0  # when the picture changes to this beat
     cta: bool = False
+    action: str = ""
     cues: list = field(default_factory=list)  # timed mouth shapes (lip sync)
 
 
@@ -123,21 +127,30 @@ def _grade(img: Image.Image, emotion: str, dim: bool = False) -> Image.Image:
 @dataclass
 class Placed:
     cid: str
-    sprite: Image.Image  # RGBA at final size
+    sprite: Image.Image | None  # RGBA at final size; None for an actor
     x: int  # top-left
     y: int
     slot_x: float
     head_y: float
+    actor: object = None
+    face: int = 1  # 1 = looks right
 
 
 def _place(chars: list[str], sprites: dict[str, Image.Image], ages: dict[str, str],
-           feet_cut: set[str]) -> list[Placed]:
+           feet_cut: set[str], people: dict) -> list[Placed]:
     n = len(chars)
     if not n:
         return []
-    target = H * (0.50 if n <= 2 else 0.43)
     out = []
-    for cid, sx in zip(chars, SLOTS[n]):
+    acting = any(c in people for c in chars)
+    slots = ACT_SLOTS[n] if acting else SLOTS[n]
+    target = H * (0.50 if n <= 2 else 0.43)
+    for cid, sx in zip(chars, slots):
+        if cid in people:
+            w, _, feet, tall = people[cid].place(H * ACT_TALL[n] / 200)
+            out.append(Placed(cid, None, int(sx * W - w / 2), int(FEET_Y - feet), sx * W, FEET_Y - tall * 1.04,
+                              people[cid], -1 if sx > 0.5 else 1))
+            continue
         sp = sprites[cid]
         h = target * {"child": 0.72, "old": 0.96}.get(ages.get(cid, ""), 1.0)
         cut = cid in feet_cut
@@ -222,7 +235,8 @@ def _write_ass(path: Path, beats: list[Beat], total: float, font: str, lang: dic
         "70,70,430,1",
         "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
     ]
-    lines.append(f"Dialogue: 1,{_t(0)},{_t(total)},Badge,,0,0,0,,{_clean(lang['part'].format(n=n, N=of))}")
+    if of > 1:  # a single video is not "part 1/1"
+        lines.append(f"Dialogue: 1,{_t(0)},{_t(total)},Badge,,0,0,0,,{_clean(lang['part'].format(n=n, N=of))}")
     if hook:
         hook_end = min(beats[0].end, 3.6)
         lines.append(f"Dialogue: 2,{_t(0.05)},{_t(hook_end)},Hook,,0,0,0,,"
@@ -255,18 +269,41 @@ def _write_ass(path: Path, beats: list[Beat], total: float, font: str, lang: dic
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
+def _act(p: Placed, beats: list[Beat], bi: int, t: float, ts: float, speaking, talking) -> tuple:
+    """(picture, x, y) of an actor at time t: walking in, acting out the line, or listening."""
+    b = beats[bi]
+    me = p.cid == speaking and not b.cta
+    prev = beats[bi - 1] if bi and beats[bi - 1].scene == b.scene else None
+    before = actors.action_for(prev, prev.speaker == p.cid) if prev else "idle"
+    openness, edge = 0.0, 0.0
+    if me and talking:
+        openness = actors.OPENNESS.get(lipsync.shape_at(b.cues, t - b.start), 0.0)
+        edge = min((t - b.start) / 0.35, (b.start + b.dur - t) / 0.35, 1.0)
+    x, walk = p.x, None
+    if bi and b.scene and ts < WALK_IN and p.slot_x != W / 2:  # never in the opening: its first frame is the cover
+        k = 1 - ts / WALK_IN
+        x += int((1 if p.slot_x > W / 2 else -1) * k * W * 0.45)
+        walk = (1 - k) * W * 0.45
+    img = p.actor.frame(t, t - b.switch, actors.action_for(b, me), before, b.emotion, openness, p.face,
+                        b.cta or (speaking is not None and not me), walk, max(edge, 0.0))
+    return img, x, p.y
+
+
 # ---------- main ----------
 
 def render_part(part: dict, sp: dict, n: int, of: int, language: str, cast: dict,
                 sprites: dict[str, Path], backgrounds: dict[str, Path], out_mp4: Path, work: Path,
-                lip_sync: bool = True) -> dict:
+                lip_sync: bool = True, people: dict | None = None) -> dict:
+    """people: characters played by actors.py (offline puppets, saved pictures); sprites: cut-outs from the online service."""
+    people = people or {}
     lang = LANGUAGES[language]
     work.mkdir(parents=True, exist_ok=True)
 
     beats: list[Beat] = []
     for si, sc in enumerate(part["scenes"]):
         for b in sc["beats"]:
-            beats.append(Beat(si, b["speaker"], b["text"], b["emotion"], b["camera"]))
+            beats.append(Beat(si, b["speaker"], b["text"], b["emotion"], b["camera"],
+                              action=b.get("action", "")))
     if part.get("cta"):
         beats.append(Beat(len(part["scenes"]) - 1, "narrator", part["cta"], "neutral", "wide", cta=True))
 
@@ -320,7 +357,8 @@ def render_part(part: dict, sp: dict, n: int, of: int, language: str, cast: dict
             # 6% larger than the frame so the camera can drift without showing edges
             bg_imgs[sc["location"]] = _cover(Image.open(backgrounds[sc["location"]]).convert("RGB"),
                                              int(W * 1.06), int(H * 1.06))
-        scenes.append(_place([c for c in sc["characters"] if c in sprite_imgs], sprite_imgs, ages, feet_cut))
+        here = [c for c in sc["characters"] if c in sprite_imgs or c in people]
+        scenes.append(_place(here, sprite_imgs, ages, feet_cut, people))
 
     # talking mouths: where each character's lips are, and the mouth shapes of every line they speak
     mouths: dict[tuple, dict[str, Image.Image]] = {}
@@ -328,10 +366,10 @@ def render_part(part: dict, sp: dict, n: int, of: int, language: str, cast: dict
         boxes = {cid: lipsync.mouth_box(Path(p)) for cid, p in sprites.items()}
         for placed in scenes:
             for p in placed:
-                k = (p.cid, p.sprite.size)
-                if boxes.get(p.cid) and k not in mouths:
+                k = (p.cid, p.sprite.size if p.sprite else 0)
+                if boxes.get(p.cid) and p.sprite and k not in mouths:
                     mouths[k] = lipsync.mouth_sprites(p.sprite, boxes[p.cid])
-        on_screen = {k[0] for k in mouths}
+        on_screen = {k[0] for k in mouths} | set(people)
         for b in beats:
             if b.speaker in on_screen and not b.cta:
                 b.cues = lipsync.cues(b.wav)
@@ -392,7 +430,11 @@ def render_part(part: dict, sp: dict, n: int, of: int, language: str, cast: dict
 
             speaking = b.speaker if any(p.cid == b.speaker for p in placed) else None
             talking = speaking and b.start <= t <= b.start + b.dur
-            for idx, p in enumerate(placed):
+            for idx, p in sorted(enumerate(placed), key=lambda q: q[1].cid == speaking):  # the speaker is in front
+                if p.actor:
+                    img, x, y = _act(p, beats, bi, t, ts, speaking, talking)
+                    stage.paste(img, (x, y), img)
+                    continue
                 dim = b.cta or (speaking is not None and p.cid != speaking)
                 shape = "X"
                 if p.cid == speaking and talking and b.cues:

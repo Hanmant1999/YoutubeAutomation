@@ -1,0 +1,50 @@
+name: Robo
+about: friendly blue robot with one yellow eye
+keywords:
+- robot
+faces: right
+size: 0.78
+same_canvas: true
+mouths:
+  idle:
+  - 0.4328
+  - 0.4407
+  - 0.5912
+  - 0.5022
+  talk:
+  - 0.4544
+  - 0.4357
+  - 0.596
+  - 0.5005
+  point:
+  - 0.4304
+  - 0.4423
+  - 0.5168
+  - 0.4889
+  shock:
+  - 0.4208
+  - 0.449
+  - 0.596
+  - 0.5121
+  fear:
+  - 0.4304
+  - 0.4357
+  - 0.6128
+  - 0.5055
+  hold:
+  - 0.4328
+  - 0.4357
+  - 0.5192
+  - 0.4822
+  angry:
+  - 0.4304
+  - 0.4423
+  - 0.5168
+  - 0.4889
+  sad:
+  - 0.4304
+  - 0.4357
+  - 0.6128
+  - 0.5055
+source: 'Toon Characters by Kenney (https://kenney.nl/assets/toon-characters-1), licence
+  CC0 1.0: free for commercial use, credit optional'

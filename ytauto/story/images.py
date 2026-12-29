@@ -1,7 +1,8 @@
-"""Free illustration generation for characters and backgrounds.
+"""Online illustrations (optional) for backgrounds, library characters and the "ai" pictures mode.
 
-Consistency trick: every character is drawn ONCE (fixed prompt + fixed seed), its background is
-cut away, and that same cut-out is reused in every scene of every part.
+Characters normally come from the offline engine or the saved library (actors.py, library.py). In "ai" mode every
+character is drawn ONCE (fixed prompt + fixed seed), its background is cut away, and that cut-out is reused everywhere.
+Backgrounds: tried online once each; when the service is busy the rest of the run uses the offline places.
 
 Provider: Pollinations. With a free POLLINATIONS_TOKEN (https://enter.pollinations.ai) the
 authenticated endpoint is used (no watermark, higher limits); without one the anonymous legacy
@@ -20,6 +21,7 @@ import numpy as np
 import requests
 from PIL import Image, ImageDraw, ImageFilter
 
+from ytauto.story import places
 from ytauto.story.screenplay import STYLES
 
 LEGACY = "https://image.pollinations.ai/prompt/"
@@ -28,20 +30,21 @@ NEGATIVE = "text, letters, watermark, logo, signature, frame, border, multiple p
 
 _last_call = 0.0
 failures: list[str] = []
+_online = True  # set to False after the first background that fails: no point waiting for every one
 
 
 def _seed(*parts: str) -> int:
     return int(hashlib.sha256("|".join(parts).encode()).hexdigest()[:8], 16) % 2_000_000_000
 
 
-def _fetch(prompt: str, width: int, height: int, seed: int) -> Image.Image:
+def _fetch(prompt: str, width: int, height: int, seed: int, tries: int = 5) -> Image.Image:
     global _last_call
     token = os.getenv("POLLINATIONS_TOKEN", "").strip()
     q = urllib.parse.quote(prompt[:1500], safe="")
     params = {"width": width, "height": height, "seed": seed, "nologo": "true", "enhance": "false",
               "negative_prompt": NEGATIVE}
     errors = []
-    for attempt in range(5):
+    for attempt in range(tries):
         # anonymous limit is ~1 request / 15 s per IP
         gap = (3 if token else 16) - (time.time() - _last_call)
         if gap > 0:
@@ -56,9 +59,12 @@ def _fetch(prompt: str, width: int, height: int, seed: int) -> Image.Image:
             if r.status_code == 200 and r.headers.get("content-type", "").startswith("image"):
                 return Image.open(io.BytesIO(r.content)).convert("RGB")
             errors.append(f"HTTP {r.status_code}")
+            if r.status_code in (401, 402, 403):  # wants a (paid) key: waiting will not help
+                break
         except requests.RequestException as e:
             errors.append(type(e).__name__)
-        time.sleep(10 * (attempt + 1))
+        if attempt + 1 < tries:
+            time.sleep(10 * (attempt + 1))
     raise RuntimeError(f"image generation failed: {', '.join(errors)}")
 
 
@@ -128,9 +134,10 @@ def _alpha_simple(img: Image.Image) -> Image.Image:
     return mask.filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(1.2))
 
 
-def cut_out(img: Image.Image) -> Image.Image:
+def cut_out(img: Image.Image, watermark: bool = True) -> Image.Image:
     """Remove the plain background; return a tight RGBA cut-out of the character."""
-    img = _erase_watermark(img)
+    if watermark:
+        img = _erase_watermark(img)
     mask = _alpha_rembg(img) or _alpha_simple(img)
     out = img.convert("RGBA")
     out.putalpha(mask)
@@ -152,12 +159,12 @@ def _placeholder_character(name: str, female: bool) -> Image.Image:
     return im
 
 
-def _placeholder_background(seed: int) -> Image.Image:
-    rng = np.random.default_rng(seed)
-    top, bottom = rng.integers(20, 120, 3), rng.integers(120, 230, 3)
-    t = np.linspace(0, 1, 1280)[:, None, None]
-    grad = (top * (1 - t) + bottom * t).astype(np.uint8)
-    return Image.fromarray(np.repeat(grad, 720, axis=1))
+def character_picture(description: str, style: str, seed_key: str) -> Image.Image:
+    """One picture for the character library (not cut out yet)."""
+    prompt = (f"{STYLES[style]}. Character design, single character: {description}. Full body from head to feet, small in "
+              "frame with empty space above the head and below the feet, facing the viewer, isolated on a plain solid flat "
+              "light grey background, no shadow, no scenery, no text")
+    return _fetch(prompt, 768, 1152, _seed(seed_key))
 
 
 def character_image(out: Path, story_key: str, char: dict, style: str) -> Path:
@@ -178,18 +185,22 @@ def character_image(out: Path, story_key: str, char: dict, style: str) -> Path:
     return out
 
 
-def background_image(out: Path, story_key: str, loc: dict, style: str) -> Path:
+def background_image(out: Path, story_key: str, loc: dict, style: str, online: bool = True) -> Path:
+    global _online
     if out.exists():
+        return out
+    if not (online and _online):
+        places.draw(loc).save(out, quality=93)
         return out
     prompt = (f"{STYLES[style]}. Background art, vertical 9:16 establishing shot of {loc['look']}. "
               "Empty scene with no people or animals, open ground in the lower half, depth, "
               "atmospheric, no text")
     try:
-        img = _fetch(prompt, 720, 1360, _seed(story_key, loc["id"], loc["look"]))
+        img = _fetch(prompt, 720, 1360, _seed(story_key, loc["id"], loc["look"]), tries=2)
         img = img.crop((0, 0, img.width, img.height - 80))  # crop off the watermark strip
     except Exception as e:  # noqa: BLE001
-        failures.append(f"background {loc['name']}: {e}")
-        print(f"  ! {failures[-1]} - using a gradient")
-        img = _placeholder_background(_seed(story_key, loc["id"]))
+        _online = False
+        print(f"  ! background {loc['name']}: {e} - drawing this and the other backgrounds offline")
+        img = places.draw(loc)
     img.save(out, quality=92)
     return out
