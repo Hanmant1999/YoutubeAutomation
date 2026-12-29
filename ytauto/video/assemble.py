@@ -115,7 +115,7 @@ def render(segments: list[Segment], out_mp4: Path, width: int = 1080, height: in
 
     # 3. final encode (run inside work/ so filter paths need no Windows escaping)
     _run(["-f", "concat", "-safe", "0", "-i", "clips.txt", "-i", "narration.wav",
-          "-vf", "subtitles=captions.ass:fontsdir=fonts", "-c:v", "libx264", "-preset", "medium", "-crf", "20",
+          "-vf", "format=yuv420p,subtitles=captions.ass:fontsdir=fonts", "-c:v", "libx264", "-preset", "medium", "-crf", "20",
           "-pix_fmt", "yuv420p", "-r", str(FPS), "-c:a", "aac", "-b:a", "192k", "-shortest",
           "-movflags", "+faststart", str(out_mp4.resolve())], cwd=work)
     return out_mp4

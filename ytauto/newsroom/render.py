@@ -720,7 +720,7 @@ def render_video(script: dict, fact_pack: dict, snapshot: dict, handle: str, out
     frames = int(round(total * FPS))
     cmd = [ffmpeg_exe(), "-y", "-hide_banner", "-loglevel", "error",
            "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-           "-i", "mix.wav", "-vf", "subtitles=captions.ass:fontsdir=fonts",
+           "-i", "mix.wav", "-vf", "format=yuv420p,subtitles=captions.ass:fontsdir=fonts",
            "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p",
            "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "44100",
            "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(out_mp4.resolve())]

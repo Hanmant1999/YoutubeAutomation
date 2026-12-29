@@ -66,6 +66,8 @@ jobs:
   story:
     runs-on: ubuntu-24.04
     timeout-minutes: 150
+    env:
+      YTAUTO_FFMPEG: packaged   # Ubuntu's ffmpeg misplaces Hindi vowel signs in captions (see ytauto/media.py)
     steps:
       - uses: actions/checkout@v7
 

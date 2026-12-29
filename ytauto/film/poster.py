@@ -61,6 +61,7 @@ ScriptType: v4.00+
 PlayResX: 1280
 PlayResY: 720
 WrapStyle: 0
+YCbCr Matrix: None
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV
 Style: T,{font},{size},{_bgr(ink)},{_bgr(edge)},&H80000000,-1,1,10,4,2,30,30,14
