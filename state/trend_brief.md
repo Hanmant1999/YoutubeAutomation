@@ -1,45 +1,51 @@
-# 24-hour trend brief (28 Dec 2026 19:06 IST, evening run, after the market closed)
+# 24-hour trend brief (29 Dec 2026 07:05 IST, morning run, before the market opens)
 
-585 headlines scanned from the last 24 hours, grouped into stories.
+803 headlines scanned from the last 24 hours, grouped into stories.
 
-**Mood:** Indian equity markets staged a sharp late-session recovery with Sensex gaining 340 points, while strong IPO listing gains for Anjali LabTech kept retail sentiment optimistic. Investors are actively scanning 2027 stock picks, big upcoming IPO pipelines, and short-term banking stock fluctuations.
+**Mood:** Retail investors enter the final trading days of 2026 cautiously optimistic after domestic markets rebounded, yet wary of fresh geopolitical tensions overseas. Excitement remains heavily centered on year-end IPO subscriptions like Oswal Cables, while unexpected sharp corporate guidance cuts keep traders alert to stock-specific volatility.
 
 | # | Story | Category | Headlines | Outlets | Hindi | Newest | Momentum | YT Shorts | Ours (7d) | Verdict |
 |---:|---|---|---:|---:|---:|---:|---|---:|---:|---|
-| 1 | Anjali LabTech makes a stellar stock market debut, listing at nearly a 50% premium over its IPO price. | ipo | 20 | 18 | 6 | 0.8h | rising | 1 | 0 | cover_now |
-| 2 | Gold and silver prices witness sharp declines and corrections, with investors tracking global cues and rate outlooks. | gold_silver | 26 | 12 | 18 | 0.5h | steady | 32 | 2 | skip |
-| 3 | Indian IPO market reaches a record high in 2026 with ₹1.97 lakh crore mobilised and a massive ₹3.56 lakh crore pipeline for 2027. | ipo | 18 | 14 | 0 | 1.4h | rising | 0 | 0 | cover_now |
-| 4 | Indian stock markets recover from early losses with Sensex closing 340 points higher and Nifty near 25,390. | market | 12 | 12 | 9 | 0.2h | rising | 0 | 0 | skip |
-| 5 | US chip stocks fall pre-market and in global trade following reports of tighter US export curbs on China. | global | 15 | 8 | 9 | 0.9h | rising | 1 | 0 | skip |
-| 6 | Yes Bank shares surge following reports of Japan's SMFG planning to raise its stake above 51% and the bank's announcement to review fundraising on Dec 30. | stock | 12 | 9 | 5 | 1.3h | steady | 5 | 0 | cover_now |
-| 7 | Transline Technologies IPO opens for subscription, witnessing steady demand on Day 1. | ipo | 8 | 8 | 1 | 0.9h | rising | 2 | 0 | watch |
-| 8 | Oswal Cables IPO opens for bidding, drawing mixed reviews from brokerages. | ipo | 8 | 8 | 0 | 2.6h | steady | 0 | 0 | watch |
-| 9 | Renewable energy and wind power stocks like Suzlon Energy and Inox Wind rally significantly following government policy expectations. | stock | 6 | 6 | 4 | 1.2h | rising | 0 | 0 | watch |
-| 10 | Banks like Axis Bank and Bank of India face cyber incidents and data breach concerns, impacting stock prices. | stock | 9 | 6 | 3 | 1.8h | steady | 1 | 0 | skip |
-| 11 | IRCTC declares its highest-ever interim dividend of ₹6 per share following a stock split. | stock | 6 | 5 | 2 | 0.4h | rising | 0 | 1 | watch |
-| 12 | Supreet Chemicals IPO allotment status is announced by the company's registrars. | ipo | 5 | 5 | 0 | 2.4h | rising | 0 | 1 | skip |
-| 13 | Cyient DLM shares crash 20% after cutting its Q3 FY27 revenue growth guidance. | stock | 6 | 6 | 2 | 4h | steady | 0 | 0 | watch |
-| 14 | Indian Rupee touches a one-month low against the US dollar amid an upbeat dollar and foreign capital outflows. | rbi_macro | 8 | 5 | 2 | 2.8h | steady | 0 | 0 | skip |
-| 15 | Global airlines and cruise line stocks tumble following US military strikes on Cuba and rising geopolitical tensions. | global | 8 | 3 | 6 | 1.2h | rising | 0 | 0 | skip |
+| 1 | Gold and silver prices register a sharp fall in domestic and international markets, hitting multi-month lows. | gold_silver | 32 | 23 | 9 | 1h | steady | 33 | 2 | skip |
+| 2 | India's IPO market touches a historic peak in 2026, raising nearly Rs 2 lakh crore with a massive pipeline set for 2027. | ipo | 22 | 19 | 6 | 1h | steady | 2 | 0 | lesson_angle |
+| 3 | Global markets slip, chip stocks decline, and safe-haven assets rise following US airstrikes on Cuba. | global | 23 | 14 | 6 | 0.5h | rising | 1 | 0 | cover_now |
+| 4 | Indian stock markets recover from early losses led by banking, IT, and realty sectors to close higher. | market | 20 | 17 | 8 | 5.5h | steady | 0 | 0 | skip |
+| 5 | Transline Technologies IPO opens for subscription, witnessing decent initial demand from investors. | ipo | 12 | 12 | 7 | 5.2h | steady | 3 | 0 | watch |
+| 6 | Anjali LabTech makes a stellar stock market debut, listing at a nearly 50% to 58% premium over its IPO price. | ipo | 14 | 12 | 7 | 9.1h | fading | 1 | 1 | skip |
+| 7 | Oswal Cables IPO opens for public subscription with a price band of Rs 100-106 per share. | ipo | 8 | 8 | 5 | 1.5h | steady | 0 | 0 | cover_now |
+| 8 | Major Indian banks like Axis Bank and Bank of India report cyber security incidents, impacting stock prices. | stock | 6 | 5 | 3 | 7h | fading | 0 | 0 | skip |
+| 9 | Cyient DLM shares tumble and hit the lower circuit following a cut in its Q3 FY27 revenue growth guidance. | stock | 4 | 4 | 1 | 3.9h | steady | 0 | 0 | cover_now |
+| 10 | Shriram Food Industry IPO opens for subscription, recording strong initial booking led by institutional demand. | ipo | 5 | 5 | 3 | 7.5h | fading | 0 | 0 | skip |
+| 11 | Axis Mutual Fund shares strategic insights, projecting a complex investment environment and favoring high-quality debt and equities for 2027. | mutual_funds | 4 | 4 | 0 | 9.9h | fading | 1 | 0 | skip |
+| 12 | Brokerages and financial platforms outline top investment strategies, mutual fund SIP trends, and market predictions heading into 2027. | mutual_funds | 4 | 4 | 1 | 11.7h | fading | 1 | 0 | skip |
+| 13 | Quest Global files draft papers with SEBI for a massive Rs 10,766 crore initial public offering. | ipo | 3 | 3 | 1 | 6.8h | fading | 0 | 0 | skip |
+| 14 | Japan's SMFG plans to raise its stake in Yes Bank, driving positive momentum in the lender's shares. | stock | 3 | 3 | 1 | 14h | fading | 6 | 1 | skip |
+| 15 | OYO shares rally further as the parent company initiates major debt repayment plans following market debut. | stock | 3 | 3 | 1 | 17.1h | fading | 3 | 0 | skip |
 
-**1. Anjali LabTech makes a stellar stock market debut, listing at nearly a 50% premium over its IPO price.** (cover_now, breaking_news)
-- Why trending: Anjali LabTech listed at a 50% premium over its issue price and closed 55% higher on Day 1 at ₹830.
-- Investor angle: IPO allottees deciding whether to lock in gains and non-allottees contemplating buying after the listing surge.
-- Short: Anjali LabTech की 55% दमदार लिस्टिंग: Allotment मिला तो profit book करें या hold? जानिए 2 जरूरी ट्रिगर्स.
+**2. India's IPO market touches a historic peak in 2026, raising nearly Rs 2 lakh crore with a massive pipeline set for 2027.** (lesson_angle, top_list)
+- Why trending: Year-end data highlights record ₹2 lakh crore fundraising through Indian IPOs in 2026 alongside a massive 2027 pipeline.
+- Investor angle: Retail applicants who participated in 2026 issues and are planning capital allocation for upcoming 2027 public issues.
+- Short: 2026 में ₹2 लाख करोड़ के IPOs: नए निवेशकों के लिए 3 बड़े सबक जो 2027 में नुकसान से बचाएंगे
 
-**3. Indian IPO market reaches a record high in 2026 with ₹1.97 lakh crore mobilised and a massive ₹3.56 lakh crore pipeline for 2027.** (cover_now, top_list)
-- Why trending: Data revealed a record ₹1.97 lakh crore mobilised via IPOs in 2026 and a massive ₹3.56 lakh crore pipeline for 2027.
-- Investor angle: New retail investors planning capital allocation for upcoming mainboard mega offers like Jio and NSE.
-- Short: 2027 के 3 सबसे बड़े आगामी IPOs: Jio, NSE और Indo-MIM की लिस्टिंग से पहले रिटेल निवेशक क्या समझें.
+**3. Global markets slip, chip stocks decline, and safe-haven assets rise following US airstrikes on Cuba.** (cover_now, watching_week)
+- Why trending: US airstrikes on Cuba and US chip export restrictions unsettled global market sentiment and futures overnight.
+- Investor angle: Retail equity investors and tech sector holders tracking pre-market cues and crude oil sensitivity.
+- Short: US-Cuba तनाव और AI चिप पाबंदी: आज भारतीय बाज़ार खुलने से पहले 3 संकेत समझें
 
-**6. Yes Bank shares surge following reports of Japan's SMFG planning to raise its stake above 51% and the bank's announcement to review fundraising on Dec 30.** (cover_now, lesson)
-- Why trending: Reports of Japan's SMFG raising its stake above 51% pushed Yes Bank shares up while the bank scheduled a fundraising review for Dec 30.
-- Investor angle: Yes Bank retail shareholders evaluating whether to hold through corporate action announcements.
-- Short: Yes Bank का शेयर 18% उछला: SMFG स्टेक न्यूज और 30 दिसंबर की मीटिंग से पहले क्या चेक करें?
+**7. Oswal Cables IPO opens for public subscription with a price band of Rs 100-106 per share.** (cover_now, lesson)
+- Why trending: Oswal Cables IPO opened with a ₹100-106 band, triggering a massive +236,000% surge in retail search queries regarding its GMP.
+- Investor angle: Retail investors searching for listing gains and deciding whether to apply before bidding closes.
+- Short: Oswal Cables IPO: Apply करने से पहले ₹106 प्राइस बैंड और एक्सपोर्ट रिस्क की 3 बातें जांचें
+
+**9. Cyient DLM shares tumble and hit the lower circuit following a cut in its Q3 FY27 revenue growth guidance.** (cover_now, breaking_news)
+- Why trending: Management reduced Q3 FY27 revenue growth guidance, triggering panic selling down to the 20% lower circuit.
+- Investor angle: Retail investors holding Cyient DLM or looking to bottom-fish after a steep single-day plunge.
+- Short: Cyient DLM 20% लोअर सर्किट: रेवेन्यू गाइडेंस कट का किसी शेयर पर क्या असर होता है?
 
 **Plan for this run (best first):**
-1. Story 1 (Anjali LabTech IPO), breaking_news: Fresh 0.8h old story with strong retail appeal after a 55% Day 1 listing gain; guides retail investors on listing day profit rules.
-2. Story 3 (IPO Market 2027), top_list: Capitalizes on massive 2027 search momentum (1.4h old news) by breaking down the top 3 upcoming mega IPOs in a structured list format.
+1. Story 9 (Cyient DLM Share Price Crash), breaking_news: Fresh 3.9h old stock-specific shock; named stock crash explanations perform best on our channel, especially with concrete percentage figures (20% drop).
+2. Story 7 (Oswal Cables IPO), lesson: Massive breakout search interest (+236,450% GMP query) and 1.5h freshness; provides a calm, protective pre-market IPO checklist for retail applicants.
+3. Story 3 (US strikes on Cuba and global market impact), watching_week: Under 1h old rising geopolitical event affecting global tech and Asian pre-open cues; educates retail viewers on what global alerts actually mean for Indian indices.
 
-**Unanswered question (lesson idea):** People are heavily searching 'gold price forecast 2027', but no mainstream outlet simply explains how falling gold rates affect long-term Gold ETF compounding vs Sovereign Gold Bond holding strategies.
+**Unanswered question (lesson idea):** Retail investors searching 'oswal cables ipo gmp' get only speculative numbers, with no outlet explaining what the company's export-heavy revenue model means for risk.
 

@@ -104,3 +104,18 @@ scanned_at,rank,story,subject,category,headlines,outlets,hindi,newest_hours,mome
 2026-12-28T19:06+05:30,13,Cyient DLM shares crash 20% after cutting its Q3 FY27 revenue growth guidance.,Cyient DLM,stock,6,6,2,4.0,steady,0,0,watch
 2026-12-28T19:06+05:30,14,Indian Rupee touches a one-month low against the US dollar amid an upbeat dollar and foreign capital outflows.,Rupee vs US Dollar,rbi_macro,8,5,2,2.8,steady,0,0,skip
 2026-12-28T19:06+05:30,15,Global airlines and cruise line stocks tumble following US military strikes on Cuba and rising geopolitical tensions.,Airline and Cruise Stocks,global,8,3,6,1.2,rising,0,0,skip
+2026-12-29T07:05+05:30,1,"Gold and silver prices register a sharp fall in domestic and international markets, hitting multi-month lows.",Gold and Silver Price Drop,gold_silver,32,23,9,1.0,steady,33,2,skip
+2026-12-29T07:05+05:30,2,"India's IPO market touches a historic peak in 2026, raising nearly Rs 2 lakh crore with a massive pipeline set for 2027.",India IPO Market Record 2026 and 2027 Outlook,ipo,22,19,6,1.0,steady,2,0,lesson_angle
+2026-12-29T07:05+05:30,3,"Global markets slip, chip stocks decline, and safe-haven assets rise following US airstrikes on Cuba.",US strikes on Cuba and global market impact,global,23,14,6,0.5,rising,1,0,cover_now
+2026-12-29T07:05+05:30,4,"Indian stock markets recover from early losses led by banking, IT, and realty sectors to close higher.",Indian Stock Market Rebound,market,20,17,8,5.5,steady,0,0,skip
+2026-12-29T07:05+05:30,5,"Transline Technologies IPO opens for subscription, witnessing decent initial demand from investors.",Transline Technologies IPO,ipo,12,12,7,5.2,steady,3,0,watch
+2026-12-29T07:05+05:30,6,"Anjali LabTech makes a stellar stock market debut, listing at a nearly 50% to 58% premium over its IPO price.",Anjali LabTech IPO Listing,ipo,14,12,7,9.1,fading,1,1,skip
+2026-12-29T07:05+05:30,7,Oswal Cables IPO opens for public subscription with a price band of Rs 100-106 per share.,Oswal Cables IPO,ipo,8,8,5,1.5,steady,0,0,cover_now
+2026-12-29T07:05+05:30,8,"Major Indian banks like Axis Bank and Bank of India report cyber security incidents, impacting stock prices.",Bank Cybersecurity Incidents,stock,6,5,3,7.0,fading,0,0,skip
+2026-12-29T07:05+05:30,9,Cyient DLM shares tumble and hit the lower circuit following a cut in its Q3 FY27 revenue growth guidance.,Cyient DLM Share Price Crash,stock,4,4,1,3.9,steady,0,0,cover_now
+2026-12-29T07:05+05:30,10,"Shriram Food Industry IPO opens for subscription, recording strong initial booking led by institutional demand.",Shriram Food Industry IPO,ipo,5,5,3,7.5,fading,0,0,skip
+2026-12-29T07:05+05:30,11,"Axis Mutual Fund shares strategic insights, projecting a complex investment environment and favoring high-quality debt and equities for 2027.",Axis Mutual Fund 2027 Outlook,mutual_funds,4,4,0,9.9,fading,1,0,skip
+2026-12-29T07:05+05:30,12,"Brokerages and financial platforms outline top investment strategies, mutual fund SIP trends, and market predictions heading into 2027.",2027 Market Outlook and SIP Trends,mutual_funds,4,4,1,11.7,fading,1,0,skip
+2026-12-29T07:05+05:30,13,"Quest Global files draft papers with SEBI for a massive Rs 10,766 crore initial public offering.",Quest Global IPO,ipo,3,3,1,6.8,fading,0,0,skip
+2026-12-29T07:05+05:30,14,"Japan's SMFG plans to raise its stake in Yes Bank, driving positive momentum in the lender's shares.",Yes Bank Stake Acquisition by SMFG,stock,3,3,1,14.0,fading,6,1,skip
+2026-12-29T07:05+05:30,15,OYO shares rally further as the parent company initiates major debt repayment plans following market debut.,OYO Share Price Rally,stock,3,3,1,17.1,fading,3,0,skip
