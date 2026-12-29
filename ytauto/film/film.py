@@ -214,13 +214,12 @@ def render_chunk(job) -> None:
     film, f0, f1, out = job
     surf, tmp = skia.Surface(W, H), skia.Surface(W, H)
     cv = surf.getCanvas()
-    fmt = "bgra" if skia.kN32_ColorType == skia.kBGRA_8888_ColorType else "rgba"
-    proc = subprocess.Popen([ffmpeg_exe(), "-y", "-hide_banner", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", fmt,
+    proc = subprocess.Popen([ffmpeg_exe(), "-y", "-hide_banner", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgra",
                              "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "ultrafast", "-crf", "12",
                              "-pix_fmt", "yuv420p", out], stdin=subprocess.PIPE)
     for f in range(f0, f1):
         draw_frame(cv, film, f / FPS, tmp)
-        proc.stdin.write(surf.makeImageSnapshot().tobytes())
+        proc.stdin.write(surf.toarray(colorType=skia.kBGRA_8888_ColorType).tobytes())
     proc.stdin.close()
     if proc.wait():
         raise RuntimeError("ffmpeg failed")

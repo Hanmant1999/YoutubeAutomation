@@ -1,0 +1,20 @@
+name: Caption test
+on:
+  push:
+    branches: [main]
+    paths: [tools/caption_test.py]
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/film-setup
+      - run: uv run --frozen python tools/caption_test.py "$RUNNER_TEMP/t"
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch -q --depth 1 origin film-previews && git worktree add -q -B film-previews pv FETCH_HEAD
+          mkdir -p pv/caption-test && cp "$RUNNER_TEMP"/t/all.png "$RUNNER_TEMP"/t/log.txt pv/caption-test/ && cd pv && git add . && git commit -qm "Caption test [skip ci]" && git push -q origin film-previews
