@@ -107,6 +107,8 @@ jobs:
     needs: [story, chapter]
     runs-on: ubuntu-24.04
     timeout-minutes: 60
+    permissions:
+      contents: write           # only for the small preview on the film-previews branch
     env:
       PYTHONIOENCODING: utf-8
       PYTHONUNBUFFERED: "1"
@@ -136,3 +138,16 @@ jobs:
           path: ${{ env.KIT }}
           retention-days: 30
           compression-level: 0
+      - name: Check the film and keep a small preview (frames, thumbnails, texts) on the film-previews branch
+        continue-on-error: true
+        run: |
+          V="$KIT/$NAME.mp4"; P="$RUNNER_TEMP/p"; mkdir -p "$P"; cp "$KIT"/*.jpg "$KIT/upload.txt" "$P/"
+          T=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$V")
+          ffmpeg -nostdin -y -v error -skip_frame nokey -i "$V" -vf "fps=30/$T,scale=480:-1,tile=5x6" -frames:v 1 -q:v 4 "$P/frames.jpg"
+          { ffprobe -v error -show_entries format=duration,size:stream=codec_name,width,height,duration -of default=nw=1 "$V"
+            ffmpeg -nostdin -hide_banner -nostats -i "$V" -vf "scale=480:-1,blackdetect=d=1.5,freezedetect=d=6" -af "silencedetect=d=4,ebur128=framelog=quiet" -f null - 2>&1 | grep -E 'black_start|freeze_|silence_|I: |rror' || true
+          } > "$P/check.txt"; cat "$P/check.txt"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch -q --depth 1 origin film-previews; then git worktree add -q -B film-previews pv FETCH_HEAD; else git worktree add -q --orphan -b film-previews pv; fi
+          mkdir -p "pv/$NAME" && cp "$P"/* "pv/$NAME/" && cd pv && git add . && git commit -qm "Preview of $NAME [skip ci]" && git push -q origin film-previews
