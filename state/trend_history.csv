@@ -119,3 +119,18 @@ scanned_at,rank,story,subject,category,headlines,outlets,hindi,newest_hours,mome
 2026-12-29T07:05+05:30,13,"Quest Global files draft papers with SEBI for a massive Rs 10,766 crore initial public offering.",Quest Global IPO,ipo,3,3,1,6.8,fading,0,0,skip
 2026-12-29T07:05+05:30,14,"Japan's SMFG plans to raise its stake in Yes Bank, driving positive momentum in the lender's shares.",Yes Bank Stake Acquisition by SMFG,stock,3,3,1,14.0,fading,6,1,skip
 2026-12-29T07:05+05:30,15,OYO shares rally further as the parent company initiates major debt repayment plans following market debut.,OYO Share Price Rally,stock,3,3,1,17.1,fading,3,0,skip
+2026-12-29T19:04+05:30,1,Gold and silver prices witness sharp corrections and volatility in domestic and global markets,Gold and Silver Prices,gold_silver,61,29,14,0.5,rising,31,2,skip
+2026-12-29T19:04+05:30,2,Indian stock markets decline as Sensex and Nifty drop due to rising crude oil prices and foreign fund outflows,Sensex and Nifty Market Fall,market,39,30,10,0.9,rising,0,0,lesson_angle
+2026-12-29T19:04+05:30,3,FarEye files DRHP for an IPO backed by major investors like Microsoft and DHL,FarEye IPO,ipo,16,16,2,2.4,rising,0,0,watch
+2026-12-29T19:04+05:30,4,Shriram Food Industry IPO gains strong retail and non-institutional investor response on Day 2,Shriram Food Industry IPO,ipo,8,8,3,0.1,rising,0,0,cover_now
+2026-12-29T19:04+05:30,5,Oswal Cables IPO progresses through its second day of bidding with moderate subscription,Oswal Cables IPO,ipo,8,7,5,0.7,rising,0,1,skip
+2026-12-29T19:04+05:30,6,NSE announces the addition of several new stocks to its Futures and Options (F&O) segment,NSE F&O Additions,market,7,7,1,2.5,rising,0,1,skip
+2026-12-29T19:04+05:30,7,Transline Technologies IPO sees steady subscription numbers on Day 2,Transline Technologies IPO,ipo,7,7,4,0.3,steady,3,0,skip
+2026-12-29T19:04+05:30,8,India's gold loan book records significant growth as demand for loans against gold rises,India Gold Loans,personal_finance,5,5,1,0.4,rising,31,2,skip
+2026-12-29T19:04+05:30,9,Bandhan Bank detects a cybersecurity incident while confirming banking services remain unaffected,Bandhan Bank,stock,7,7,2,6.9,fading,0,0,skip
+2026-12-29T19:04+05:30,10,Conceptia Technologies IPO achieves massive oversubscription on its opening days,Conceptia Technologies IPO,ipo,5,4,2,0.8,rising,3,0,watch
+2026-12-29T19:04+05:30,11,"Assetz plans to launch a ₹1,200 crore IPO in the second quarter of 2027",Assetz IPO,ipo,4,4,1,3.9,rising,0,0,skip
+2026-12-29T19:04+05:30,12,"Ecofuel Systems makes a weak debut on the SME platform, leaving investors with losses",Ecofuel Systems IPO Listing,ipo,5,5,2,4.1,steady,0,0,watch
+2026-12-29T19:04+05:30,13,Anjali LabTech makes a stellar debut on the stock exchanges with massive listing gains,Anjali LabTech IPO Listing,ipo,6,5,2,7.3,fading,2,1,skip
+2026-12-29T19:04+05:30,14,"Solar Industries secures massive defence export orders worth ₹3,400 crore",Solar Industries,stock,2,2,0,2.1,rising,0,0,watch
+2026-12-29T19:04+05:30,15,Raajmarg InvIT prepares to file papers for a large-scale FPO to acquire highway stretches,Raajmarg InvIT FPO,ipo,2,2,1,3.0,rising,0,0,skip
