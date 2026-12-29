@@ -1,11 +1,11 @@
 name: Weekly film
 
-# Every Saturday morning (or Actions > Weekly film > Run workflow): finds a theme people watch now, writes an original story,
+# Every Wednesday morning (or Actions > Weekly film > Run workflow): finds a theme people watch now, writes an original story,
 # renders the chapters on several machines at once and leaves one download: video, 3 thumbnails, titles, description, tags.
 # Nothing is uploaded to YouTube. The script is kept in stories/auto/ so the next films do not repeat it.
 on:
-  # schedule:                  # switched on when all picture characters are ready
-  #   - cron: "20 21 * * 5"       # 02:50 on Saturday in India
+  schedule:
+    - cron: "20 1 * * 3"        # 06:50 on Wednesday in India
   push:                         # a changed request file also starts a film
     branches: [main]
     paths: [stories/film-request.env]
@@ -35,16 +35,18 @@ permissions:
 jobs:
   story:
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 300
     permissions:
       contents: write
     outputs:
+      minutes: ${{ steps.s.outputs.minutes }}
       script: ${{ steps.s.outputs.script }}
       chapters: ${{ steps.s.outputs.chapters }}
       sha: ${{ steps.s.outputs.sha }}
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+      GEMINI_PATIENCE_MIN: "180"
       PYTHONIOENCODING: utf-8
       PYTHONUNBUFFERED: "1"
     steps:
@@ -61,6 +63,7 @@ jobs:
             MINUTES=$(get minutes); THEME=$(get theme); SCRIPT=$(get script)
           fi
           if [ -n "$SCRIPT" ]; then
+            MINUTES=0
             [ -f "$SCRIPT" ] || { echo "::error::$SCRIPT not found"; ls stories; exit 1; }
           else
             uv run --frozen ytauto film-story --minutes "$MINUTES" --theme "$THEME"
@@ -72,6 +75,7 @@ jobs:
           fi
           n=$(grep -c '^===' "$SCRIPT")
           echo "script=$SCRIPT" >> "$GITHUB_OUTPUT"
+          echo "minutes=$MINUTES" >> "$GITHUB_OUTPUT"
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           echo "chapters=$(python3 -c "import json;print(json.dumps(list(range($n))))")" >> "$GITHUB_OUTPUT"
 
@@ -106,7 +110,7 @@ jobs:
   film:
     needs: [story, chapter]
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 120
     permissions:
       contents: write           # only for the small preview on the film-previews branch
       issues: write             # the message "your film is ready"
@@ -141,13 +145,14 @@ jobs:
           compression-level: 0
       - name: Check the film and keep a small preview (frames, thumbnails, texts) on the film-previews branch
         continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_PATIENCE_MIN: "25"
+          MINUTES: ${{ needs.story.outputs.minutes }}
         run: |
-          V="$KIT/$NAME.mp4"; P="$RUNNER_TEMP/p"; mkdir -p "$P"; cp "$KIT"/*.jpg "$KIT/upload.txt" "$P/"
-          T=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$V")
-          ffmpeg -nostdin -y -v error -skip_frame nokey -i "$V" -vf "fps=30/$T,scale=480:-1,tile=5x6" -frames:v 1 -q:v 4 "$P/frames.jpg"
-          { ffprobe -v error -show_entries format=duration,size:stream=codec_name,width,height,duration -of default=nw=1 "$V"
-            ffmpeg -nostdin -hide_banner -nostats -i "$V" -vf "scale=480:-1,blackdetect=d=1.5,freezedetect=d=6" -af "silencedetect=d=4,ebur128=framelog=quiet" -f null - 2>&1 | grep -E 'black_start|freeze_|silence_|I: |rror' || true
-          } > "$P/check.txt"; cat "$P/check.txt"
+          P="$RUNNER_TEMP/p"; mkdir -p "$P"; cp "$KIT"/*.jpg "$KIT/upload.txt" "$P/"
+          uv run --frozen ytauto film-check "$KIT/$NAME.mp4" --minutes "${MINUTES:-0}" --out "$P"
+          cp "$P/check.txt" check.txt
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if git fetch -q --depth 1 origin film-previews; then git worktree add -q -B film-previews pv FETCH_HEAD; else git worktree add -q --orphan -b film-previews pv; fi
@@ -158,12 +163,16 @@ jobs:
           OWNER: ${{ github.repository_owner }}
           RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
-          { echo "@$OWNER your film is ready. You can upload it to YouTube now."; echo
+          TITLE="Film ready to upload: $NAME"; SAY="your film is ready and passed the automatic check. You can upload it to YouTube now."
+          if ! grep -q "CHECK PASSED" check.txt 2>/dev/null; then
+            TITLE="Film ready, please look at it first: $NAME"; SAY="your film is ready, but the automatic check found something. Watch those places before you upload."
+          fi
+          { echo "@$OWNER $SAY"; echo; cat check.txt 2>/dev/null; echo
             echo "1. Open [this page]($RUN) (signed in to GitHub), scroll down to **Artifacts** and download **film-$NAME**. It stays there for 30 days."
             echo "2. Unzip it: the video, 3 thumbnails and upload.txt are inside."
             echo "3. Upload the video, choose one thumbnail, and copy the texts below."; echo
             echo '```text'; cat "$KIT/upload.txt"; echo '```'; } > body.md
-          gh issue create --repo "$GITHUB_REPOSITORY" --title "Film ready to upload: $NAME" --assignee "$OWNER" --body-file body.md
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITLE" --assignee "$OWNER" --body-file body.md
 
   failed:
     needs: [story, chapter, film]

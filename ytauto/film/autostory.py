@@ -295,6 +295,8 @@ thumbnail_people use IDs {", ".join(p["id"] for p in plan["people"])} and emotio
 
 
 def make_story(minutes: float, theme: str = "") -> Path:
+    if len(cast_table()) < 6 or len(places()) < 4:
+        raise SystemExit(f"only {len(cast_table())} characters and {len(places())} places are ready: too few for a new story (see the Film characters workflow)")
     AUTO.mkdir(parents=True, exist_ok=True)
     work = Path("data/auto")
     work.mkdir(parents=True, exist_ok=True)

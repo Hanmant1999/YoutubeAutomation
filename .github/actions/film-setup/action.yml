@@ -13,3 +13,5 @@ runs:
         enable-cache: true
     - shell: bash
       run: uv sync --frozen
+    - shell: bash                # see ytauto/media.py: right Hindi captions
+      run: echo "YTAUTO_FFMPEG=packaged" >> "$GITHUB_ENV"

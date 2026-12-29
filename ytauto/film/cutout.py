@@ -162,6 +162,11 @@ class Rig:
         self.mouth = flip(*face["mouth"]) if "mouth" in face else None
         self.mouth_w, self.mouth_h = face.get("mouth_w", 10), face.get("mouth_h", 8)
         self.base, self.J = cfg["base"], J
+        # arms drawn spread out: the turn of each arm bone that brings it to hanging down (degrees from straight down, + = forward)
+        self.rest = {}
+        for s, want in (("n", (-7, -2, 0)), ("f", (8, 13, 10))) if cfg.get("rest_arms") else ():
+            chain = [J[f"{j}_{s}"] for j in ("shoulder", "elbow", "wrist", "hand")]
+            self.rest[s] = [math.degrees(math.atan2(q[0] - p[0], q[1] - p[1])) - v for p, q, v in zip(chain, chain[1:], want)]
         a = np.asarray(img)
         box = Image.fromarray(a[..., 3]).point(lambda v: 255 if v > 40 else 0).getbbox()
         self.ground, self.cx = float(box[3]), float((J["hip_n"][0] + J["hip_f"][0]) / 2)
@@ -256,6 +261,8 @@ class Rig:
             b1, b2, bw = BASE["a1" + s], BASE["a2" + s], BASE["w" + s]
             shoulder = _rot(p["lean"], J["pelvis"], pel, J["shoulder_" + s])
             up, lo, hd = -(a1 - b1), -((a1 + a2) - (b1 + b2)), -((a1 + a2 + wr) - (b1 + b2 + bw))
+            r1, r2, r3 = self.rest.get(s, (0, 0, 0))
+            up, lo, hd = up + r1, lo + r2, hd + r3
             elbow = _rot(up, J["shoulder_" + s], shoulder, J["elbow_" + s])
             wrist = _rot(lo, J["elbow_" + s], elbow, J["wrist_" + s])
             T["up_" + s], T["lo_" + s], T["hand_" + s] = (up, J["shoulder_" + s], shoulder), (lo, J["elbow_" + s], elbow), \

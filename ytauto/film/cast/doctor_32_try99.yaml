@@ -1,0 +1,40 @@
+# made by ytauto/film/autorig.py from a FLUX.1-schnell (Apache-2.0) picture
+base: panel_woman
+image: doctor_32_try99.png
+arm_images: {n: doctor_32_try99_arm_n.png, f: doctor_32_try99_arm_f.png}
+mirror: false
+rest_arms: true
+joints:
+  head: [209, 14]
+  neck: [186, 243]
+  pelvis: [208, 684]
+  shoulder_n: [144, 313]
+  elbow_n: [121, 505]
+  wrist_n: [108, 637]
+  hand_n: [46, 734]
+  hip_n: [157, 728]
+  knee_n: [157, 915]
+  ankle_n: [158, 1102]
+  toe_n: [192, 1192]
+  shoulder_f: [257, 323]
+  elbow_f: [329, 484]
+  wrist_f: [341, 620]
+  hand_f: [373, 716]
+  hip_f: [260, 728]
+  knee_f: [232, 909]
+  ankle_f: [203, 1090]
+  toe_f: [270, 1169]
+head_scale: 1.15
+ink: 1.1
+width: {head: 103, torso: 111, thigh: 68, shin: 55, foot: 43}
+face:
+  eyes:
+  - [216, 139]
+  - [287, 145]
+  eye: [18, 19]
+  mouth: [251, 211]
+  mouth_w: 22
+  mouth_h: 23
+id: P
+voice: [f, -4, 11]
+about: woman doctor, 40, white coat; caring

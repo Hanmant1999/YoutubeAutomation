@@ -3,6 +3,7 @@
 Model names change often, so by default the client asks the API which models exist and
 picks the newest "flash" text model. Set GEMINI_MODEL to force one.
 """
+import base64
 import json
 import os
 import re
@@ -84,13 +85,28 @@ def _as_object(result, expect: str | None) -> dict:
     raise ValueError(f"expected a JSON object, got {type(result).__name__}")
 
 
-def generate_json(prompt: str, temperature: float = 0.9, max_tokens: int = 32768,
-                  video_url: str | None = None, expect: str | None = None, lite: bool = False) -> dict:
+def generate_json(*args, **kw) -> dict:
+    """ask_json(), and if every model is busy or out of quota: again every 10 minutes for GEMINI_PATIENCE_MIN minutes
+    (set in the film workflows, where nobody waits for the answer; without it a failure is raised at once)."""
+    end = time.time() + 60 * float(os.getenv("GEMINI_PATIENCE_MIN") or 0)
+    while True:
+        try:
+            return ask_json(*args, **kw)
+        except GeminiError as e:
+            if time.time() + 600 > end or "API key" in str(e) or "is not set" in str(e):
+                raise
+            print("  Gemini is busy; trying again in 10 minutes", flush=True)
+            time.sleep(600)
+
+
+def ask_json(prompt: str, temperature: float = 0.9, max_tokens: int = 32768,
+             video_url: str | None = None, expect: str | None = None, lite: bool = False, images: list[bytes] = ()) -> dict:
     """Send one prompt, get a parsed JSON object back. Tries other models on quota/overload errors.
 
     lite: try the flash-lite models first (simple jobs; spares the flash quota).
     expect: the key whose list the prompt asks for (e.g. "videos"); a bare list reply is put under it.
 
+    images: PNG or JPEG files to look at, in order, before the prompt.
     video_url: a public YouTube link for Gemini to watch along with the prompt. If Gemini can't read it
     (private video, unsupported model) this raises GeminiError at once, so the caller can retry without it.
     """
@@ -98,6 +114,7 @@ def generate_json(prompt: str, temperature: float = 0.9, max_tokens: int = 32768
     parts = [{"text": prompt}]
     if video_url:
         parts.insert(0, {"file_data": {"file_uri": video_url}})
+    parts = [{"inline_data": {"mime_type": "image/png" if b[:4] == b"\x89PNG" else "image/jpeg", "data": base64.b64encode(b).decode()}} for b in images] + parts
     body = {
         "contents": [{"role": "user", "parts": parts}],
         "generationConfig": {"temperature": temperature, "maxOutputTokens": max_tokens,

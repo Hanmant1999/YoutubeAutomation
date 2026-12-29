@@ -108,6 +108,15 @@ def main() -> None:
     fk = sub.add_parser("film-kit", help="after a film is rendered: thumbnails, titles, description, tags in one folder")
     fk.add_argument("script")
 
+    fc = sub.add_parser("film-cast", help="turn drawn pictures (<name>_<seed>.png) into film characters and places")
+    fc.add_argument("pictures")
+    fc.add_argument("--review", default="data/autorig", help="folder for the test sheets")
+
+    fx = sub.add_parser("film-check", help="look for faults in a finished film")
+    fx.add_argument("video")
+    fx.add_argument("--minutes", type=float, default=0, help="the length that was asked for")
+    fx.add_argument("--out", default="data/filmcheck")
+
     su = sub.add_parser("story-upload", help="upload/schedule the next parts of built stories (continues where it stopped)")
     su.add_argument("folders", nargs="+", help="e.g. data/stories/the-note-in-the-tiffin")
     su.add_argument("--max", default="5", help="max uploads this run, or 'all' (each ~1,600 of 10,000 daily units)")
@@ -232,6 +241,14 @@ def main() -> None:
         from pathlib import Path
         from ytauto.film.autostory import make_kit
         make_kit(Path(args.script))
+    elif args.cmd == "film-cast":
+        from pathlib import Path
+        from ytauto.film.autorig import run as rig_all
+        rig_all(Path(args.pictures), Path(args.review))
+    elif args.cmd == "film-check":
+        from pathlib import Path
+        from ytauto.film.check import check_film
+        check_film(Path(args.video), args.minutes, Path(args.out))
     elif args.cmd == "story-upload":
         from pathlib import Path
         from ytauto.story.publish import run_uploads

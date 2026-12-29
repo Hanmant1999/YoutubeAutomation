@@ -1,0 +1,30 @@
+# What the story writer knows about each drawn character and place (names as in pictures.yaml), and how a character sounds.
+# base = the vector puppet with the same body size; voice = m|f, pitch, rate.
+characters:
+  farmer:      {id: F,  base: man,          voice: [m, -8, 7],   about: "village farmer, 35, moustache, cream kurta; a poor, kind father or honest worker"}
+  girl:        {id: G,  base: girl,         voice: [f, 45, 17],  child: true, about: "village schoolgirl, 10, braids, yellow kurta; hopeful, small smile"}
+  boy:         {id: B,  base: boy,          voice: [f, 32, 17],  child: true, about: "village schoolboy, 10, light blue shirt, brown shorts; bright and curious"}
+  oldfather:   {id: O,  base: father_old,   voice: [m, -16, 0],  about: "old village father, 65, white hair and moustache, grey kurta; gentle, tired"}
+  mother:      {id: M,  base: woman,        voice: [f, -10, 7],  about: "village mother, 35, bun, bindi, green salwar kameez; gentle, tired"}
+  grandmother: {id: D,  base: grandma,      voice: [f, -28, 0],  about: "grandmother, 70, white hair, white clothes, brown shawl; wise and warm, can be a widow"}
+  teacher:     {id: T,  base: teacher,      voice: [m, -14, 6],  about: "village school teacher, 55, glasses, brown waistcoat; kind and firm"}
+  moneylender: {id: S,  base: moneylender,  voice: [m, -22, 12], about: "rich moneylender or landlord, 50, fat, curled moustache, gold chain; proud and greedy"}
+  officer:     {id: OF, base: officer,      voice: [f, 0, 11],   about: "woman government officer, 28, bun, glasses, navy blazer; confident. Can be a grown-up poor girl"}
+  youngman:    {id: Y,  base: young_man,    voice: [m, 6, 11],   about: "young man, 24, blue shirt, dark trousers; son, job seeker, or the grown-up boy"}
+  youngwoman:  {id: W,  base: young_woman,  voice: [f, 12, 13],  about: "young woman, 22, long braid, orange kurta; soft smile; daughter, sister or young wife"}
+  boss:        {id: X,  base: panel_man,    voice: [m, -10, 10], about: "company boss, 50, grey hair, black suit, red tie; serious"}
+  doctor:      {id: P,  base: panel_woman,  voice: [f, -4, 11],  about: "woman doctor, 40, white coat; caring"}
+  clerk:       {id: K,  base: clerk,        voice: [m, 12, 15],  about: "office clerk, 45, glasses, beige shirt; tired, bound by rules, sometimes comic"}
+  guard:       {id: U,  base: guard,        voice: [m, 2, 9],    about: "security guard, 40, moustache, blue uniform and cap; strict but human"}
+places:
+  home:     {about: "inside a poor village mud house: cot, water pot, brass pots", times: [day, morning, sunset, night]}
+  village:  {about: "village lane with mud houses, a well and a banyan tree", times: [day, morning, sunset, night]}
+  farm:     {about: "green farm fields with a small hut", times: [day, morning, sunset, night]}
+  dryfarm:  {about: "farm in a drought: cracked soil, withered crops, a bare tree", times: [day, sunset]}
+  school:   {about: "village classroom with a blackboard and benches", times: [day, morning]}
+  office:   {about: "government office: desk, files, ceiling fan", times: [day, morning]}
+  hospital: {about: "hospital corridor with chairs and a door", times: [day, morning, night]}
+  street:   {about: "city street with small shops and flats", times: [day, morning, sunset, night]}
+  bighouse: {about: "courtyard in front of a rich village mansion with pillars", times: [day, morning, sunset, night]}
+  river:    {about: "river bank with stone steps and a far temple", times: [day, morning, sunset]}
+  cityroom: {about: "small rented city room: bed, study table, lamp", times: [day, morning, night]}
