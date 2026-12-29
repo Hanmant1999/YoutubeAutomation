@@ -248,13 +248,27 @@ def _stamp(s: float) -> str:
     return f"{int(s) // 60:02d}:{int(s) % 60:02d}"
 
 
+def make_chapter(path: Path, i: int, workers: int = 3) -> Path:
+    """Render one chapter (for machines that share a film)."""
+    _, out, files, _ = write_chapters(path)
+    f = files[i]
+    make_film(f, workers, f.parent)
+    total = load_film(f, f.parent / "_work")["total"]
+    (f.parent / "done.json").write_text(json.dumps({"key": _key(f), "total": total}))
+    return f.parent / f"{f.parent.name}.mp4"
+
+
+def _key(f: Path) -> str:
+    return hashlib.sha1(f.read_text(encoding="utf-8").encode()).hexdigest()      # the same on Windows and Linux
+
+
 def make_long_film(path: Path, workers: int = 3) -> Path:
     t0 = time.time()
     title, out, files, names = write_chapters(path)
     parts, marks, at = [], [], 0.0
     for f, name in zip(files, names):
         mp4, done = f.parent / f"{f.parent.name}.mp4", f.parent / "done.json"
-        key = hashlib.sha1(f.read_bytes()).hexdigest()
+        key = _key(f)
         old = json.loads(done.read_text()) if done.exists() else {}
         if old.get("key") != key or not mp4.exists():
             make_film(f, workers, f.parent)

@@ -99,6 +99,14 @@ def main() -> None:
     fm = sub.add_parser("film", help="render a film script (stories/*.film.yaml, or a long story as *.film.txt) into one 16:9 cartoon")
     fm.add_argument("script")
     fm.add_argument("--workers", type=int, default=3, help="processes drawing at the same time")
+    fm.add_argument("--chapter", type=int, help="only this chapter of a *.film.txt (0 = the opening)")
+
+    fs = sub.add_parser("film-story", help="find a theme people watch now and write a new film script (stories/auto/)")
+    fs.add_argument("--minutes", type=float, default=40)
+    fs.add_argument("--theme", default="", help="optional wish, e.g. 'a grandmother and her grandson'")
+
+    fk = sub.add_parser("film-kit", help="after a film is rendered: thumbnails, titles, description, tags in one folder")
+    fk.add_argument("script")
 
     su = sub.add_parser("story-upload", help="upload/schedule the next parts of built stories (continues where it stopped)")
     su.add_argument("folders", nargs="+", help="e.g. data/stories/the-note-in-the-tiffin")
@@ -208,12 +216,22 @@ def main() -> None:
                         args.keywords, args.faces, args.style, args.licence)
     elif args.cmd == "film":
         from pathlib import Path
-        if args.script.endswith(".txt"):
+        if args.chapter is not None:
+            from ytauto.film.longfilm import make_chapter
+            make_chapter(Path(args.script), args.chapter, args.workers)
+        elif args.script.endswith(".txt"):
             from ytauto.film.longfilm import make_long_film
             make_long_film(Path(args.script), args.workers)
         else:
             from ytauto.film.film import make_film
             make_film(Path(args.script), args.workers)
+    elif args.cmd == "film-story":
+        from ytauto.film.autostory import make_story
+        make_story(args.minutes, args.theme)
+    elif args.cmd == "film-kit":
+        from pathlib import Path
+        from ytauto.film.autostory import make_kit
+        make_kit(Path(args.script))
     elif args.cmd == "story-upload":
         from pathlib import Path
         from ytauto.story.publish import run_uploads

@@ -34,3 +34,6 @@ face:
   mouth_w: 17
   mouth_h: 18
 load: true
+id: CL
+voice: [m, -12, 5]
+about: "the same old coolie as C, carrying heavy luggage on his head (only at the station; never in one scene with C)"

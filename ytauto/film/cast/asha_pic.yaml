@@ -41,3 +41,6 @@ face:
   mouth: [150, 210]
   mouth_w: 17
   mouth_h: 20
+id: A
+voice: [f, 8, 15]
+about: "young woman, 21, student; long black braid, simple kurta; always looks a little worried, so best for a daughter under pressure"

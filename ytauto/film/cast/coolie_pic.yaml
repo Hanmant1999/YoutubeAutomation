@@ -33,3 +33,6 @@ face:
   mouth: [160, 300]
   mouth_w: 17
   mouth_h: 18
+id: C
+voice: [m, -12, 5]
+about: "old railway coolie, about 60, red coolie shirt, grey moustache, thin and gentle; a poor working father"

@@ -1,0 +1,138 @@
+name: Weekly film
+
+# Every Saturday morning (or Actions > Weekly film > Run workflow): finds a theme people watch now, writes an original story,
+# renders the chapters on several machines at once and leaves one download: video, 3 thumbnails, titles, description, tags.
+# Nothing is uploaded to YouTube. The script is kept in stories/auto/ so the next films do not repeat it.
+on:
+  # schedule:                  # switched on when all picture characters are ready
+  #   - cron: "20 21 * * 5"       # 02:50 on Saturday in India
+  push:                         # a changed request file also starts a film
+    branches: [main]
+    paths: [stories/film-request.env]
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: "Length in minutes"
+        type: choice
+        options: ["40", "25", "12", "5"]
+        default: "40"
+      theme:
+        description: "Theme you want (empty = the best one found)"
+        required: false
+        default: ""
+      script:
+        description: "Or an existing script, e.g. stories/babuji-ka-jhooth.film.txt"
+        required: false
+        default: ""
+
+concurrency:
+  group: film-weekly
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  story:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    outputs:
+      script: ${{ steps.s.outputs.script }}
+      chapters: ${{ steps.s.outputs.chapters }}
+      sha: ${{ steps.s.outputs.sha }}
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+      PYTHONIOENCODING: utf-8
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/film-setup
+      - id: s
+        env:
+          MINUTES: ${{ inputs.minutes || '40' }}
+          THEME: ${{ inputs.theme }}
+          SCRIPT: ${{ inputs.script }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            get() { sed -n "s/^$1=//p" stories/film-request.env | tr -d '\r' | head -1; }
+            MINUTES=$(get minutes); THEME=$(get theme); SCRIPT=$(get script)
+          fi
+          if [ -n "$SCRIPT" ]; then
+            [ -f "$SCRIPT" ] || { echo "::error::$SCRIPT not found"; ls stories; exit 1; }
+          else
+            uv run --frozen ytauto film-story --minutes "$MINUTES" --theme "$THEME"
+            SCRIPT=$(ls -t stories/auto/*.film.txt | head -1)
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add stories/auto && git commit -qm "New film story [skip ci]"
+            for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
+          fi
+          n=$(grep -c '^===' "$SCRIPT")
+          echo "script=$SCRIPT" >> "$GITHUB_OUTPUT"
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "chapters=$(python3 -c "import json;print(json.dumps(list(range($n))))")" >> "$GITHUB_OUTPUT"
+
+  chapter:
+    needs: story
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      max-parallel: 8           # few enough for the free voice service, and leaves machines for the daily Shorts
+      matrix:
+        n: ${{ fromJSON(needs.story.outputs.chapters) }}
+    env:
+      PYTHONIOENCODING: utf-8
+      PYTHONUNBUFFERED: "1"
+      SCRIPT: ${{ needs.story.outputs.script }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.story.outputs.sha }}
+      - uses: ./.github/actions/film-setup
+      - run: uv run --frozen ytauto film "$SCRIPT" --chapter ${{ matrix.n }} --workers 4
+      - uses: actions/upload-artifact@v7
+        with:
+          name: chapter-${{ matrix.n }}
+          path: |
+            data/films/*/ch*/ch*.mp4
+            data/films/*/ch*/done.json
+          retention-days: 3
+          compression-level: 0
+
+  film:
+    needs: [story, chapter]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      PYTHONIOENCODING: utf-8
+      PYTHONUNBUFFERED: "1"
+      SCRIPT: ${{ needs.story.outputs.script }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.story.outputs.sha }}
+      - uses: ./.github/actions/film-setup
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: chapter-*
+          path: parts
+      - name: Join the chapters, make thumbnails and upload texts
+        run: |
+          name=$(basename "$SCRIPT"); name=${name%%.*}
+          mkdir -p "data/films/$name"
+          for f in $(find parts -name done.json); do cp -r "$(dirname "$f")" "data/films/$name/"; done
+          uv run --frozen ytauto film "$SCRIPT" --workers 4       # finished chapters are only joined
+          uv run --frozen ytauto film-kit "$SCRIPT"
+          rm -rf parts; ls -la "data/films/$name/kit"
+          { echo "## Your film is ready"; echo "Download **film-$name** under Artifacts below."; echo '```'; cat "data/films/$name/kit/upload.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          echo "KIT=data/films/$name/kit" >> "$GITHUB_ENV"; echo "NAME=$name" >> "$GITHUB_ENV"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: film-${{ env.NAME }}
+          path: ${{ env.KIT }}
+          retention-days: 30
+          compression-level: 0
