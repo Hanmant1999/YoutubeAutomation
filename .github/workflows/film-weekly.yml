@@ -109,6 +109,7 @@ jobs:
     timeout-minutes: 60
     permissions:
       contents: write           # only for the small preview on the film-previews branch
+      issues: write             # the message "your film is ready"
     env:
       PYTHONIOENCODING: utf-8
       PYTHONUNBUFFERED: "1"
@@ -151,3 +152,29 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if git fetch -q --depth 1 origin film-previews; then git worktree add -q -B film-previews pv FETCH_HEAD; else git worktree add -q --orphan -b film-previews pv; fi
           mkdir -p "pv/$NAME" && cp "$P"/* "pv/$NAME/" && cd pv && git add . && git commit -qm "Preview of $NAME [skip ci]" && git push -q origin film-previews
+      - name: Tell the owner that the film is ready (GitHub emails the person an issue is assigned to)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OWNER: ${{ github.repository_owner }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          { echo "@$OWNER your film is ready. You can upload it to YouTube now."; echo
+            echo "1. Open [this page]($RUN) (signed in to GitHub), scroll down to **Artifacts** and download **film-$NAME**. It stays there for 30 days."
+            echo "2. Unzip it: the video, 3 thumbnails and upload.txt are inside."
+            echo "3. Upload the video, choose one thumbnail, and copy the texts below."; echo
+            echo '```text'; cat "$KIT/upload.txt"; echo '```'; } > body.md
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "Film ready to upload: $NAME" --assignee "$OWNER" --body-file body.md
+
+  failed:
+    needs: [story, chapter, film]
+    if: ${{ failure() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          OWNER: ${{ github.repository_owner }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: gh issue create --repo "$GITHUB_REPOSITORY" --title "The film could not be finished" --assignee "$OWNER" --body "@$OWNER the film run stopped with an error. Details are on [this page]($RUN)."
