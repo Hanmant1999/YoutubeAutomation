@@ -1,0 +1,4 @@
+CHECK PASSED
+- length 5.8 minutes
+- loudness -14.2 LUFS
+- frame 20: empty scene
