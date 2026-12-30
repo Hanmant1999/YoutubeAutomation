@@ -17,7 +17,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
-from ytauto.assets.voice import Word, synthesize
+from ytauto.assets.voice import VoiceDown, Word, speaker, synthesize, whole
 from ytauto.config import DATA_DIR, load_niche
 from ytauto.media import ffmpeg_exe
 from ytauto.newsroom.facts import PERIOD_DAYS, series_for
@@ -526,9 +526,10 @@ def _short_text(say: str) -> str:
 
 def _tts(beats: list[Beat], extra_rate: int, cache: Path) -> None:
     cache.mkdir(parents=True, exist_ok=True)
+    voice = speaker(VOICE)
     rate = f"{BASE_RATE + extra_rate:+d}%"
     for b in beats:
-        key = hashlib.sha1(f"{b.say}|{VOICE}|{rate}".encode()).hexdigest()[:16]
+        key = hashlib.sha1(f"{b.say}|{voice}|{rate}".encode()).hexdigest()[:16]
         b.wav = cache / f"{key}.wav"
         meta = b.wav.with_suffix(".txt")
         if b.wav.exists() and meta.exists():
@@ -538,8 +539,10 @@ def _tts(beats: list[Beat], extra_rate: int, cache: Path) -> None:
             continue
         for attempt in range(3):
             try:
-                b.dur, b.words = synthesize(b.say, b.wav, voice=VOICE, rate=rate)
+                b.dur, b.words = synthesize(b.say, b.wav, voice=voice, rate=rate)
                 break
+            except VoiceDown:
+                raise
             except Exception as e:  # noqa: BLE001
                 if attempt == 2:
                     raise
@@ -641,16 +644,19 @@ def render_video(script: dict, fact_pack: dict, snapshot: dict, handle: str, out
     work.mkdir(parents=True, exist_ok=True)
     beats = [Beat(str(b.get("say", "")).strip(), b.get("visual") or {}, str(b.get("fx") or "none"))
              for b in script["beats"] if str(b.get("say", "")).strip()]
-    _tts(beats, 0, DATA_DIR / "cache" / "tts")
-    if beats[0].dur > 2.9:   # the hook must land in the first 3 seconds: say it faster
-        _tts(beats[:1], min(MAX_RATE + 5 - BASE_RATE, int(math.ceil((beats[0].dur / 2.9 - 1) * 110))),
-             DATA_DIR / "cache" / "tts")
-    total = _layout(beats)
-    if total > MAX_SECONDS and MAX_RATE > BASE_RATE:
-        extra = min(MAX_RATE - BASE_RATE, int(math.ceil((total / MAX_SECONDS - 1) * 110)))
-        print(f"  {total:.1f}s is long, re-voicing {extra:+d}% faster")
-        _tts(beats[1:], extra, DATA_DIR / "cache" / "tts")   # beat 1 already has its own speed
+    def speak() -> float:
+        _tts(beats, 0, DATA_DIR / "cache" / "tts")
+        if beats[0].dur > 2.9:   # the hook must land in the first 3 seconds: say it faster
+            _tts(beats[:1], min(MAX_RATE + 5 - BASE_RATE, int(math.ceil((beats[0].dur / 2.9 - 1) * 110))),
+                 DATA_DIR / "cache" / "tts")
         total = _layout(beats)
+        if total > MAX_SECONDS and MAX_RATE > BASE_RATE:
+            extra = min(MAX_RATE - BASE_RATE, int(math.ceil((total / MAX_SECONDS - 1) * 110)))
+            print(f"  {total:.1f}s is long, re-voicing {extra:+d}% faster")
+            _tts(beats[1:], extra, DATA_DIR / "cache" / "tts")   # beat 1 already has its own speed
+            total = _layout(beats)
+        return total
+    total = whole(speak)
 
     headlines = {int(k): v for k, v in fact_pack.get("headline_map", {}).items()}
     visuals = [make_visual(b, headlines, snapshot, fact_pack.get("charts", [])) for b in beats]

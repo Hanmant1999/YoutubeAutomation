@@ -3,7 +3,7 @@ import json
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from ytauto.assets.voice import DEFAULT_VOICE, synthesize
+from ytauto.assets.voice import DEFAULT_VOICE, speaker, synthesize, whole
 from ytauto.config import DATA_DIR, load_niche
 from ytauto.video.assemble import Segment, render
 
@@ -49,10 +49,14 @@ def build(plan: ShortPlan, voice: str = DEFAULT_VOICE) -> Path:
         plan.script.append(("question", question))
         plan.frames["question"] = plan.frames[plan.script[-2][0]]
     print("> Generating voiceover")
-    segments = []
-    for key, text in plan.script:
-        dur, words = synthesize(text, work / f"{key}.wav", voice=voice)
-        segments.append(Segment(plan.frames[key], work / f"{key}.wav", dur, words))
+
+    def speak() -> list[Segment]:
+        said, segs = speaker(voice), []
+        for key, text in plan.script:
+            dur, words = synthesize(text, work / f"{key}.wav", voice=said)
+            segs.append(Segment(plan.frames[key], work / f"{key}.wav", dur, words))
+        return segs
+    segments = whole(speak)
     print("> Assembling video")
     mp4 = render(segments, out_dir / "short.mp4")
     ch = channel()

@@ -19,7 +19,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageEnhance
 
-from ytauto.assets.voice import Word, synthesize
+from ytauto.assets.voice import VoiceDown, Word, speaker, synthesize, whole
 from ytauto.media import ffmpeg_exe
 from ytauto.runtime import caption_font
 from ytauto.story import actors, audio, lipsync
@@ -60,9 +60,10 @@ def _tts(beats: list[Beat], cast: dict, lang_code: str, extra_rate: int, cache: 
     cache.mkdir(parents=True, exist_ok=True)
     for b in beats:
         v = cast.get(b.speaker, cast["narrator"])
+        voice = speaker(v["voice"])
         rate = audio.fmt_rate(BASE_RATE.get(lang_code, 5) + v["rate"] + extra_rate)
         pitch = audio.fmt_pitch(v["pitch"])
-        key = hashlib.sha1(f"{b.text}|{v['voice']}|{rate}|{pitch}".encode()).hexdigest()[:16]
+        key = hashlib.sha1(f"{b.text}|{voice}|{rate}|{pitch}".encode()).hexdigest()[:16]
         b.wav = cache / f"{key}.wav"
         meta = b.wav.with_suffix(".txt")
         if b.wav.exists() and meta.exists():
@@ -72,8 +73,10 @@ def _tts(beats: list[Beat], cast: dict, lang_code: str, extra_rate: int, cache: 
             continue
         for attempt in range(3):
             try:
-                b.dur, b.words = synthesize(b.text, b.wav, voice=v["voice"], rate=rate, pitch=pitch)
+                b.dur, b.words = synthesize(b.text, b.wav, voice=voice, rate=rate, pitch=pitch)
                 break
+            except VoiceDown:
+                raise
             except Exception as e:  # noqa: BLE001  (edge-tts drops connections now and then)
                 if attempt == 2:
                     raise
@@ -308,13 +311,16 @@ def render_part(part: dict, sp: dict, n: int, of: int, language: str, cast: dict
         beats.append(Beat(len(part["scenes"]) - 1, "narrator", part["cta"], "neutral", "wide", cta=True))
 
     # voice, speeding up a little if the part runs long
-    _tts(beats, cast, lang["code"], 0, work.parent / "tts")
-    total = _layout_times(beats)
-    if total > MAX_SECONDS:
-        extra = min(20, int(math.ceil((total / MAX_SECONDS - 1) * 110)))  # faster than +20% is hard to follow
-        print(f"  part {n}: {total:.1f}s is long, re-voicing {extra:+d}% faster")
-        _tts(beats, cast, lang["code"], extra, work.parent / "tts")
+    def speak() -> float:
+        _tts(beats, cast, lang["code"], 0, work.parent / "tts")
         total = _layout_times(beats)
+        if total > MAX_SECONDS:
+            extra = min(20, int(math.ceil((total / MAX_SECONDS - 1) * 110)))  # faster than +20% is hard to follow
+            print(f"  part {n}: {total:.1f}s is long, re-voicing {extra:+d}% faster")
+            _tts(beats, cast, lang["code"], extra, work.parent / "tts")
+            total = _layout_times(beats)
+        return total
+    total = whole(speak)
 
     # audio track
     voice = np.zeros(int(total * audio.SR) + audio.SR, dtype=np.float32)

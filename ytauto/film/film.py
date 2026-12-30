@@ -43,7 +43,7 @@ def _speak(wav: Path, job: tuple) -> dict:
     if not (wav.exists() and meta.exists()):
         for attempt in range(6):
             try:
-                dur, words = synthesize(job[0], wav, voice=job[1], rate=job[2], pitch=job[3])
+                dur, words = synthesize(job[0], wav, voice=job[1], rate=job[2], pitch=job[3], patient=True)
                 break
             except Exception:  # noqa: BLE001 (edge-tts drops connections now and then)
                 if attempt == 5:
