@@ -41,8 +41,9 @@ def prompt(film: dict, sc: dict, art: dict) -> tuple[str, list[str]]:
     kinds = [film["cast"][i]["kind"] for i in art["ids"]]
     who = [f"The person from the {ORDER[n] + ' ' if len(kinds) > 1 else ''}reference image, with the same face, hair and clothes: {_about(k, 'characters')}."
            for n, k in enumerate(kinds)]
+    place = _about(sc["set"], "places").replace(" in daylight", "").replace(", blue sky", "")
     count = {0: "No people in the foreground.", 1: "Only this one person.", 2: "Only these two people."}[len(kinds)]
-    return f"{STYLE}{' '.join(who)} Scene: {art['what'].rstrip('.')}. {count} Place: {_about(sc['set'], 'places')}, {LIGHT.get(sc['time'], '')}.", kinds
+    return f"{STYLE}{' '.join(who)} Scene: {art['what'].rstrip('.')}. {count} Place, unless the scene names another one: {place}, {LIGHT.get(sc['time'], '')}.", kinds
 
 
 def key(film: dict, sc: dict, art: dict) -> str:
@@ -87,6 +88,7 @@ def draw(script: Path, part: int, parts: int, sd: str, models: str, hours: float
     out, end, n = folder(script), time.time() + hours * 3600, 0
     out.mkdir(parents=True, exist_ok=True)
     jobs = [j for j in wanted(script)[part::parts] if not (out / f"{j['key']}.jpg").exists()]
+    jobs.sort(key=lambda j: j["key"])                                # mixed: if time runs out, the gaps are spread over the film
     for j in jobs:
         t0 = time.time()
         if t0 > end:

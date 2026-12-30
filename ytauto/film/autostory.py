@@ -26,24 +26,31 @@ FALLBACK = ["a parent's hidden sacrifice", "a poor child who becomes an officer"
 SAY = [e for e in ("neutral", "happy", "sad", "cry", "angry", "worry", "shock", "fear", "tender") if e in EMO]
 
 RULES = """FORMAT. One item per line:
-@ <place> <time> <music> <sound> [rain] | ID x [emotion] [sit] ; ID x ...      a new scene; x = where a person stands: 300 left ... 1500 right
+@ <place> <time> <music> <sound> [rain] | ID x [emotion] ; ID x ...      a new scene; x = where a person stands: 300 left ... 1500 right
 N <text>                       the narrator speaks
-ID <emotion> [pose]: <text>    a person speaks. They must be in the scene.
-> ID to:<x> walk|run|slow      that person walks during the next line. > ID kneel cry   changes pose or emotion
-> ID x:1950 to:1200 walk       a cast member who is not in the scene yet enters (x:-300 from the left, x:1950 from the right)
+ID <emotion>: <text>           a person speaks. They must be in the scene.
+* ID, ID: <English>            A DRAWN PICTURE, full screen, of what the next line tells. Stands directly before a spoken or N line
+> ID x:1950 to:1200            a cast member who is not in the scene yet enters before the next line. > ID to:-400   leaves
 . 1.5                          silence in seconds, after a line that hurts
 {{hold=0.8}} or {{sfx=boom}} or {{sfx=boom hold=0.6}} may start a spoken line: a longer pause after it, a dramatic hit
 times: {times}. music: {music}. sound: {amb}, or - for none
-emotions: {emotions}. poses: sit kneel point offer plead heart bless salute cheer idle
+emotions: {emotions}
+HOW IT LOOKS. The people are still drawings: they stand and talk, the camera goes to the speaker. They cannot walk, sit, kneel, cry, give
+or hold anything. EVERY ACTION, OBJECT, MEMORY AND STRONG FEELING IS THEREFORE SHOWN BY A * PICTURE: {pics} pictures per chapter, spread evenly,
+at least one in every scene, always for the most dramatic lines. How to write one: 15 to 35 English words that say what is SEEN in one single
+moment: who does what, with which body position, face and object, and how near we are. Before the colon the IDs of the people in it: none, one
+or two, never more; call them "the old man", "the girl", never by name. No writing, no papers that must be read, no split picture, nothing cruel.
+What is said must fit what the picture shows.
 RULES. 2 to 4 people in a scene, at least 260 apart. 2 to 4 scenes per chapter, each chapter about {words} words of speech.
 A line is one or two short sentences, at most 28 words, in simple spoken Hindi (Devanagari, numbers written as words, commas
 where a speaker breathes). Never put stage directions or English inside spoken text. Show things through what people say and do;
 the narrator links scenes and never repeats the dialogue. Nobody answers a question that was not asked."""
 
 EXAMPLE = """@ station_pic storm lonely rain rain | CL 1500 sad ; A 420 sad
-> CL to:1000 slow
+* CL: the old man climbs steep railway stairs in the rain, bent under a heavy trunk on his head, teeth clenched, seen from below
 N हर क़दम पर, वो जैसे ख़ुद को समझा रहा था।
 CL sad: बस, बीस क़दम और। आशा की फ़ीस। बस बीस क़दम।
+* A: close view of the young woman dropping her bag, both hands before her mouth, eyes wide with shock
 {sfx=boom hold=1.0} N आशा का सामान, हाथ से छूट गया। वो आवाज़, वो लाखों में पहचान सकती थी।
 A cry: बाबूजी! छह साल से आप यही कर रहे हैं? सब झूठ था?
 . 1.8
@@ -179,6 +186,12 @@ def problems(title: str, ids: list[str], chapters: list[dict], work: Path) -> li
         except Exception as e:  # noqa: BLE001 (a malformed line)
             bad.append(f"chapter '{c['name']}': a line does not follow the format ({type(e).__name__}: {e})")
             continue
+        pics = [b["art"]["what"] for sc in parsed[0]["scenes"] for b in sc["beats"] if b.get("art")]
+        if len(pics) < (3 if c["name"] == "-" else PICS[0] - 2):
+            bad.append(f"chapter '{c['name']}' has only {len(pics)} pictures (* lines); {3 if c['name'] == '-' else PICS[0]} are needed, before the lines with action or strong feeling")
+        for x in pics:
+            if len(x.split()) < 8 or re.search(r"[\u0900-\u097F]", x):
+                bad.append(f"chapter '{c['name']}': describe this picture in 15-35 English words: {x[:60]}")
         for sc in parsed[0]["scenes"]:
             if sc["set"] not in spots:
                 bad.append(f"chapter '{c['name']}': place {sc['set']} does not exist; use one of {', '.join(spots)}")
@@ -205,12 +218,15 @@ def _clean(raw: list, plan: list[dict]) -> list[dict]:
     return out
 
 
+PICS = (8, 11)                             # drawn pictures per chapter (one takes a GitHub machine some minutes)
+
+
 def write(idea: dict, plan: dict, words: int, work: Path) -> list[dict]:
     from ytauto.film.sets import SETS
     from ytauto.film.sound import MOODS
     ids, title, done = [p["id"] for p in plan["people"]], idea["title"], []
     rules = RULES.format(times="day morning sunset night (storm only where the place allows it)", music=" ".join(MOODS), amb="birds crickets wind rain rain_inside room",
-                         emotions=" ".join(SAY), words=words)
+                         emotions=" ".join(SAY), words=words, pics=f"{PICS[0]} to {PICS[1]}")
     assert SETS
     story = json.dumps({"story": idea, **plan}, ensure_ascii=False)
     batch = 3

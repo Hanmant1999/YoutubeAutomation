@@ -112,6 +112,13 @@ def main() -> None:
     fc.add_argument("pictures")
     fc.add_argument("--review", default="data/autorig", help="folder for the test sheets")
 
+    fa = sub.add_parser("film-art", help="draw the action pictures of a film script (* lines): list | draw")
+    fa.add_argument("what", choices=["list", "draw"])
+    fa.add_argument("script")
+    fa.add_argument("--part", type=int, default=0)
+    fa.add_argument("--parts", type=int, default=1, help="how many machines share the pictures")
+    fa.add_argument("--sd", help="the stable-diffusion.cpp program")
+    fa.add_argument("--models", help="folder with klein.gguf, qwen.gguf, vae.safetensors")
     fx = sub.add_parser("film-check", help="look for faults in a finished film")
     fx.add_argument("video")
     fx.add_argument("--minutes", type=float, default=0, help="the length that was asked for")
@@ -245,6 +252,14 @@ def main() -> None:
         from pathlib import Path
         from ytauto.film.autorig import run as rig_all
         rig_all(Path(args.pictures), Path(args.review))
+    elif args.cmd == "film-art":
+        from pathlib import Path
+
+        from ytauto.film import art
+        if args.what == "list":
+            print(art.shares(Path(args.script), args.parts))
+        else:
+            print(f"{art.draw(Path(args.script), args.part, args.parts, args.sd, args.models)} pictures drawn")
     elif args.cmd == "film-check":
         from pathlib import Path
         from ytauto.film.check import check_film

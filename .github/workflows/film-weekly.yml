@@ -43,6 +43,7 @@ jobs:
       script: ${{ steps.s.outputs.script }}
       chapters: ${{ steps.s.outputs.chapters }}
       sha: ${{ steps.s.outputs.sha }}
+      art: ${{ steps.s.outputs.art }}
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
@@ -80,9 +81,53 @@ jobs:
           echo "minutes=$MINUTES" >> "$GITHUB_OUTPUT"
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           echo "chapters=$(python3 -c "import json;print(json.dumps(list(range($n))))")" >> "$GITHUB_OUTPUT"
+          echo "art=$(uv run --frozen ytauto film-art list "$SCRIPT" --parts 16 | tail -1)" >> "$GITHUB_OUTPUT"
+
+  art:                          # the pictures of what is being told (* lines), shared by up to 16 machines
+    needs: story
+    if: ${{ needs.story.outputs.art != '[]' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        part: ${{ fromJSON(needs.story.outputs.art) }}
+    env:
+      PYTHONIOENCODING: utf-8
+      PYTHONUNBUFFERED: "1"
+      SCRIPT: ${{ needs.story.outputs.script }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.story.outputs.sha }}
+      - uses: ./.github/actions/film-setup
+      - name: Get the picture program and model (FLUX.2 klein 4B, Apache-2.0)
+        run: |
+          mkdir -p "$RUNNER_TEMP/m" && cd "$RUNNER_TEMP/m"
+          get() { curl -fsSL --retry 5 --retry-delay 10 -o "$1" "$2"; }
+          get sd.zip https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1352-400a530/sd-master-400a530-bin-Linux-Ubuntu-24.04-x86_64.zip
+          unzip -q sd.zip -d sd && chmod -R +x sd; H=https://huggingface.co
+          get klein.gguf $H/unsloth/FLUX.2-klein-4B-GGUF/resolve/main/flux-2-klein-4b-Q4_0.gguf & a=$!
+          get qwen.gguf $H/unsloth/Qwen3-4B-GGUF/resolve/main/Qwen3-4B-Q4_0.gguf & b=$!
+          get vae.safetensors $H/black-forest-labs/FLUX.2-klein-4B/resolve/main/vae/diffusion_pytorch_model.safetensors & c=$!
+          wait $a; wait $b; wait $c; ls -la
+      - name: Draw
+        run: |
+          M="$RUNNER_TEMP/m"; SD=$(find "$M/sd" -type f \( -name sd-cli -o -name sd \) | head -1)
+          export LD_LIBRARY_PATH="$(dirname "$SD")"
+          uv run --frozen ytauto film-art draw "$SCRIPT" --part ${{ matrix.part }} --parts ${{ strategy.job-total }} --sd "$SD" --models "$M"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: art-${{ matrix.part }}
+          path: data/films/*/art/*.jpg
+          retention-days: 7
+          if-no-files-found: ignore
 
   chapter:
-    needs: story
+    needs: [story, art]
+    if: ${{ !cancelled() && needs.story.result == 'success' }}       # a missing picture is left out, it does not stop the film
     runs-on: ubuntu-24.04
     timeout-minutes: 300
     strategy:
@@ -99,6 +144,16 @@ jobs:
         with:
           ref: ${{ needs.story.outputs.sha }}
       - uses: ./.github/actions/film-setup
+      - uses: actions/download-artifact@v8
+        if: ${{ needs.story.outputs.art != '[]' }}
+        continue-on-error: true
+        with:
+          pattern: art-*
+          path: art
+      - run: |
+          name=$(basename "$SCRIPT"); mkdir -p "data/films/${name%%.*}/art"
+          find art -name '*.jpg' -exec cp {} "data/films/${name%%.*}/art/" \; 2>/dev/null || true
+          ls "data/films/${name%%.*}/art" | wc -l
       - run: uv run --frozen ytauto film "$SCRIPT" --chapter ${{ matrix.n }} --workers 4
       - uses: actions/upload-artifact@v7
         with:
@@ -111,6 +166,7 @@ jobs:
 
   film:
     needs: [story, chapter]
+    if: ${{ !cancelled() && needs.chapter.result == 'success' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     permissions:
@@ -180,7 +236,7 @@ jobs:
 
   failed:
     needs: [story, chapter, film]
-    if: ${{ failure() }}
+    if: ${{ !cancelled() && (needs.story.result == 'failure' || needs.chapter.result == 'failure' || needs.film.result == 'failure') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
