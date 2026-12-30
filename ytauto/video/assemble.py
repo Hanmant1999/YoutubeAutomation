@@ -71,10 +71,11 @@ def _write_captions(segments: list[Segment], out: Path, width: int, height: int,
                 chunks[-1].append(w)
             else:
                 chunks.append([w])
-        for chunk in chunks:
+        for k, chunk in enumerate(chunks):
+            until = chunks[k + 1][0].start if k + 1 < len(chunks) else seg.duration + PAUSE_S     # never two captions at once
             for i, w in enumerate(chunk):
                 start = w.start
-                end = chunk[i + 1].start if i + 1 < len(chunk) else min(w.end + 0.25, seg.duration + PAUSE_S)
+                end = chunk[i + 1].start if i + 1 < len(chunk) else min(w.end + 0.25, until)
                 text = " ".join(
                     ("{\\c&H15CCFA&}" + x.text.replace("{", "").replace("}", "") + "{\\c&HFFFFFF&}") if j == i
                     else x.text.replace("{", "").replace("}", "")

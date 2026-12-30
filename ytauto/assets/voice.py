@@ -17,7 +17,9 @@ from ytauto.media import ffmpeg_exe
 
 DEFAULT_VOICE = "hi-IN-MadhurNeural"
 SAMPLE_RATE = 44100
-PAUSES = (3, 8, 20, 40, 60)     # seconds between tries: the free service drops about one request in five on bad days
+# Seconds between tries. Measured on GitHub on 30 Dec 2026: the male Hindi voice answered only 7 of 36 requests (the female one all 36),
+# at random and on every machine, so many tries a few seconds apart get through where a few long waits do not.
+PAUSES = (3,) * 24 + (20,) * 5
 
 
 @dataclass
