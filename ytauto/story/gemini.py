@@ -4,7 +4,8 @@ Model names change often, so by default the client asks the API which models exi
 picks the newest "flash" text model. Set GEMINI_MODEL to force one.
 
 Keys: GEMINI_API_KEY, then GEMINI_API_KEY_1 and GEMINI_API_KEY_2. A usage limit (HTTP 429) moves on to the next key
-at once; any other temporary error is tried again with exponential backoff (8, 16, 32 seconds).
+at once; any other temporary error is tried again with exponential backoff (8, 16, 32 seconds). A model that hangs or stays
+overloaded is asked last for the next 20 minutes, so that the following requests do not wait for it again.
 """
 import base64
 import json
@@ -25,6 +26,8 @@ class GeminiError(RuntimeError):
 
 KEY_NAMES = ("GEMINI_API_KEY", "GEMINI_API_KEY_1", "GEMINI_API_KEY_2")
 TRIES, BACKOFF = 4, 8                                      # tries per model; seconds before the 2nd try, doubled each time
+_busy: dict[str, float] = {}                                # model: when it last hung or stayed overloaded
+BUSY_FOR = 20 * 60
 _rejected: set[str] = set()                                # keys Google refused in this run (invalid, blocked)
 
 
@@ -48,7 +51,7 @@ def _wait(attempt: int, base: float) -> None:
 
 
 def call(model: str, body: dict, errors: list[str], timeout: float = 300, tries: int = TRIES, base: float = BACKOFF,
-         skip_on_timeout: bool = False, video: bool = False) -> tuple[dict, str] | None:
+         video: bool = False) -> tuple[dict, str] | None:
     """One request to one model: (reply, key name), or None if it gave no answer (the reasons are added to `errors`).
 
     Usage limit: the next key, at once. Overload, server or network error: again after 8, 16, 32 seconds.
@@ -60,7 +63,8 @@ def call(model: str, body: dict, errors: list[str], timeout: float = 300, tries:
                 r = requests.post(f"{API}/models/{model}:generateContent", headers={"x-goog-api-key": key}, json=body, timeout=timeout)
             except requests.RequestException as e:
                 errors.append(f"{model}: {type(e).__name__}")
-                if skip_on_timeout and isinstance(e, requests.Timeout):
+                if isinstance(e, requests.Timeout):
+                    _busy[model] = time.time()
                     return None                            # this model hangs now: the next one answers sooner
                 break
             if r.status_code == 200:
@@ -88,12 +92,18 @@ def call(model: str, body: dict, errors: list[str], timeout: float = 300, tries:
             return None
         if attempt < tries - 1:
             _wait(attempt, base)
+    _busy[model] = time.time()
     return None
 
 
 def _version(name: str) -> tuple:
     nums = re.findall(r"\d+(?:\.\d+)?", name)
     return tuple(float(n) for n in nums[:1]) or (0.0,)
+
+
+def rested(models: list[str]) -> list[str]:
+    """The same models, those that were hanging or overloaded a short while ago at the end."""
+    return sorted(models, key=lambda m: time.time() - _busy.get(m, -BUSY_FOR) < BUSY_FOR)
 
 
 def candidate_models(lite: bool = False) -> list[str]:
@@ -200,9 +210,9 @@ def ask_json(prompt: str, temperature: float = 0.9, max_tokens: int = 32768,
                              "responseMimeType": "application/json"},
     }
     errors = []
-    for model in candidate_models(lite=lite):
+    for model in rested(candidate_models(lite=lite)):
         for attempt in range(3):                           # an answer that is no usable JSON is asked for again
-            got = call(model, body, errors, timeout=90 if images else 300, skip_on_timeout=bool(images), video=bool(video_url))
+            got = call(model, body, errors, timeout=90 if images else 300, video=bool(video_url))
             if not got:
                 break                                      # model not available: try the next one
             data, name = got

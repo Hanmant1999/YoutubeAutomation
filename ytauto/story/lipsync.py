@@ -23,7 +23,7 @@ from PIL import Image, ImageDraw, ImageFilter
 
 from ytauto.config import ROOT
 from ytauto.story import audio
-from ytauto.story.gemini import call, candidate_models, _extract_json
+from ytauto.story.gemini import call, candidate_models, rested, _extract_json
 
 OPEN = {"B", "C", "D", "E", "F", "G", "H"}
 # (width, height) of the opening as a fraction of the lips' width
@@ -52,8 +52,8 @@ def _ask_mouth(img: Image.Image) -> dict | None:
                                     {"text": MOUTH_PROMPT}]}],
             "generationConfig": {"responseMimeType": "application/json", "temperature": 0}}
     errors: list[str] = []
-    for model in candidate_models()[:3]:  # an optional extra: do not wait for every model
-        got = call(model, body, errors, timeout=25, tries=2, base=3, skip_on_timeout=True)
+    for model in rested(candidate_models())[:3]:  # an optional extra: do not wait for every model
+        got = call(model, body, errors, timeout=25, tries=2, base=3)
         if not got:
             continue
         try:
