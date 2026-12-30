@@ -210,6 +210,8 @@ def split(im: Image.Image, P: dict) -> tuple[dict, Image.Image, list[str]]:
         lab, n = nd.label(m)
         if n:
             m = lab == 1 + np.argmax(nd.sum(m, lab, range(1, n + 1)))
+        if P.get("round_tops"):                                          # a full round top: a pointed one comes off the shoulder
+            m |= (cutout._seg_dist(xx, yy, sh, sh + 0.35 * (el - sh)) < 0.5 * thick) & solid
         m = nd.binary_fill_holes(m) & solid
         for j in ("elbow", "wrist") if abs(el[0] - sh[0]) < 0.4 * abs(el[1] - sh[1]) else ():      # a hanging arm: to its middle
             y = int(P[f"{j}_{s}"][1])
@@ -258,6 +260,11 @@ def build(im: Image.Image, m: dict, kind: str, role: dict, out: Path = cutout.CA
     """Writes cast/<kind>.*; returns the reasons why it cannot be used (empty = try the test poses)."""
     P = joints(im, m)
     w, h = im.size
+    if role.get("shoulder_shift"):                                    # chosen by eye for a drawing whose shoulders were marked too near the neck
+        dx, dy = role["shoulder_shift"]
+        out_l = -1 if P["shoulder_left"][0] < P["shoulder_right"][0] else 1
+        P["shoulder_left"], P["shoulder_right"] = P["shoulder_left"] + [out_l * dx, dy], P["shoulder_right"] + [-out_l * dx, dy]
+        P["round_tops"] = True
     arms, body, wrong = split(im, P)
     if m.get("both_arms_fully_visible") is False:
         wrong.append("an arm is hidden")

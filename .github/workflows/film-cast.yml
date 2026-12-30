@@ -4,10 +4,7 @@ name: Film characters
 # the good characters and places to main. If all drawings of a character were rejected, new ones are ordered (at most twice).
 # The test sheets are kept on the film-previews branch, folder "characters".
 on:
-  workflow_dispatch:
-  workflow_run:
-    workflows: [Film pictures]
-    types: [completed]
+  workflow_dispatch:            # also started by the Film pictures workflow when new pictures are saved
   push:
     branches: [main]
     paths: [ytauto/film/autorig.py, ytauto/film/cast_roles.yaml]
@@ -57,7 +54,6 @@ jobs:
           mkdir -p pv/characters && cp "$RUNNER_TEMP"/review/*.jpg pv/characters/ 2>/dev/null || true
           cp log.txt pv/characters/log.txt; cd pv && git add . && git commit -qm "Character test sheets [skip ci]" && git push -q origin film-previews
       - name: Order new drawings for rejected characters
-        if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'   # a failed drawing run must not repeat for ever
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

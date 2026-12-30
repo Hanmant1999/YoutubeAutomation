@@ -4,7 +4,7 @@ characters:
   farmer:      {id: F,  base: man,          voice: [m, -8, 7],   about: "village farmer, 35, moustache, cream kurta; a poor, kind father or honest worker"}
   girl:        {id: G,  base: girl,         voice: [f, 45, 17],  child: true, about: "village schoolgirl, 10, braids, yellow kurta; hopeful, small smile"}
   boy:         {id: B,  base: boy,          voice: [f, 32, 17],  child: true, about: "village schoolboy, 10, light blue shirt, brown shorts; bright and curious"}
-  oldfather:   {id: O,  base: father_old,   voice: [m, -16, 0],  about: "old village father, 65, white hair and moustache, grey kurta; gentle, tired"}
+  oldfather:   {id: O,  base: father_old,   voice: [m, -16, 0],  about: "old village father, 65, white hair and moustache, grey kurta; gentle, tired", shoulder_shift: [24, 45]}
   mother:      {id: M,  base: woman,        voice: [f, -10, 7],  about: "village mother, 35, bun, bindi, green sari; gentle, tired"}
   grandmother: {id: D,  base: grandma,      voice: [f, -28, 0],  about: "grandmother, 70, white hair, white clothes, brown shawl; wise and warm, can be a widow"}
   teacher:     {id: T,  base: teacher,      voice: [m, -14, 6],  about: "village school teacher, 55, glasses, brown waistcoat; kind and firm"}
