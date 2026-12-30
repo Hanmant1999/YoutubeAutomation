@@ -89,14 +89,23 @@ def _as_object(result, expect: str | None) -> dict:
 
 def generate_json(*args, **kw) -> dict:
     """ask_json(), and if every model is busy or out of quota: again every 10 minutes for GEMINI_PATIENCE_MIN minutes
-    (set in the film workflows, where nobody waits for the answer; without it a failure is raised at once)."""
-    end = time.time() + 60 * float(os.getenv("GEMINI_PATIENCE_MIN") or 0)
+    (set in the film workflows, where nobody waits for the answer; without it a failure is raised at once).
+    After that the flash-lite models, which have their own quota, do the rest."""
+    start = time.time()
+    end = start + 60 * float(os.getenv("GEMINI_PATIENCE_MIN") or 0)
     while True:
         try:
             return ask_json(*args, **kw)
         except GeminiError as e:
-            if time.time() + 600 > end or "API key" in str(e) or "is not set" in str(e):
+            if "API key" in str(e) or "is not set" in str(e):
                 raise
+            if time.time() + 600 > end:
+                if not end - start or os.getenv("GEMINI_LITE_ONLY") or os.getenv("GEMINI_MODEL"):
+                    raise
+                print("  Gemini stayed busy; using the lighter models", flush=True)
+                os.environ["GEMINI_LITE_ONLY"] = "1"       # for the rest of this program: a plainer text beats no film
+                end = time.time() + 1800
+                continue
             print("  Gemini is busy; trying again in 10 minutes", flush=True)
             time.sleep(600)
 
