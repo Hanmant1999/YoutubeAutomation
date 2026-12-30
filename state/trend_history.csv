@@ -149,3 +149,18 @@ scanned_at,rank,story,subject,category,headlines,outlets,hindi,newest_hours,mome
 2026-12-30T07:03+05:30,13,BSE announces a 15% additional exposure margin on 22 Futures and Options stocks starting January 1.,BSE F&O Margin,market,4,3,0,11.9,fading,0,1,skip
 2026-12-30T07:03+05:30,14,Emami shares jump nearly 9% on heavy trading volumes to reach multi-week highs.,Emami,stock,3,3,0,15.2,fading,0,0,skip
 2026-12-30T07:03+05:30,15,Tata Trusts to meet following ultimatums and deadlines set by the Maharashtra Charity Commissioner to resolve trustee disputes.,Tata Trusts,stock,3,2,0,10.2,fading,0,0,skip
+2026-12-30T12:14+05:30,1,"Stock markets experience high volatility and a sharp correction as Sensex and Nifty erase early gains amid pressure from crude oil prices, FII selling, and weak global cues.",Sensex Nifty stock market crash,market,60,38,29,0.1,rising,0,0,skip
+2026-12-30T12:14+05:30,2,"Gold and silver prices witness significant fluctuations and corrective pressures across domestic and international markets, tracking global cues and US Fed meeting expectations.",gold and silver prices,gold_silver,46,22,20,0.1,rising,33,1,skip
+2026-12-30T12:14+05:30,3,"Sagar Defence Engineering makes a solid debut on the stock exchanges, listing at a premium over its IPO issue price.",Sagar Defence Engineering IPO listing,ipo,18,13,7,0.4,rising,0,0,cover_now
+2026-12-30T12:14+05:30,4,FarEye Technologies files its draft red herring prospectus (DRHP) with SEBI for an initial public offering involving an offer for sale (OFS) backed by key investors like Microsoft and DHL.,FarEye IPO,ipo,14,14,5,1.5,steady,0,0,watch
+2026-12-30T12:14+05:30,5,Supreet Chemicals makes a positive debut on the stock exchanges following a strong subscription response to its IPO.,Supreet Chemicals IPO listing,ipo,10,10,6,1.2,rising,0,0,watch
+2026-12-30T12:14+05:30,6,Dixon Technologies shares tank and hit the lower circuit after the company's display manufacturing joint venture with HKC is terminated.,Dixon Technologies stock,stock,9,7,5,0.5,rising,0,0,cover_now
+2026-12-30T12:14+05:30,7,"Cupid shares crash heavily and hit lower circuits following their debut in the F&O segment, registering massive single-day losses.",Cupid shares,stock,7,6,2,0.5,rising,1,0,lesson_angle
+2026-12-30T12:14+05:30,8,Krishna Buildspace shares list on the stock exchanges with a muted debut and touch lower circuits.,Krishna Buildspace IPO listing,ipo,6,6,3,1.4,rising,0,0,skip
+2026-12-30T12:14+05:30,9,,Oswal Cables IPO,ipo,7,7,3,3.0,steady,0,1,skip
+2026-12-30T12:14+05:30,10,,Jio Financial Services,stock,8,4,4,2.0,rising,0,0,watch
+2026-12-30T12:14+05:30,11,,Shriram Food Industry IPO,ipo,5,4,1,2.9,rising,0,1,skip
+2026-12-30T12:14+05:30,12,,Transline Technologies IPO,ipo,5,4,1,3.2,rising,0,0,skip
+2026-12-30T12:14+05:30,13,,RBI forex and oil refiners policy,rbi_macro,3,3,0,2.9,rising,2,0,skip
+2026-12-30T12:14+05:30,14,,IRCTC dividend,stock,3,2,2,0.3,rising,1,1,skip
+2026-12-30T12:14+05:30,15,,Sandisk shares,stock,2,2,0,0.5,rising,0,0,skip

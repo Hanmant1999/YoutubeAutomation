@@ -1,46 +1,46 @@
-# 24-hour trend brief (30 Dec 2026 07:03 IST, morning run, before the market opens)
+# 24-hour trend brief (30 Dec 2026 12:14 IST, morning run, before the market opens)
 
-727 headlines scanned from the last 24 hours, grouped into stories.
+765 headlines scanned from the last 24 hours, grouped into stories.
 
-**Mood:** Indian equity markets are heading into Wednesday's session under cautious sentiment as crude oil price pressures and currency weakness weigh on the benchmark indices. Meanwhile, retail interest remains sharply centered on IPO action and year-end portfolio positioning.
+**Mood:** Sensex and Nifty erased sharp morning gains under pressure from crude prices and persistent FII selling, keeping broader markets volatile ahead of the year-end. Retail investors are navigating wild swings in newly listed IPOs and sudden sharp drops in popular momentum stocks.
 
 | # | Story | Category | Headlines | Outlets | Hindi | Newest | Momentum | YT Shorts | Ours (7d) | Verdict |
 |---:|---|---|---:|---:|---:|---:|---|---:|---:|---|
-| 1 | Gold and silver prices experience mixed trends and fluctuations across Indian and global markets. | gold_silver | 45 | 22 | 17 | 0.7h | steady | 34 | 2 | cover_now |
-| 2 | Indian stock markets (Sensex and Nifty) decline amid pressures from rising crude oil prices, rupee depreciation, and global concerns. | market | 32 | 22 | 16 | 2.6h | steady | 0 | 0 | cover_now |
-| 3 | FarEye files draft papers with SEBI for an IPO, backed by major investors like Microsoft and DHL. | ipo | 18 | 18 | 4 | 4h | steady | 0 | 0 | cover_now |
-| 4 | Shriram Food Industry IPO gains strong momentum on Day 2 with high subscription rates from QIB and retail investors. | ipo | 6 | 6 | 2 | 4h | steady | 0 | 1 | skip |
-| 5 | Oswal Cables IPO sees moderate to strong retail demand on Day 2 of its bidding process. | ipo | 6 | 6 | 3 | 12.7h | fading | 0 | 1 | skip |
-| 6 | SEBI Chairman highlights that India's IPO market has raised over ₹1.6 lakh crore in the first eight months, showcasing strong corporate confidence. | ipo | 6 | 6 | 4 | 8.1h | fading | 0 | 1 | skip |
-| 7 | Cyient DLM shares witness a massive crash, plunging significantly over multiple trading sessions. | stock | 6 | 5 | 1 | 17.3h | fading | 0 | 1 | skip |
-| 8 | Assetz plans to launch a ₹1,200 crore IPO in Q2 2027, filing updated papers in January. | ipo | 4 | 4 | 1 | 13.3h | fading | 0 | 0 | watch |
-| 9 | Neptune Holidays IPO makes a flat market debut with marginal gains for investors. | ipo | 4 | 4 | 3 | 13.8h | fading | 0 | 0 | skip |
-| 10 | Ecofuel Systems India shares list at a discount and hit lower circuits on their SME debut. | ipo | 4 | 4 | 2 | 16.2h | fading | 0 | 0 | skip |
-| 11 | Transline Technologies IPO reaches Day 2 with steady subscription bids and investor interest. | ipo | 4 | 4 | 1 | 10.3h | fading | 3 | 0 | watch |
-| 12 | Rigetti Computing shares rally following the deployment of India's largest working quantum system. | stock | 3 | 2 | 2 | 3.2h | steady | 0 | 0 | watch |
-| 13 | BSE announces a 15% additional exposure margin on 22 Futures and Options stocks starting January 1. | market | 4 | 3 | 0 | 11.9h | fading | 0 | 1 | skip |
-| 14 | Emami shares jump nearly 9% on heavy trading volumes to reach multi-week highs. | stock | 3 | 3 | 0 | 15.2h | fading | 0 | 0 | skip |
-| 15 | Tata Trusts to meet following ultimatums and deadlines set by the Maharashtra Charity Commissioner to resolve trustee disputes. | stock | 3 | 2 | 0 | 10.2h | fading | 0 | 0 | skip |
+| 1 | Stock markets experience high volatility and a sharp correction as Sensex and Nifty erase early gains amid pressure from crude oil prices, FII selling, and weak global cues. | market | 60 | 38 | 29 | 0.1h | rising | 0 | 0 | skip |
+| 2 | Gold and silver prices witness significant fluctuations and corrective pressures across domestic and international markets, tracking global cues and US Fed meeting expectations. | gold_silver | 46 | 22 | 20 | 0.1h | rising | 33 | 1 | skip |
+| 3 | Sagar Defence Engineering makes a solid debut on the stock exchanges, listing at a premium over its IPO issue price. | ipo | 18 | 13 | 7 | 0.4h | rising | 0 | 0 | cover_now |
+| 4 | FarEye Technologies files its draft red herring prospectus (DRHP) with SEBI for an initial public offering involving an offer for sale (OFS) backed by key investors like Microsoft and DHL. | ipo | 14 | 14 | 5 | 1.5h | steady | 0 | 0 | watch |
+| 5 | Supreet Chemicals makes a positive debut on the stock exchanges following a strong subscription response to its IPO. | ipo | 10 | 10 | 6 | 1.2h | rising | 0 | 0 | watch |
+| 6 | Dixon Technologies shares tank and hit the lower circuit after the company's display manufacturing joint venture with HKC is terminated. | stock | 9 | 7 | 5 | 0.5h | rising | 0 | 0 | cover_now |
+| 7 | Cupid shares crash heavily and hit lower circuits following their debut in the F&O segment, registering massive single-day losses. | stock | 7 | 6 | 2 | 0.5h | rising | 1 | 0 | lesson_angle |
+| 8 | Krishna Buildspace shares list on the stock exchanges with a muted debut and touch lower circuits. | ipo | 6 | 6 | 3 | 1.4h | rising | 0 | 0 | skip |
+| 9 |  | ipo | 7 | 7 | 3 | 3h | steady | 0 | 1 | skip |
+| 10 |  | stock | 8 | 4 | 4 | 2h | rising | 0 | 0 | watch |
+| 11 |  | ipo | 5 | 4 | 1 | 2.9h | rising | 0 | 1 | skip |
+| 12 |  | ipo | 5 | 4 | 1 | 3.2h | rising | 0 | 0 | skip |
+| 13 |  | rbi_macro | 3 | 3 | 0 | 2.9h | rising | 2 | 0 | skip |
+| 14 |  | stock | 3 | 2 | 2 | 0.3h | rising | 1 | 1 | skip |
+| 15 |  | stock | 2 | 2 | 0 | 0.5h | rising | 0 | 0 | skip |
 
-**1. Gold and silver prices experience mixed trends and fluctuations across Indian and global markets.** (cover_now, breaking_news)
-- Why trending: Fluctuations in global markets driven by a firmer US dollar and anticipation around upcoming US Fed minutes.
-- Investor angle: Retail gold buyers and Sovereign Gold Bond/ETF holders tracking precious metal price trends before trading.
-- Short: Gold और Silver में जारी उतार-चढ़ाव: खरीदारी या SIP से पहले डॉलर और Fed मिनट्स का असर समझें।
+**3. Sagar Defence Engineering makes a solid debut on the stock exchanges, listing at a premium over its IPO issue price.** (cover_now, breaking_news)
+- Why trending: Shares debuted with a 7.1% premium but quickly reversed below the IPO issue price on listing day.
+- Investor angle: Allottees deciding whether to hold or exit, and retail investors tempted to buy on listing day.
+- Short: Sagar Defence 7% प्रीमियम पर खुलते ही issue price से नीचे क्यों फिसला, और listing day पर entry लेने से पहले 2 risk factors क्या जांचें.
 
-**2. Indian stock markets (Sensex and Nifty) decline amid pressures from rising crude oil prices, rupee depreciation, and global concerns.** (cover_now, breaking_news)
-- Why trending: Selling pressure across sectors driven by elevated crude oil prices and ongoing depreciation of the Indian rupee.
-- Investor angle: Nifty/Sensex index investors, mutual fund SIP holders, and intraday equity traders.
-- Short: बाज़ार खुलने से पहले Nifty पर दबाव: Crude और Rupee में उतार-चढ़ाव के बीच 3 ज़रूरी बातें।
+**6. Dixon Technologies shares tank and hit the lower circuit after the company's display manufacturing joint venture with HKC is terminated.** (cover_now, breaking_news)
+- Why trending: China-based partner HKC terminated their display manufacturing joint venture, triggering a 10% to 14% sell-off.
+- Investor angle: Retail shareholders in Dixon Technologies and EMS theme investors assessing long-term revenue impact.
+- Short: Dixon Technologies 14% क्यों टूटा: HKC के साथ Display JV रद्द होने का कंपनी के भविष्य के कारोबार पर क्या असर पड़ेगा.
 
-**3. FarEye files draft papers with SEBI for an IPO, backed by major investors like Microsoft and DHL.** (cover_now, lesson)
-- Why trending: Logistics SaaS firm FarEye filed draft red herring prospectus (DRHP) with SEBI for an IPO involving share sales by Microsoft and DHL.
-- Investor angle: Prospective tech IPO investors evaluating venture-backed enterprise software offerings.
-- Short: FarEye ने SEBI के पास DRHP फाइल किया: टेक IPOs में OFS और फाइनेंशियल्स जांचने का सही तरीका।
+**7. Cupid shares crash heavily and hit lower circuits following their debut in the F&O segment, registering massive single-day losses.** (lesson_angle, lesson)
+- Why trending: Stock crashed 20% to hit lower circuit on the very first day of being included in the F&O segment.
+- Investor angle: Retail investors who hold multibagger momentum stocks entering derivatives contracts.
+- Short: F&O में शामिल होते ही Cupid 20% lower circuit पर क्यों आया: किसी शेयर के F&O में आते ही retail investors को 2 बातें क्या समझनी चाहिए.
 
 **Plan for this run (best first):**
-1. Story 2 (Sensex & Nifty Market Drop), breaking_news: Urgent pre-market update addressing investor anxiety around index pressure and macro triggers before the 9:15 AM opening bell.
-2. Story 3 (FarEye IPO), lesson: Fresh DRHP filing backed by Microsoft allows us to educate first-time tech IPO applicants on DRHP evaluation.
-3. Story 1 (Gold & Silver Prices), breaking_news: High morning search interest around daily bullion rates explained with macro context rather than simple price reporting.
+1. Story 6 (Dixon Technologies stock), breaking_news: Major retail favorite stock crashed 10-14% today on a terminated joint venture; clear named-company angle.
+2. Story 7 (Cupid shares), lesson: Cupid's 20% crash on F&O debut gives an urgent, high-value lesson on how derivatives entry impacts volatile stocks.
+3. Story 3 (Sagar Defence Engineering IPO listing), breaking_news: Fresh listing-day story where a hyped defense stock slipped below issue price, warning retail against dip-buying blindly.
 
-**Unanswered question (lesson idea):** Retail investors are heavily searching whether the stock market is open or closed around year-end, missing simple clarity on exchange settlement holidays.
+**Unanswered question (lesson idea):** किसी multibagger शेयर के F&O में शामिल होते ही अचानक तेज बिकवाली या lower circuit क्यों लग जाता है?
 
