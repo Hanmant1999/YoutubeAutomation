@@ -1,0 +1,40 @@
+# made by ytauto/film/autorig.py from a FLUX.1-schnell (Apache-2.0) picture
+base: guard
+image: guard_ai.png
+arm_images: {n: guard_ai_arm_n.png, f: guard_ai_arm_f.png}
+mirror: false
+rest_arms: true
+joints:
+  head: [98, 13]
+  neck: [116, 277]
+  pelvis: [179, 620]
+  shoulder_n: [92, 314]
+  elbow_n: [82, 450]
+  wrist_n: [44, 639]
+  hand_n: [35, 702]
+  hip_n: [107, 663]
+  knee_n: [117, 830]
+  ankle_n: [127, 997]
+  toe_n: [57, 1147]
+  shoulder_f: [220, 277]
+  elbow_f: [388, 452]
+  wrist_f: [363, 597]
+  hand_f: [333, 685]
+  hip_f: [251, 663]
+  knee_f: [233, 831]
+  ankle_f: [216, 999]
+  toe_f: [217, 1177]
+head_scale: 1.0
+ink: 1.1
+width: {head: 119, torso: 108, thigh: 66, shin: 54, foot: 42}
+face:
+  eyes:
+  - [76, 158]
+  - [162, 148]
+  eye: [30, 24]
+  mouth: [120, 231]
+  mouth_w: 16
+  mouth_h: 17
+id: U
+voice: [m, 2, 9]
+about: security guard, 40, moustache, blue uniform and cap; strict but human

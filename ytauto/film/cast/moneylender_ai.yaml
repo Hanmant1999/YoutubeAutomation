@@ -1,0 +1,40 @@
+# made by ytauto/film/autorig.py from a FLUX.1-schnell (Apache-2.0) picture
+base: moneylender
+image: moneylender_ai.png
+arm_images: {n: moneylender_ai_arm_n.png, f: moneylender_ai_arm_f.png}
+mirror: false
+rest_arms: true
+joints:
+  head: [314, 8]
+  neck: [316, 428]
+  pelvis: [330, 721]
+  shoulder_n: [221, 493]
+  elbow_n: [153, 637]
+  wrist_n: [119, 670]
+  hand_n: [8, 717]
+  hip_n: [260, 764]
+  knee_n: [258, 930]
+  ankle_n: [256, 1097]
+  toe_n: [195, 1161]
+  shoulder_f: [416, 482]
+  elbow_f: [483, 628]
+  wrist_f: [505, 666]
+  hand_f: [643, 714]
+  hip_f: [401, 764]
+  knee_f: [397, 931]
+  ankle_f: [394, 1098]
+  toe_f: [450, 1161]
+head_scale: 1.0
+ink: 1.1
+width: {head: 189, torso: 156, thigh: 66, shin: 54, foot: 42}
+face:
+  eyes:
+  - [294, 252]
+  - [391, 245]
+  eye: [28, 31]
+  mouth: [367, 353]
+  mouth_w: 25
+  mouth_h: 26
+id: S
+voice: [m, -22, 12]
+about: rich moneylender or landlord, 50, fat, curled moustache, gold chain; proud and greedy

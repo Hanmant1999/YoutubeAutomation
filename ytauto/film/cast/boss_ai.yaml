@@ -1,0 +1,40 @@
+# made by ytauto/film/autorig.py from a FLUX.1-schnell (Apache-2.0) picture
+base: panel_man
+image: boss_ai.png
+arm_images: {n: boss_ai_arm_n.png, f: boss_ai_arm_f.png}
+mirror: true
+rest_arms: true
+joints:
+  head: [275, 8]
+  neck: [281, 481]
+  pelvis: [310, 737]
+  shoulder_n: [386, 523]
+  elbow_n: [431, 644]
+  wrist_n: [464, 675]
+  hand_n: [634, 696]
+  hip_n: [362, 780]
+  knee_n: [345, 946]
+  ankle_n: [329, 1112]
+  toe_n: [345, 1174]
+  shoulder_f: [201, 544]
+  elbow_f: [138, 657]
+  wrist_f: [106, 675]
+  hand_f: [6, 696]
+  hip_f: [259, 780]
+  knee_f: [247, 947]
+  ankle_f: [235, 1115]
+  toe_f: [153, 1140]
+head_scale: 1.0
+ink: 1.1
+width: {head: 213, torso: 149, thigh: 66, shin: 54, foot: 42}
+face:
+  eyes:
+  - [179, 262]
+  - [292, 262]
+  eye: [38, 32]
+  mouth: [242, 399]
+  mouth_w: 38
+  mouth_h: 40
+id: X
+voice: [m, -10, 10]
+about: company boss, 50, grey hair, black suit, red tie; serious

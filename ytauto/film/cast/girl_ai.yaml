@@ -1,0 +1,40 @@
+# made by ytauto/film/autorig.py from a FLUX.1-schnell (Apache-2.0) picture
+base: girl
+image: girl_ai.png
+arm_images: {n: girl_ai_arm_n.png, f: girl_ai_arm_f.png}
+mirror: true
+rest_arms: true
+joints:
+  head: [252, 5]
+  neck: [262, 432]
+  pelvis: [264, 670]
+  shoulder_n: [331, 470]
+  elbow_n: [378, 538]
+  wrist_n: [421, 627]
+  hand_n: [514, 658]
+  hip_n: [331, 711]
+  knee_n: [326, 869]
+  ankle_n: [322, 1027]
+  toe_n: [349, 1088]
+  shoulder_f: [173, 460]
+  elbow_f: [156, 553]
+  wrist_f: [93, 619]
+  hand_f: [17, 663]
+  hip_f: [196, 711]
+  knee_f: [205, 869]
+  ankle_f: [215, 1028]
+  toe_f: [186, 1081]
+head_scale: 1.0
+ink: 1.1
+width: {head: 192, torso: 127, thigh: 62, shin: 51, foot: 40}
+face:
+  eyes:
+  - [162, 288]
+  - [352, 290]
+  eye: [50, 55]
+  mouth: [260, 378]
+  mouth_w: 26
+  mouth_h: 27
+id: G
+voice: [f, 45, 17]
+about: village schoolgirl, 10, braids, yellow kurta; hopeful, small smile

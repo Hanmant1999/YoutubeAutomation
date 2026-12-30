@@ -1,0 +1,40 @@
+# made by ytauto/film/autorig.py from a FLUX.1-schnell (Apache-2.0) picture
+base: father_old
+image: oldfather_ai.png
+arm_images: {n: oldfather_ai_arm_n.png, f: oldfather_ai_arm_f.png}
+mirror: true
+rest_arms: true
+joints:
+  head: [161, 5]
+  neck: [190, 299]
+  pelvis: [211, 624]
+  shoulder_n: [229, 316]
+  elbow_n: [326, 521]
+  wrist_n: [334, 635]
+  hand_n: [403, 707]
+  hip_n: [297, 666]
+  knee_n: [273, 830]
+  ankle_n: [250, 994]
+  toe_n: [284, 1151]
+  shoulder_f: [158, 320]
+  elbow_f: [86, 524]
+  wrist_f: [73, 634]
+  hand_f: [6, 709]
+  hip_f: [125, 666]
+  knee_f: [151, 830]
+  ankle_f: [177, 994]
+  toe_f: [129, 1146]
+head_scale: 1.0
+ink: 1.1
+width: {head: 132, torso: 105, thigh: 64, shin: 53, foot: 41}
+face:
+  eyes:
+  - [142, 152]
+  - [221, 152]
+  eye: [25, 19]
+  mouth: [178, 232]
+  mouth_w: 18
+  mouth_h: 19
+id: O
+voice: [m, -16, 0]
+about: old village father, 65, white hair and moustache, grey kurta; gentle, tired

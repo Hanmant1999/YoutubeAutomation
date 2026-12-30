@@ -1,0 +1,40 @@
+# made by ytauto/film/autorig.py from a FLUX.1-schnell (Apache-2.0) picture
+base: woman
+image: mother_ai.png
+arm_images: {n: mother_ai_arm_n.png, f: mother_ai_arm_f.png}
+mirror: false
+rest_arms: true
+joints:
+  head: [196, 13]
+  neck: [197, 298]
+  pelvis: [214, 633]
+  shoulder_n: [146, 360]
+  elbow_n: [110, 525]
+  wrist_n: [84, 659]
+  hand_n: [28, 767]
+  hip_n: [148, 676]
+  knee_n: [160, 911]
+  ankle_n: [172, 1146]
+  toe_n: [214, 1198]
+  shoulder_f: [258, 360]
+  elbow_f: [290, 525]
+  wrist_f: [318, 659]
+  hand_f: [400, 751]
+  hip_f: [279, 676]
+  knee_f: [264, 911]
+  ankle_f: [250, 1146]
+  toe_f: [346, 1186]
+head_scale: 1.0
+ink: 1.1
+width: {head: 128, torso: 109, thigh: 66, shin: 54, foot: 42}
+face:
+  eyes:
+  - [202, 173]
+  - [297, 170]
+  eye: [24, 32]
+  mouth: [249, 258]
+  mouth_w: 17
+  mouth_h: 18
+id: M
+voice: [f, -10, 7]
+about: village mother, 35, bun, bindi, green sari; gentle, tired

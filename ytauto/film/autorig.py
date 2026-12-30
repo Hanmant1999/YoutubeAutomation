@@ -49,13 +49,13 @@ def cut_out(src: Path) -> Image.Image:
     from scipy import ndimage as nd
     rgb = np.asarray(im).astype(int)
     white = (rgb.min(2) > 243) & (np.ptp(rgb, axis=2) < 8)
-    paper = images._border_connected(white | (a < 60))                 # white around the figure
+    paper = images._border_connected((white & (a < 200)) | (a < 60))   # white around the figure; white clothes are solid for rembg
     lab, n = nd.label(white & ~paper)                                 # and closed white gaps between arm and waist
     for i, sl in enumerate(nd.find_objects(lab), 1):
         spot = lab[sl] == i
         cy, cx = (sl[0].start + sl[0].stop) / 2 / len(a), (sl[1].start + sl[1].stop) / 2
         fig = np.nonzero((a[sl[0]] > 60).any(0))[0]                  # pure white near the side of the chest: a gap, not a shirt
-        gap = 0.2 < cy < 0.62 and rgb[sl][spot].min() >= 244 and np.median(rgb[sl][spot]) >= 253 and len(fig) \
+        gap = 0.36 < cy < 0.62 and rgb[sl][spot].min() >= 244 and np.median(rgb[sl][spot]) >= 253 and len(fig) \
             and abs(cx - (fig[0] + fig[-1]) / 2) > 0.18 * (fig[-1] - fig[0]) and spot.sum() < 0.01 * a.size
         if spot.sum() > 150 and (np.median(a[sl][spot]) < 128 or gap):
             paper[sl] |= spot

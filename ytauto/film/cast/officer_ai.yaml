@@ -5,36 +5,36 @@ arm_images: {n: officer_ai_arm_n.png, f: officer_ai_arm_f.png}
 mirror: false
 rest_arms: true
 joints:
-  head: [148, 5]
-  neck: [185, 286]
-  pelvis: [198, 639]
-  shoulder_n: [176, 322]
-  elbow_n: [115, 414]
-  wrist_n: [98, 523]
-  hand_n: [81, 576]
-  hip_n: [142, 682]
-  knee_n: [158, 889]
-  ankle_n: [174, 1096]
-  toe_n: [151, 1139]
-  shoulder_f: [177, 314]
-  elbow_f: [312, 454]
-  wrist_f: [416, 544]
-  hand_f: [512, 556]
-  hip_f: [253, 682]
-  knee_f: [240, 888]
-  ankle_f: [227, 1094]
-  toe_f: [238, 1143]
+  head: [298, 1]
+  neck: [298, 255]
+  pelvis: [294, 500]
+  shoulder_n: [211, 300]
+  elbow_n: [218, 388]
+  wrist_n: [111, 472]
+  hand_n: [35, 495]
+  hip_n: [241, 540]
+  knee_n: [250, 777]
+  ankle_n: [259, 1014]
+  toe_n: [228, 1090]
+  shoulder_f: [384, 297]
+  elbow_f: [400, 388]
+  wrist_f: [484, 471]
+  hand_f: [561, 495]
+  hip_f: [347, 540]
+  knee_f: [341, 777]
+  ankle_f: [336, 1014]
+  toe_f: [367, 1090]
 head_scale: 1.0
 ink: 1.1
-width: {head: 126, torso: 107, thigh: 66, shin: 54, foot: 42}
+width: {head: 114, torso: 138, thigh: 61, shin: 50, foot: 39}
 face:
   eyes:
-  - [140, 189]
-  - [228, 177]
-  eye: [27, 24]
-  mouth: [193, 242]
-  mouth_w: 25
-  mouth_h: 26
+  - [268, 179]
+  - [324, 182]
+  eye: [21, 25]
+  mouth: [298, 225]
+  mouth_w: 21
+  mouth_h: 22
 id: OF
 voice: [f, 0, 11]
 about: woman government officer, 28, bun, glasses, navy blazer; confident. Can be a grown-up poor girl

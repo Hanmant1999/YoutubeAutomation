@@ -13,7 +13,7 @@
   }
  },
  "girl": {
-  "ready": false,
+  "ready": true,
   "tried": {
    "31": {
     "score": 0,
@@ -39,7 +39,7 @@
   }
  },
  "oldfather": {
-  "ready": false,
+  "ready": true,
   "tried": {
    "31": {
     "score": 0,
@@ -52,7 +52,7 @@
   }
  },
  "mother": {
-  "ready": false,
+  "ready": true,
   "tried": {
    "31": {
     "score": 4.0,
@@ -91,7 +91,7 @@
   }
  },
  "moneylender": {
-  "ready": false,
+  "ready": true,
   "tried": {
    "31": {
     "score": 4.0,
@@ -143,7 +143,7 @@
   }
  },
  "boss": {
-  "ready": false,
+  "ready": true,
   "tried": {
    "31": {
     "score": 0,
@@ -182,7 +182,7 @@
   }
  },
  "guard": {
-  "ready": false,
+  "ready": true,
   "tried": {
    "31": {
     "score": 3.0,
