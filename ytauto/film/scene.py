@@ -27,6 +27,7 @@ def current(sc: dict, t: float) -> int:
 
 def actor_state(sc: dict, name: str, kind: str, t: float) -> dict:
     """Where an actor is and what they do at scene time t, from the script's events."""
+    still = bool(CAST[kind].get("picture"))               # drawn characters do not walk or bend: they change place between two shots
     s = {"x": 960.0, "pose": "idle", "prev": "idle", "pt": -9.0, "emo": "neutral", "face": 1, "pface": 1, "ft": -9.0,
          "hold": None, "move": None}
 
@@ -40,13 +41,15 @@ def actor_state(sc: dict, name: str, kind: str, t: float) -> dict:
             break
         if "x" in ch:
             s["x"], s["move"] = float(ch["x"]), None
-        if "pose" in ch and ch["pose"] != s["pose"]:
+        if "pose" in ch and not still and ch["pose"] != s["pose"]:
             s["prev"], s["pose"], s["pt"] = s["pose"], ch["pose"], at
         s["emo"] = ch.get("emo", s["emo"])
         if "hold" in ch:
             s["hold"] = None if ch["hold"] in (None, "none") else ch["hold"]
         want = ch.get("face")
-        if "to" in ch:
+        if "to" in ch and still:
+            s["x"], s["move"], want = float(ch["to"]), None, ch.get("face")
+        elif "to" in ch:
             x0, x1, gait = x_at(at), float(ch["to"]), ch.get("gait", "walk")
             s["x"] = x1
             s["move"] = dict(x0=x0, x1=x1, t0=at, t1=at + abs(x1 - x0) / SPEED[gait], gait="run" if gait == "run" else "walk",
@@ -68,7 +71,7 @@ def actor_state(sc: dict, name: str, kind: str, t: float) -> dict:
         walked = m and m["t1"] > s["pt"]
         since = t - (m["t1"] if walked else s["pt"])
         s["p"] = lerp_pose(pose("idle" if walked else s["prev"], t), pose(s["pose"], t), ease(since / 0.45))
-    f = s["pface"] + (s["face"] - s["pface"]) * ease((t - s["ft"]) / 0.28)   # turning: the figure narrows and opens again
+    f = s["face"] if still else s["pface"] + (s["face"] - s["pface"]) * ease((t - s["ft"]) / 0.28)   # turning: the figure narrows and opens again
     s["flip"] = math.copysign(max(abs(f), 0.12), f or 1)
     return s
 
@@ -96,7 +99,7 @@ def shot(sc: dict, film: dict, b: dict, t: float) -> tuple:
         xs = [s["cx"] for s in st]
         z = min(max(1920 / (max(xs) - min(xs) + 760), 1.0), 1.75)
         return (min(xs) + max(xs)) / 2, min(hy) - 125 + 540 / z, z
-    z = b.get("zoom", 2.35 if kind == "close" else 1.5)
+    z = b.get("zoom", 2.35 if kind == "close" else 1.75 if CAST[film["cast"][who[0]]["kind"]].get("picture") else 1.5)
     return st[0]["cx"] + (36 if kind == "close" else 90) * st[0]["face"], min(hy[0] + (62 if kind == "close" else 165), 1110 - 540 / z), z
 
 
@@ -261,7 +264,49 @@ def draw_insert(cv, b: dict, t: float) -> None:
     cv.drawImage(vignette(170), 0, 0)
 
 
+ART_FADE = 0.45
+
+
+@lru_cache(maxsize=4)
+def _picture(file: str) -> skia.Image:
+    return skia.Image.open(file)
+
+
+def draw_art(cv, file: str, k: float, n: int) -> None:
+    """A drawn picture of what is being told, filling the screen; the camera drifts slowly over it (k = 0..1 of its time)."""
+    im = _picture(file)
+    z = max(W / im.width(), H / im.height()) * (1.04 + 0.09 * (k if n % 2 else 1 - k))
+    dx = (im.width() * z - W) / 2 * (0.8 if n % 3 else -0.8) * (2 * k - 1)
+    cv.save()
+    cv.translate(W / 2 + dx, H / 2)
+    cv.scale(z, z)
+    cv.drawImage(im, -im.width() / 2, -im.height() / 2, skia.SamplingOptions(skia.CubicResampler.Mitchell()))
+    cv.restore()
+    cv.drawImage(vignette(90), 0, 0)
+
+
+def art_level(sc: dict, t: float) -> tuple[dict | None, float]:
+    """(the line whose picture is on screen, how visible it is). A speaker is seen first, then what they talk about."""
+    i = current(sc, t)
+    b = sc["beats"][i]
+    if b.get("art_file") and t >= b["art_at"]:
+        return b, min((t - b["art_at"]) / ART_FADE, 1.0)
+    if i and sc["beats"][i - 1].get("art_file") and t - b["t0"] < ART_FADE:
+        return sc["beats"][i - 1], 1 - (t - b["t0"]) / ART_FADE
+    return None, 0.0
+
+
 def draw_scene(cv, film: dict, sc: dict, t: float) -> None:
+    b, a = art_level(sc, t)
+    if a < 1:
+        draw_stage(cv, film, sc, t)
+    if b:
+        cv.saveLayerAlpha(None, int(255 * ease(a)))
+        draw_art(cv, b["art_file"], min((t - b["art_at"]) / max(b["t1"] - b["art_at"] + ART_FADE, 0.1), 1.0), b["art_n"])
+        cv.restore()
+
+
+def draw_stage(cv, film: dict, sc: dict, t: float) -> None:
     b = sc["beats"][current(sc, t)]
     if b.get("insert") is not None:
         return draw_insert(cv, b, t)
@@ -282,7 +327,7 @@ def draw_scene(cv, film: dict, sc: dict, t: float) -> None:
             s = actor_state(sc, a, kind, t)
             key = (kind, name, time)
             if key not in _puppets:
-                _puppets[key] = (cutout.PicturePuppet if CAST[kind].get("picture") else Puppet)(kind, sets.light(name, time))
+                _puppets[key] = (cutout.StillPuppet if CAST[kind].get("picture") else Puppet)(kind, sets.light(name, time))
             f, p, mouth = int((t - b["t0"]) * FPS), dict(s["p"]), 0.0
             if b.get("who") == a and 0 <= f < len(b.get("mouth", [])):
                 mouth = b["mouth"][f]
@@ -294,11 +339,13 @@ def draw_scene(cv, film: dict, sc: dict, t: float) -> None:
                     p["hn"] = lerp_hand(p["hn"], SHAPES["soft"], k)
             shake = 2.2 * math.sin(t * 46) if a in b.get("tremble", []) else 0
             w = 92 * CAST[kind]["size"]
+            focus = b["cam"].partition(":")[2].split(",") if b["cam"][:3] in ("mid", "clo") else []
+            more = {"dim": bool(focus) and a not in focus} if CAST[kind].get("picture") else {}      # the others step back into shade
             cv.save()
             world(1)
             cv.drawOval(skia.Rect.MakeXYWH(s["cx"] - w, sets.GROUND - 13, 2 * w, 28), sets.fill((20, 12, 24), 70))
             _puppets[key].draw(cv, s["cx"] + shake, sets.GROUND, SCALE, s["flip"], p, s["emo"], mouth, t, s["hold"],
-                               nod=3.2 * mouth * math.sin(t * 5))
+                               nod=3.2 * mouth * math.sin(t * 5), **more)
             cv.restore()
 
     def lamp(strength):                               # flickering lamp light

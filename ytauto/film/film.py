@@ -79,7 +79,8 @@ def load_film(path: Path, work: Path) -> dict:
     with ThreadPoolExecutor(2) as pool:
         voiced = dict(zip(jobs, pool.map(lambda kv: _speak(Path(kv[0]), kv[1]), jobs.items())))
 
-    start = 0.0
+    from ytauto.film import art
+    start, n_art = 0.0, 0
     for sc in film["scenes"]:
         sc["start"], at = start, sc.get("lead", LEAD)
         sc["actors"] = sc.get("actors") or {}
@@ -94,6 +95,10 @@ def load_film(path: Path, work: Path) -> dict:
                 ev[a].append((at + ch.get("after", 0), ch))
             at += b.get("dur", 0) + b.get("pause", 0) + b.get("hold", 0) + (GAP if b.get("wav") else 0)
             b["t1"] = at
+            if b.get("art") and (file := art.find(path, film, sc, b["art"])):
+                n_art += 1
+                b["art_file"], b["art_n"] = str(file), n_art
+                b["art_at"] = b["t0"] + (0.0 if b["who"] not in sc["actors"] else min(1.8, 0.35 * b["dur"]))
         sc["events"] = {a: sorted(e, key=lambda x: x[0]) for a, e in ev.items()}
         sc["dur"] = at + sc.get("tail", TAIL)
         start += sc["dur"]

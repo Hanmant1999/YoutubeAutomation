@@ -365,6 +365,12 @@ class PicturePuppet:
                 for j in range(2):
                     q = (t * 0.75 + j * 0.5 + i * 0.2) % 1
                     cv.drawCircle(ex, ey + eh + q * run, eh * (0.42 - 0.1 * q), self._paint((176, 220, 252, int(240 * (1 - q * 0.5)))))
+        self._load(cv)
+        self.lips(cv, mouth)
+        cv.restore()
+
+    def _load(self, cv):
+        R = self.rig
         if R.load:                                                       # a porter's luggage: cloth ring, trunk and bag
             cv.save()
             cv.translate(*map(float, R.J["head"]))
@@ -377,13 +383,58 @@ class PicturePuppet:
                 cv.drawRRect(box, edge)
             cv.drawLine(-46, -24, 46, -24, self._paint(OUT, width=INK))
             cv.restore()
+
+    def lips(self, cv, mouth):
+        R = self.rig
         if R.mouth is not None and mouth > 0.05:
             mx, my = R.mouth
             mw, mh = R.mouth_w * (0.75 + 0.35 * mouth), 1.5 + R.mouth_h * mouth
             cv.drawOval(skia.Rect.MakeXYWH(mx - mw, my - 1, 2 * mw, mh), self._paint((74, 28, 34)))
             if mouth > 0.35:
                 cv.drawOval(skia.Rect.MakeXYWH(mx - mw * 0.5, my + mh * 0.45, mw, mh * 0.5), self._paint((176, 82, 86)))
-        cv.restore()
 
 
 register()
+
+
+def whole(kind: str) -> Image.Image:
+    """The character as they were drawn: body and arms put together again, not posed; looks right (transparent background)."""
+    cfg = yaml.safe_load((CAST_DIR / f"{kind}.yaml").read_text(encoding="utf-8"))
+    im = Image.open(CAST_DIR / cfg["image"]).convert("RGBA")
+    for part in cfg.get("arm_images", {}).values():
+        im.alpha_composite(Image.open(CAST_DIR / part).convert("RGBA"))
+    return ImageOps.mirror(im) if cfg.get("mirror") else im
+
+
+class StillPuppet:
+    """The drawing itself: no bending arms, legs or eyelids. It only breathes, sways a little while speaking, and moves its lips."""
+
+    def __init__(self, kind: str, tint=(1, 1, 1)):
+        self.kind, self.rig = kind, rig(kind)
+        self.size = CAST[kind]["size"]
+        pm = _outlined(_crisp(whole(kind)), 1.1 / self.rig.u * UP).astype(np.float32)
+        pm[..., :3] *= pm[..., 3:] / 255
+        self.image = skia.Image.fromarray(np.ascontiguousarray(pm.astype(np.uint8)), colorType=skia.kRGBA_8888_ColorType,
+                                          alphaType=skia.kPremul_AlphaType).convert(skia.kN32_ColorType, skia.kPremul_AlphaType)
+        self.faces = PicturePuppet(kind, tint)                     # for the lips
+        r, g, b = tint
+        self.paint, self.dim = (skia.Paint(AntiAlias=True, ColorFilter=skia.ColorFilters.Matrix(
+            [r * k, 0, 0, 0, 0, 0, g * k, 0, 0, 0, 0, 0, b * k, 0, 0, 0, 0, 0, 1, 0])) for k in (1.0, 0.62))
+        self.phase = sum(map(ord, kind)) % 7
+
+    def draw(self, cv, x, y, scale, face, p, emo="neutral", mouth=0.0, t=0.0, hold=None, look=0.0, nod=0.0, seat=None, dim=False):
+        R = self.rig
+        k = scale * self.size * R.u
+        cv.save()
+        cv.translate(x, y)
+        cv.rotate(0.35 * math.sin(t * 0.9 + self.phase) + 0.10 * nod)
+        cv.scale(k * face, k * (1 + 0.004 * math.sin(t * 2.1 + self.phase)))
+        cv.translate(-R.cx, -R.ground)
+        cv.save()
+        cv.scale(1 / UP, 1 / UP)
+        cv.drawImage(self.image, 0, 0, LINEAR, self.dim if dim else self.paint)
+        cv.restore()
+        self.faces._load(cv)
+        if not dim:
+            self.faces.lips(cv, mouth)
+        cv.restore()

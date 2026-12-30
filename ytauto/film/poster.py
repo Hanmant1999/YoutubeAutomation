@@ -22,7 +22,7 @@ def _bgr(c) -> str:
 
 def draw(out: Path, place: str, time: str, people: list[tuple[str, str]], text: str, look: int = 0) -> Path:
     """people: (kind, emotion), left to right: one or two, shown from the waist up."""
-    from ytauto.film.cutout import PicturePuppet
+    from ytauto.film.cutout import StillPuppet
     from ytauto.film.puppet import Puppet
     s = skia.Surface(W, H)
     cv = s.getCanvas()
@@ -36,7 +36,7 @@ def draw(out: Path, place: str, time: str, people: list[tuple[str, str]], text: 
     cv.restore()
     spots = [(430, 1), (1490, -1)] if len(people) > 1 else [(1420 if look == 1 else 520, -1 if look == 1 else 1)]
     for (kind, emo), (x, face) in zip(people, spots):
-        P = (PicturePuppet if CAST[kind].get("picture") else Puppet)(kind, (1, 1, 1))
+        P = (StillPuppet if CAST[kind].get("picture") else Puppet)(kind, (1, 1, 1))
         z = SCALE * 3.1
         cv.save()
         P.draw(cv, x, 70 + 208 * z * CAST[kind]["size"], z, face, pose("idle", 1.0), emo if emo in EMO else "sad", 0.0, 1.0, None)

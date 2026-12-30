@@ -4,6 +4,7 @@
   === Chapter title          starts a chapter (a title card is added; "=== -" has none)
   @ set time music amb [fx,fx] [trans] | ID x [pose] [emo] [back] [hold:item] ; ID x ...
   N text                     narrator;   ID [emo] [pose] : text   a character speaks
+  * ID, ID: English text    a drawn picture of what the next line tells, shown full screen while it is spoken
   > ID [to:x] [x:x] [walk|run|slow] [pose] [emo] [hold:item] ; ID ...    happens with the next line and stays
   . seconds                  silence (on a listener's face)
   {cam=close:A sfx=boom flash shake hold=1 insert official title=..}  may start any line
@@ -76,11 +77,19 @@ class Director:
             sc["actors"][p[0]], self.at[p[0]], self.base[p[0]] = d, d["x"], d["pose"]
         for a, d in sc["actors"].items():
             d["face"] = self.facing(a)
-        self.sc, self.do, self.shown, self.temp = sc, {}, None, None
+        self.sc, self.do, self.shown, self.temp, self.art = sc, {}, None, None, None
         return sc
 
     def seen(self) -> list[str]:
         return [a for a, x in self.at.items() if 40 <= x <= 1880]
+
+    def free(self, a: str, x: int, gap: int = 330) -> int:
+        """The place nearest to x with room for one more person."""
+        if not 0 <= x <= 1900:                                       # leaving the scene
+            return x
+        others = [v for b, v in self.at.items() if b != a and 0 <= v <= 1900]
+        good = [v for v in range(260, 1661, 10) if all(abs(v - o) >= gap for o in others)]
+        return min(good, key=lambda v: abs(v - x)) if good else x
 
     def facing(self, a: str) -> int:
         others = [x for b, x in self.at.items() if b != a and -100 <= x <= 2000]
@@ -99,6 +108,8 @@ class Director:
                 self.at[p[0]], self.base[p[0]] = away, "idle"
             if "pose" in d:
                 self.base[p[0]] = d["pose"]
+            if "to" in d and CAST[self.cast[p[0]]["kind"]].get("picture"):        # drawn characters stand still: never on top of each other
+                d["to"] = self.free(p[0], d["to"])
             if "to" in d or "x" in d:
                 self.at[p[0]] = d.get("to", d.get("x"))
             self.do[p[0]] = {**self.do.get(p[0], {}), **d}
@@ -117,6 +128,10 @@ class Director:
         self.n += 1
         if who in self.at:
             other = self.pair(who)
+            if CAST[self.cast[who]["kind"]].get("picture"):          # drawn characters: the camera goes to whoever speaks
+                tight = emo in ("cry", "shock", "fear", "angry") or self.shown == f"mid:{who}"
+                self.shown = f"close:{who}" if tight and self.shown != f"close:{who}" else f"mid:{who}"
+                return self.shown
             if emo in ("cry", "shock", "fear") or self.shown == f"two:{who}" or not other:
                 self.shown = f"close:{who}" if self.shown != f"close:{who}" else f"mid:{who}"
                 return self.shown
@@ -170,6 +185,11 @@ class Director:
             b["pause"], b["hold"] = float(o["pause"]), 0
         if who in self.at:
             self.last = who
+        if text and self.art:
+            b["art"], self.art = self.art, None
+        before = self.sc["beats"][-1] if self.sc["beats"] else None
+        if before and b["cam"].startswith("mid") and before["cam"] != b["cam"] and "insert" not in before:      # glide to the next speaker
+            b["move"], b["move_s"] = True, 0.7
         self.sc["beats"].append(b)
 
 
@@ -196,7 +216,13 @@ def parse(path: Path) -> tuple[str, dict, list[dict]]:
         if m := re.match(r"\{(.*?)\}\s*", line):
             o = {k: v or True for k, _, v in (w.partition("=") for w in m[1].split())}
             line = line[m.end():]
-        if line[0] == "@":
+        if line[0] == "*":
+            ids, sep, what = line[1:].partition(":")
+            ids = [i.strip() for i in ids.split(",") if i.strip()]
+            if not sep or not what.strip() or not chapters[-1]["scenes"] or any(i not in cast for i in ids):
+                raise SystemExit(f"{where}: a picture line is '* ID, ID: what is seen', inside a scene, with IDs of the cast")
+            director.art = {"ids": ids[:2], "what": what.strip()}
+        elif line[0] == "@":
             chapters[-1]["scenes"].append(director.scene(line[1:].strip(), where))
         elif line[0] == ">":
             director.move(line[1:].strip(), where)
