@@ -53,6 +53,8 @@ def candidate_models(key: str, lite: bool = False) -> list[str]:
     fallback = ["gemini-flash-latest", "gemini-2.5-flash"]
     lites = [m for m in models if "flash-lite" in m and not any(s in m for s in _SKIP if s != "lite")]
     lites.sort(key=lambda m: (("preview" in m or "exp" in m), [-v for v in _version(m)], "latest" in m, len(m)))
+    if os.getenv("GEMINI_LITE_ONLY"):                      # leaves the flash quota (20 requests a day per model) to the daily Shorts
+        return lites[:3] or ["gemini-flash-lite-latest"]
     out: list[str] = []
     for m in (lites[:3] if lite else []) + flash[:4] + fallback + pro[:2]:
         if m not in out:
@@ -125,9 +127,11 @@ def ask_json(prompt: str, temperature: float = 0.9, max_tokens: int = 32768,
         for attempt in range(3):
             try:
                 r = requests.post(f"{API}/models/{model}:generateContent", params={"key": key},
-                                  json=body, timeout=300)
+                                  json=body, timeout=90 if images else 300)
             except requests.RequestException as e:
-                errors.append(f"{model}: {e}")
+                errors.append(f"{model}: {type(e).__name__}")
+                if images and isinstance(e, requests.Timeout):
+                    break                                  # this model hangs now: the next one answers sooner
                 time.sleep(5 * (attempt + 1))
                 continue
             if r.status_code == 429 and "PerDay" in r.text:

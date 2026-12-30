@@ -22,13 +22,14 @@ permissions:
 jobs:
   cast:
     runs-on: ubuntu-24.04
-    timeout-minutes: 330
+    timeout-minutes: 300
     permissions:
       contents: write
       actions: write            # to order new drawings
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-      GEMINI_PATIENCE_MIN: "240"
+      GEMINI_LITE_ONLY: "1"        # the flash models are for the daily Shorts
+      GEMINI_PATIENCE_MIN: "25"
       PYTHONIOENCODING: utf-8
       PYTHONUNBUFFERED: "1"
     steps:
@@ -39,7 +40,8 @@ jobs:
       - run: uv sync --frozen --extra story
       - run: |
           git fetch -q --depth 1 origin pictures && git worktree add -q pics FETCH_HEAD
-          uv run --frozen --extra story ytauto film-cast pics --review "$RUNNER_TEMP/review" | tee log.txt
+          timeout 14400 uv run --frozen --extra story ytauto film-cast pics --review "$RUNNER_TEMP/review" | tee log.txt || echo "stopped early: what is finished is saved" | tee -a log.txt
+          rm -f ytauto/film/cast/*_try*
           { echo '```'; cat log.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

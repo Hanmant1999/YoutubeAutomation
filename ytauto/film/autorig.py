@@ -6,6 +6,7 @@ cast/<name>_ai.yaml. Rejected ones are noted in cast_state.json, so film_picture
 """
 import io
 import json
+import os
 import shutil
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -15,7 +16,7 @@ import yaml
 from PIL import Image, ImageDraw, ImageFilter
 
 from ytauto.film import cutout
-from ytauto.story.gemini import generate_json
+from ytauto.story.gemini import GeminiError, generate_json
 
 HERE = Path(__file__).parent
 STATE, ROLES = HERE / "cast_state.json", HERE / "cast_roles.yaml"
@@ -333,55 +334,63 @@ def _names(cfg: dict) -> list[str]:
     return list(cfg.get("characters") or {})
 
 
+def _character(name: str, st: dict, pics: Path, review: Path, first_seed: int, role: dict, refs: list[bytes]) -> None:
+    """Tries every new drawing of one character and keeps the best one if it is good enough."""
+    tries = []
+    for f in sorted(pics.glob(f"{name}_*.png")):
+        seed = f.stem.rsplit("_", 1)[1]
+        if seed in st["tried"] or f.stem.rsplit("_", 1)[0] != name or int(seed) < first_seed:
+            continue
+        kind = f"{name}_try{seed}"
+        try:
+            im = cut_out(f)
+            wrong = build(im, mark(im), kind, role)
+            if not wrong:
+                sh = sheet(kind, im)
+                sh.save(review / f"{f.stem}.jpg", quality=85)
+                tries.append((seed, kind, sh))
+        except (KeyError, ValueError, TypeError, IndexError) as e:           # an answer with missing or senseless points
+            wrong = [f"marking failed: {type(e).__name__} {e}"]
+        if wrong:
+            st["tried"][seed] = {"score": 0, "problems": "; ".join(wrong)}
+            print(f"  {f.stem}: {'; '.join(wrong)}", flush=True)
+    if not tries:
+        return
+    names = [k for _, k, _ in tries]
+    votes = [generate_json(JUDGE.format(names=", ".join(names)), temperature=0.2, lite=True, images=[*refs, *(_png(t[2]) for t in tries)], expect="puppets")["puppets"]
+             for _ in range(2)]
+    votes = [v[-len(tries):] for v in votes if len(v) >= len(tries)]
+    scores = {}
+    for k, (seed, kind, _) in enumerate(tries):
+        v = [x[k] for x in votes]
+        scores[seed] = float(np.mean([float(x.get("score") or 0) for x in v])) if v else 0.0
+        st["tried"][seed] = {"score": scores[seed], "problems": " / ".join(str(x.get("problems", "")) for x in v)[:300]}
+        print(f"  {name}_{seed}: {scores[seed]}  {st['tried'][seed]['problems']}", flush=True)
+    seed, kind, _ = max(tries, key=lambda t: scores[t[0]])
+    if scores[seed] >= PASS:
+        st["ready"] = True
+        for part in ("", "_arm_n", "_arm_f"):
+            shutil.copy2(cutout.CAST_DIR / f"{kind}{part}.png", cutout.CAST_DIR / f"{name}_ai{part}.png")
+        y = (cutout.CAST_DIR / f"{kind}.yaml").read_text(encoding="utf-8").replace(kind, f"{name}_ai")
+        (cutout.CAST_DIR / f"{name}_ai.yaml").write_text(y, encoding="utf-8", newline="\n")
+
+
 def run(pics: Path, review: Path) -> int:
     """Rig every picture that has not been tried; returns how many characters are ready."""
     pictures = yaml.safe_load((HERE / "pictures.yaml").read_text(encoding="utf-8"))
     roles = yaml.safe_load(ROLES.read_text(encoding="utf-8"))
     state = json.loads(STATE.read_text(encoding="utf-8")) if STATE.exists() else {}
     review.mkdir(parents=True, exist_ok=True)
-    found: dict[str, list] = {}
+    refs = [(HERE / "cast_ref" / f).read_bytes() for f in ("good.jpg", "bad.jpg")]
     for name in _names(pictures):
         st = state.setdefault(name, {"ready": False, "tried": {}})
-        if st["ready"]:
-            continue
-        for f in sorted(pics.glob(f"{name}_*.png")):
-            seed = f.stem.rsplit("_", 1)[1]
-            if seed in st["tried"] or f.stem.rsplit("_", 1)[0] != name or int(seed) < min(pictures["poses"]):
-                continue
-            kind = f"{name}_try{seed}"
+        if not st["ready"]:
             try:
-                im = cut_out(f)
-                m = mark(im)
-                wrong = build(im, m, kind, roles["characters"][name])
-                if not wrong:
-                    sh = sheet(kind, im)
-                    sh.save(review / f"{f.stem}.jpg", quality=85)
-                    found.setdefault(name, []).append((seed, kind, sh))
-            except (KeyError, ValueError, TypeError, IndexError) as e:       # an answer with missing or senseless points
-                wrong = [f"marking failed: {type(e).__name__} {e}"]
-            if wrong:
-                st["tried"][seed] = {"score": 0, "problems": "; ".join(wrong)}
-                print(f"  {f.stem}: {'; '.join(wrong)}", flush=True)
-    todo = [(n, *t) for n, ts in found.items() for t in ts]
-    refs = [(HERE / "cast_ref" / f).read_bytes() for f in ("good.jpg", "bad.jpg")]
-    for i in range(0, len(todo), 3):
-        part = todo[i:i + 3]
-        names = [k for _, _, k, _ in part]
-        votes = [generate_json(JUDGE.format(names=", ".join(names)), temperature=0.2, images=[*refs, *(_png(s) for *_, s in part)], expect="puppets")["puppets"][-len(part):]
-                 for _ in range(2)]
-        for k, (name, seed, kind, _) in enumerate(part):
-            v = [x[k] for x in votes if len(x) == len(part)]
-            score = float(np.mean([float(x.get("score") or 0) for x in v])) if v else 0.0
-            state[name]["tried"][seed] = {"score": score, "problems": " / ".join(str(x.get("problems", "")) for x in v)[:300]}
-            print(f"  {name}_{seed}: {score}  {state[name]['tried'][seed]['problems']}", flush=True)
-    for name, tries in found.items():
-        seed, kind, _ = max(tries, key=lambda t: state[name]["tried"].get(t[0], {}).get("score", 0))
-        if state[name]["tried"].get(seed, {}).get("score", 0) >= PASS:
-            state[name]["ready"] = True
-            for part in ("", "_arm_n", "_arm_f"):
-                shutil.copy2(cutout.CAST_DIR / f"{kind}{part}.png", cutout.CAST_DIR / f"{name}_ai{part}.png")
-            y = (cutout.CAST_DIR / f"{kind}.yaml").read_text(encoding="utf-8").replace(kind, f"{name}_ai")
-            (cutout.CAST_DIR / f"{name}_ai.yaml").write_text(y, encoding="utf-8", newline="\n")
+                _character(name, st, pics, review, min(pictures["poses"]), roles["characters"][name], refs)
+            except GeminiError as e:                                # what is finished is kept; the next run goes on here
+                print(f"  {name}: Gemini did not answer, left for the next run ({str(e)[-120:]})", flush=True)
+                os.environ["GEMINI_PATIENCE_MIN"] = "0"             # it was waited for once: the rest get one try each
+        STATE.write_text(json.dumps(state, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
     for f in cutout.CAST_DIR.glob("*_try*"):
         f.unlink()
     for name, role in roles["places"].items():                      # places need no rig

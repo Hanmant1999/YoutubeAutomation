@@ -5,7 +5,7 @@ name: Weekly film
 # Nothing is uploaded to YouTube. The script is kept in stories/auto/ so the next films do not repeat it.
 on:
   schedule:
-    - cron: "20 1 * * 3"        # 06:50 on Wednesday in India
+    - cron: "20 8 * * 3"        # 13:50 on Wednesday in India: just after Gemini's daily limit starts anew, far from both Shorts runs
   push:                         # a changed request file also starts a film
     branches: [main]
     paths: [stories/film-request.env]
