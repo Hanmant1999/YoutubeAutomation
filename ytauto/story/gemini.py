@@ -2,10 +2,14 @@
 
 Model names change often, so by default the client asks the API which models exist and
 picks the newest "flash" text model. Set GEMINI_MODEL to force one.
+
+Keys: GEMINI_API_KEY, then GEMINI_API_KEY_1 and GEMINI_API_KEY_2. A usage limit (HTTP 429) moves on to the next key
+at once; any other temporary error is tried again with exponential backoff (8, 16, 32 seconds).
 """
 import base64
 import json
 import os
+import random
 import re
 import time
 
@@ -19,11 +23,72 @@ class GeminiError(RuntimeError):
     pass
 
 
-def api_key() -> str:
-    key = os.getenv("GEMINI_API_KEY", "").strip()
-    if not key:
+KEY_NAMES = ("GEMINI_API_KEY", "GEMINI_API_KEY_1", "GEMINI_API_KEY_2")
+TRIES, BACKOFF = 4, 8                                      # tries per model; seconds before the 2nd try, doubled each time
+_rejected: set[str] = set()                                # keys Google refused in this run (invalid, blocked)
+
+
+def api_keys() -> list[tuple[str, str]]:
+    """(name, key) of every usable key, in the order they are used."""
+    found: dict[str, str] = {}
+    for name in KEY_NAMES:
+        key = os.getenv(name, "").strip()
+        if key:
+            found.setdefault(key, name)
+    if not found:
         raise GeminiError("GEMINI_API_KEY is not set (GitHub: repo secret; laptop: add it to .env)")
-    return key
+    keys = [(name, key) for key, name in found.items() if key not in _rejected]
+    if not keys:
+        raise GeminiError(f"Gemini rejected every API key ({', '.join(found.values())})")
+    return keys
+
+
+def _wait(attempt: int, base: float) -> None:
+    time.sleep(base * 2 ** attempt * random.uniform(1, 1.25))
+
+
+def call(model: str, body: dict, errors: list[str], timeout: float = 300, tries: int = TRIES, base: float = BACKOFF,
+         skip_on_timeout: bool = False, video: bool = False) -> tuple[dict, str] | None:
+    """One request to one model: (reply, key name), or None if it gave no answer (the reasons are added to `errors`).
+
+    Usage limit: the next key, at once. Overload, server or network error: again after 8, 16, 32 seconds.
+    """
+    live = api_keys()
+    for attempt in range(tries):
+        for name, key in list(live):
+            try:                                           # the key goes in a header: URLs show up in error messages
+                r = requests.post(f"{API}/models/{model}:generateContent", headers={"x-goog-api-key": key}, json=body, timeout=timeout)
+            except requests.RequestException as e:
+                errors.append(f"{model}: {type(e).__name__}")
+                if skip_on_timeout and isinstance(e, requests.Timeout):
+                    return None                            # this model hangs now: the next one answers sooner
+                break
+            if r.status_code == 200:
+                return r.json(), name
+            if r.status_code == 429:
+                day = "PerDay" in r.text
+                errors.append(f"{model}: {name} {'daily' if day else 'per-minute'} usage limit reached")
+                print(f"  {errors[-1]}", flush=True)
+                if day:
+                    live.remove((name, key))               # waiting does not help today
+                continue
+            if r.status_code >= 500:
+                errors.append(f"{model}: HTTP {r.status_code}")
+                break
+            if r.status_code == 401 or (r.status_code in (400, 403) and "API key" in r.text):
+                print(f"  ! Gemini rejected {name} (HTTP {r.status_code}); it is not used any more in this run", flush=True)
+                errors.append(f"{name}: rejected by Gemini")
+                _rejected.add(key)
+            elif video and r.status_code in (400, 403):
+                raise GeminiError(f"Gemini could not watch the video: HTTP {r.status_code} {r.text[:200]}")
+            else:                                          # e.g. a model this key's project may not use
+                errors.append(f"{model}: {name} HTTP {r.status_code} {r.text[:200]}")
+            live.remove((name, key))
+        if not live:
+            return None
+        if attempt < tries - 1:
+            _wait(attempt, base)
+    return None
 
 
 def _version(name: str) -> tuple:
@@ -31,20 +96,22 @@ def _version(name: str) -> tuple:
     return tuple(float(n) for n in nums[:1]) or (0.0,)
 
 
-def candidate_models(key: str, lite: bool = False) -> list[str]:
+def candidate_models(lite: bool = False) -> list[str]:
     """Models to try, best first. lite=True puts the "flash-lite" models first: they have their own free-tier
     quota (each model allows only ~20 requests a day), so simple jobs like sorting headlines spare the flash quota."""
     forced = os.getenv("GEMINI_MODEL", "").strip()
     if forced:
         return [forced]
-    try:
-        r = requests.get(f"{API}/models", params={"key": key, "pageSize": 200}, timeout=30)
-        r.raise_for_status()
-        models = [m["name"].removeprefix("models/") for m in r.json().get("models", [])
-                  if "generateContent" in m.get("supportedGenerationMethods", [])]
-    except Exception as e:  # noqa: BLE001
-        print(f"  ! could not list Gemini models ({e}); using defaults")
-        models = []
+    models: list[str] = []
+    for name, key in api_keys():
+        try:
+            r = requests.get(f"{API}/models", headers={"x-goog-api-key": key}, params={"pageSize": 200}, timeout=30)
+            r.raise_for_status()
+            models = [m["name"].removeprefix("models/") for m in r.json().get("models", [])
+                      if "generateContent" in m.get("supportedGenerationMethods", [])]
+            break
+        except Exception as e:  # noqa: BLE001
+            print(f"  ! could not list Gemini models with {name} ({type(e).__name__})")
     flash = [m for m in models if "flash" in m and not any(s in m for s in _SKIP)]
     # stable before preview/exp, newest version first
     flash.sort(key=lambda m: (("preview" in m or "exp" in m), [-v for v in _version(m)], "latest" in m, len(m)))
@@ -88,31 +155,33 @@ def _as_object(result, expect: str | None) -> dict:
 
 
 def generate_json(*args, **kw) -> dict:
-    """ask_json(), and if every model is busy or out of quota: again every 10 minutes for GEMINI_PATIENCE_MIN minutes
+    """ask_json(), and if every model is busy or out of quota: again after 1, 2, 4, 8, then every 10 minutes, for GEMINI_PATIENCE_MIN minutes
     (set in the film workflows, where nobody waits for the answer; without it a failure is raised at once).
     After that the flash-lite models, which have their own quota, do the rest."""
     start = time.time()
     end = start + 60 * float(os.getenv("GEMINI_PATIENCE_MIN") or 0)
+    pause = 60
     while True:
         try:
             return ask_json(*args, **kw)
         except GeminiError as e:
             if "API key" in str(e) or "is not set" in str(e):
                 raise
-            if time.time() + 600 > end:
+            if time.time() + pause > end:
                 if not end - start or os.getenv("GEMINI_LITE_ONLY") or os.getenv("GEMINI_MODEL"):
                     raise
                 print("  Gemini stayed busy; using the lighter models", flush=True)
                 os.environ["GEMINI_LITE_ONLY"] = "1"       # for the rest of this program: a plainer text beats no film
-                end = time.time() + 1800
+                end, pause = time.time() + 1800, 60
                 continue
-            print("  Gemini is busy; trying again in 10 minutes", flush=True)
-            time.sleep(600)
+            print(f"  Gemini is busy; trying again in {pause // 60} minutes", flush=True)
+            time.sleep(pause)
+            pause = min(2 * pause, 600)
 
 
 def ask_json(prompt: str, temperature: float = 0.9, max_tokens: int = 32768,
              video_url: str | None = None, expect: str | None = None, lite: bool = False, images: list[bytes] = ()) -> dict:
-    """Send one prompt, get a parsed JSON object back. Tries other models on quota/overload errors.
+    """Send one prompt, get a parsed JSON object back. Tries the other keys, then other models, on quota/overload errors.
 
     lite: try the flash-lite models first (simple jobs; spares the flash quota).
     expect: the key whose list the prompt asks for (e.g. "videos"); a bare list reply is put under it.
@@ -121,7 +190,6 @@ def ask_json(prompt: str, temperature: float = 0.9, max_tokens: int = 32768,
     video_url: a public YouTube link for Gemini to watch along with the prompt. If Gemini can't read it
     (private video, unsupported model) this raises GeminiError at once, so the caller can retry without it.
     """
-    key = api_key()
     parts = [{"text": prompt}]
     if video_url:
         parts.insert(0, {"file_data": {"file_uri": video_url}})
@@ -132,40 +200,21 @@ def ask_json(prompt: str, temperature: float = 0.9, max_tokens: int = 32768,
                              "responseMimeType": "application/json"},
     }
     errors = []
-    for model in candidate_models(key, lite=lite):
-        for attempt in range(3):
-            try:
-                r = requests.post(f"{API}/models/{model}:generateContent", params={"key": key},
-                                  json=body, timeout=90 if images else 300)
-            except requests.RequestException as e:
-                errors.append(f"{model}: {type(e).__name__}")
-                if images and isinstance(e, requests.Timeout):
-                    break                                  # this model hangs now: the next one answers sooner
-                time.sleep(5 * (attempt + 1))
-                continue
-            if r.status_code == 429 and "PerDay" in r.text:
-                errors.append(f"{model}: daily free-tier quota used up")
-                break  # waiting will not help until the quota resets: try the next model at once
-            if r.status_code in (429, 500, 502, 503, 504):
-                errors.append(f"{model}: HTTP {r.status_code}")
-                time.sleep(15 * (attempt + 1))
-                continue
-            if r.status_code in (400, 403) and "API key" in r.text:
-                raise GeminiError(f"Gemini rejected the API key: {r.text[:300]}")
-            if video_url and r.status_code in (400, 403):
-                raise GeminiError(f"Gemini could not watch the video: HTTP {r.status_code} {r.text[:200]}")
-            if r.status_code != 200:
-                errors.append(f"{model}: HTTP {r.status_code} {r.text[:200]}")
-                break  # model not available: try the next one
-            data = r.json()
+    for model in candidate_models(lite=lite):
+        for attempt in range(3):                           # an answer that is no usable JSON is asked for again
+            got = call(model, body, errors, timeout=90 if images else 300, skip_on_timeout=bool(images), video=bool(video_url))
+            if not got:
+                break                                      # model not available: try the next one
+            data, name = got
             try:
                 parts = data["candidates"][0]["content"]["parts"]
                 text = "".join(p.get("text", "") for p in parts if not p.get("thought"))
-                print(f"  Gemini model used: {model}")
-                return _as_object(_extract_json(text), expect)
+                result = _as_object(_extract_json(text), expect)
+                print(f"  Gemini model used: {model} ({name})")
+                return result
             except (KeyError, IndexError, ValueError) as e:  # JSONDecodeError is a ValueError
                 reason = (data.get("candidates") or [{}])[0].get("finishReason") or data.get("promptFeedback")
                 errors.append(f"{model}: unusable reply ({type(e).__name__}, {reason})")
-                time.sleep(3)
-                continue
+                if attempt < 2:
+                    _wait(attempt, 3)
     raise GeminiError("All Gemini attempts failed:\n  " + "\n  ".join(errors[-8:]))

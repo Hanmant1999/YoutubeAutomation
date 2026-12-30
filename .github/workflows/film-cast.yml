@@ -28,6 +28,8 @@ jobs:
       actions: write            # to order new drawings
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
+      GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
       GEMINI_LITE_ONLY: "1"        # the flash models are for the daily Shorts
       GEMINI_PATIENCE_MIN: "25"
       PYTHONIOENCODING: utf-8

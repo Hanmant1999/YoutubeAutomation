@@ -114,6 +114,8 @@ jobs:
       - name: Build the Shorts
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
           POLLINATIONS_TOKEN: ${{ secrets.POLLINATIONS_TOKEN }}
           IN_FILE: ${{ inputs.story_file }}
           IN_TEXT: ${{ inputs.story_text }}

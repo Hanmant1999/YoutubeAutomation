@@ -166,6 +166,7 @@ part. Download the **story-shorts-N** artifact: `part01.mp4 ...`, `metadata.md` 
 `screenplay.json` and the character images. The metadata is also shown on the run page itself.
 
 **One-time setup:** repo secret `GEMINI_API_KEY` (free key from https://aistudio.google.com/apikey).
+Optional: `GEMINI_API_KEY_1` and `GEMINI_API_KEY_2`, used in this order when the first key reaches its usage limit.
 Optional: `POLLINATIONS_TOKEN` (free account at https://enter.pollinations.ai) for faster, watermark-free images.
 
 **Pictures** (workflow input, or `--pictures`): `mixed` (default) = offline characters + AI backgrounds; `offline` = no

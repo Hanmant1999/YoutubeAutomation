@@ -19,12 +19,11 @@ import subprocess
 from pathlib import Path
 
 import numpy as np
-import requests
 from PIL import Image, ImageDraw, ImageFilter
 
 from ytauto.config import ROOT
 from ytauto.story import audio
-from ytauto.story.gemini import API, api_key, candidate_models, _extract_json
+from ytauto.story.gemini import call, candidate_models, _extract_json
 
 OPEN = {"B", "C", "D", "E", "F", "G", "H"}
 # (width, height) of the opening as a fraction of the lips' width
@@ -52,19 +51,13 @@ def _ask_mouth(img: Image.Image) -> dict | None:
                                                      "data": base64.b64encode(buf.getvalue()).decode()}},
                                     {"text": MOUTH_PROMPT}]}],
             "generationConfig": {"responseMimeType": "application/json", "temperature": 0}}
-    key = api_key()
-    errors = []
-    for model in candidate_models(key)[:3]:  # an optional extra: do not wait for every model
-        try:
-            r = requests.post(f"{API}/models/{model}:generateContent", params={"key": key}, json=body, timeout=25)
-        except requests.RequestException as e:
-            errors.append(f"{model}: {type(e).__name__}")
-            continue
-        if r.status_code != 200:
-            errors.append(f"{model}: HTTP {r.status_code}")
+    errors: list[str] = []
+    for model in candidate_models()[:3]:  # an optional extra: do not wait for every model
+        got = call(model, body, errors, timeout=25, tries=2, base=3, skip_on_timeout=True)
+        if not got:
             continue
         try:
-            parts = r.json()["candidates"][0]["content"]["parts"]
+            parts = got[0]["candidates"][0]["content"]["parts"]
             d = _extract_json("".join(p.get("text", "") for p in parts if not p.get("thought")))
         except (KeyError, IndexError, ValueError):
             errors.append(f"{model}: unusable reply")

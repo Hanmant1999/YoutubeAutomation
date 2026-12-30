@@ -49,6 +49,8 @@ jobs:
       - name: Research + rewrite
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
           # Only the chosen channel's sign-in is passed in.
           YT_STORY_TOKEN_JSON: ${{ inputs.channel == 'story' && secrets.YT_STORY_TOKEN_JSON || '' }}
           YT_TOKEN_JSON: ${{ inputs.channel == 'finance' && secrets.YT_TOKEN_JSON || '' }}
