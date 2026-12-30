@@ -1,51 +1,65 @@
-  Gemini model used: gemini-3.5-flash-lite (GEMINI_API_KEY)
   gemini-3.5-flash-lite: GEMINI_API_KEY daily usage limit reached
-  Gemini model used: gemini-3.5-flash-lite (GEMINI_API_KEY)
-  Gemini model used: gemini-3.5-flash-lite (GEMINI_API_KEY)
-  Gemini model used: gemini-3.5-flash-lite (GEMINI_API_KEY_1)
-  gemini-3.5-flash-lite: GEMINI_API_KEY daily usage limit reached
-  gemini-3.5-flash-lite: GEMINI_API_KEY daily usage limit reached
-  Gemini model used: gemini-3.5-flash-lite (GEMINI_API_KEY)
-  gemini-3.5-flash-lite: GEMINI_API_KEY daily usage limit reached
-  Gemini model used: gemini-3.5-flash-lite (GEMINI_API_KEY_1)
-  Gemini model used: gemini-3.5-flash-lite (GEMINI_API_KEY_1)
-  Gemini model used: gemini-3.5-flash-lite (GEMINI_API_KEY_1)
-  grandmother_42: left arm has a strange length; left arm not found; an arm is hidden
-  Gemini model used: gemini-3.5-flash-lite (GEMINI_API_KEY)
-  Gemini model used: gemini-3.5-flash-lite (GEMINI_API_KEY)
-  grandmother_41: 3.0  Severe tearing and missing body parts in walking and kneeling poses, disjointed floating limbs and poor masking throughout. / Severe tearing and missing body parts across multiple poses, especially the torso and limbs.
-  gemini-3.5-flash-lite: GEMINI_API_KEY daily usage limit reached
-  gemini-3.5-flash-lite: GEMINI_API_KEY daily usage limit reached
-  Gemini model used: gemini-3.5-flash-lite (GEMINI_API_KEY_1)
   Gemini model used: gemini-3.5-flash-lite (GEMINI_API_KEY_1)
   gemini-3.5-flash-lite: GEMINI_API_KEY daily usage limit reached
   Gemini model used: gemini-3.5-flash-lite (GEMINI_API_KEY_1)
-  Gemini model used: gemini-3.5-flash-lite (GEMINI_API_KEY)
-  teacher_41: left arm not found; right arm not found
-  gemini-3.5-flash-lite: GEMINI_API_KEY daily usage limit reached
   gemini-3.5-flash-lite: GEMINI_API_KEY daily usage limit reached
   Gemini model used: gemini-3.5-flash-lite (GEMINI_API_KEY)
   gemini-3.5-flash-lite: GEMINI_API_KEY daily usage limit reached
   Gemini model used: gemini-3.5-flash-lite (GEMINI_API_KEY_1)
-  Gemini model used: gemini-3.5-flash-lite (GEMINI_API_KEY_1)
-  Gemini model used: gemini-3.5-flash-lite (GEMINI_API_KEY_1)
-  gemini-3.5-flash-lite: GEMINI_API_KEY daily usage limit reached
-  Gemini model used: gemini-3.5-flash-lite (GEMINI_API_KEY_1)
-  gemini-3.5-flash-lite: GEMINI_API_KEY daily usage limit reached
-  Gemini model used: gemini-3.5-flash-lite (GEMINI_API_KEY_1)
-  teacher_42: 3.5  Disjointed arms and hands floating disconnected from the sleeves, messy tearing artifacts on the body during poses, and misaligned facial elements like the blinking overlay. / The puppet has major layering issues and arm detachments in the pointing and kneeling poses, along with distorted clothing c
-  gemini-3.5-flash-lite: GEMINI_API_KEY daily usage limit reached
-  Gemini model used: gemini-3.5-flash-lite (GEMINI_API_KEY)
-  gemini-3.5-flash-lite: GEMINI_API_KEY daily usage limit reached
-  Gemini model used: gemini-3.5-flash-lite (GEMINI_API_KEY_1)
-  Gemini model used: gemini-3.5-flash-lite (GEMINI_API_KEY)
-  Gemini model used: gemini-3.5-flash-lite (GEMINI_API_KEY_1)
-  doctor_41: left arm not found
+  grandmother_51: marking failed: TypeError '>' not supported between instances of 'NoneType' and 'NoneType'
   gemini-3.5-flash-lite: GEMINI_API_KEY daily usage limit reached
   gemini-3.5-flash-lite: GEMINI_API_KEY daily usage limit reached
+  gemini-3.5-flash-lite: GEMINI_API_KEY daily usage limit reached
+  Gemini model used: gemini-3.5-flash-lite (GEMINI_API_KEY_1)
+  Gemini model used: gemini-3.5-flash-lite (GEMINI_API_KEY_1)
   Gemini model used: gemini-3.5-flash-lite (GEMINI_API_KEY_1)
   Gemini model used: gemini-3.5-flash-lite (GEMINI_API_KEY)
   Gemini model used: gemini-3.5-flash-lite (GEMINI_API_KEY)
+  gemini-3.5-flash-lite: GEMINI_API_KEY daily usage limit reached
   Gemini model used: gemini-3.5-flash-lite (GEMINI_API_KEY_1)
-  doctor_42: left arm has a strange length; left arm not found; an arm is hidden
+  grandmother_52: 3.0  Severe tearing and distortion across limbs, torso parts detached, and improper cuts on clothing. / Severe tearing and distortion in the shoulders, arms, and torso across movement poses, with overlapping body parts.
+  gemini-3.5-flash-lite: GEMINI_API_KEY daily usage limit reached
+  gemini-3.5-flash-lite: GEMINI_API_KEY daily usage limit reached
+  gemini-3.5-flash-lite: GEMINI_API_KEY daily usage limit reached
+  Gemini model used: gemini-3.5-flash-lite (GEMINI_API_KEY_1)
+  gemini-3.5-flash-lite: GEMINI_API_KEY daily usage limit reached
+  Gemini model used: gemini-3.5-flash-lite (GEMINI_API_KEY_1)
+  Gemini model used: gemini-3.5-flash-lite (GEMINI_API_KEY_1)
+  Gemini model used: gemini-3.5-flash-lite (GEMINI_API_KEY_1)
+  gemini-3.5-flash-lite: GEMINI_API_KEY daily usage limit reached
+  gemini-3.5-flash-lite: GEMINI_API_KEY daily usage limit reached
+  gemini-3.5-flash-lite: GEMINI_API_KEY daily usage limit reached
+  Gemini model used: gemini-3.5-flash-lite (GEMINI_API_KEY_1)
+  gemini-3.5-flash-lite: GEMINI_API_KEY daily usage limit reached
+  Gemini model used: gemini-3.5-flash-lite (GEMINI_API_KEY_1)
+  Gemini model used: gemini-3.5-flash-lite (GEMINI_API_KEY_1)
+  Gemini model used: gemini-3.5-flash-lite (GEMINI_API_KEY_1)
+  gemini-3.5-flash-lite: GEMINI_API_KEY daily usage limit reached
+  Gemini model used: gemini-3.5-flash-lite (GEMINI_API_KEY_1)
+  gemini-3.5-flash-lite: GEMINI_API_KEY daily usage limit reached
+  Gemini model used: gemini-3.5-flash-lite (GEMINI_API_KEY_1)
+  teacher_51: 6.0  White gaps and rough cut lines visible on the shoulders, arms, and torso in several poses. / The standing, walking, and pointing poses have noticeable stretching and distortion along the torso and shoulders, and the kneeling pose shows some mesh tearing at the hip.
+  teacher_52: 4.5  Torn clothing seams on the sleeves and shoulder areas, especially visible on the walking and pointing poses. / The puppet suffers from severe tearing in the arm joints across multiple poses, especially the walking and kneeling views where the sleeves and body parts detach improperly.
+  gemini-3.5-flash-lite: GEMINI_API_KEY daily usage limit reached
+  gemini-3.5-flash-lite: GEMINI_API_KEY daily usage limit reached
+  gemini-3.5-flash-lite: GEMINI_API_KEY daily usage limit reached
+  Gemini model used: gemini-3.5-flash-lite (GEMINI_API_KEY_1)
+  gemini-3.5-flash-lite: GEMINI_API_KEY daily usage limit reached
+  Gemini model used: gemini-3.5-flash-lite (GEMINI_API_KEY_1)
+  Gemini model used: gemini-3.5-flash-lite (GEMINI_API_KEY_1)
+  Gemini model used: gemini-3.5-flash-lite (GEMINI_API_KEY_1)
+  doctor_51: left arm has a strange length; left arm not found; right arm has a strange length; right arm not found; an arm is hidden
+  gemini-3.5-flash-lite: GEMINI_API_KEY daily usage limit reached
+  gemini-3.5-flash-lite: GEMINI_API_KEY daily usage limit reached
+  gemini-3.5-flash-lite: GEMINI_API_KEY daily usage limit reached
+  Gemini model used: gemini-3.5-flash-lite (GEMINI_API_KEY_1)
+  Gemini model used: gemini-3.5-flash-lite (GEMINI_API_KEY_1)
+  gemini-3.5-flash-lite: GEMINI_API_KEY daily usage limit reached
+  Gemini model used: gemini-3.5-flash-lite (GEMINI_API_KEY_1)
+  Gemini model used: gemini-3.5-flash-lite (GEMINI_API_KEY_1)
+  gemini-3.5-flash-lite: GEMINI_API_KEY daily usage limit reached
+  Gemini model used: gemini-3.5-flash-lite (GEMINI_API_KEY_1)
+  gemini-3.5-flash-lite: GEMINI_API_KEY daily usage limit reached
+  Gemini model used: gemini-3.5-flash-lite (GEMINI_API_KEY_1)
+  doctor_52: 3.0  torn and detached limbs, missing torso parts near arms, disjointed joints in multiple poses / severely deformed arms in intermediate poses, disconnected body parts and artifacts during movement
 ready: 12 of 15: farmer, girl, boy, oldfather, mother, moneylender, officer, youngman, youngwoman, boss, clerk, guard
