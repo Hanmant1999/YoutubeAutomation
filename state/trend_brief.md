@@ -1,46 +1,40 @@
-# 24-hour trend brief (30 Dec 2026 12:14 IST, morning run, before the market opens)
+# 24-hour trend brief (30 Dec 2026 19:07 IST, evening run, after the market closed)
 
-765 headlines scanned from the last 24 hours, grouped into stories.
+676 headlines scanned from the last 24 hours, grouped into stories.
 
-**Mood:** Sensex and Nifty erased sharp morning gains under pressure from crude prices and persistent FII selling, keeping broader markets volatile ahead of the year-end. Retail investors are navigating wild swings in newly listed IPOs and sudden sharp drops in popular momentum stocks.
+**Mood:** Market sentiment turned sharply cautious after a late sell-off dragged Nifty below 25,100, while stock-specific volatility hit F&O newcomers like Cupid and Patanjali. Retail investors are seeking clarity on major corporate developments like Yes Bank's massive deal with SMBC and sudden crashes in popular stocks.
 
 | # | Story | Category | Headlines | Outlets | Hindi | Newest | Momentum | YT Shorts | Ours (7d) | Verdict |
 |---:|---|---|---:|---:|---:|---:|---|---:|---:|---|
-| 1 | Stock markets experience high volatility and a sharp correction as Sensex and Nifty erase early gains amid pressure from crude oil prices, FII selling, and weak global cues. | market | 60 | 38 | 29 | 0.1h | rising | 0 | 0 | skip |
-| 2 | Gold and silver prices witness significant fluctuations and corrective pressures across domestic and international markets, tracking global cues and US Fed meeting expectations. | gold_silver | 46 | 22 | 20 | 0.1h | rising | 33 | 1 | skip |
-| 3 | Sagar Defence Engineering makes a solid debut on the stock exchanges, listing at a premium over its IPO issue price. | ipo | 18 | 13 | 7 | 0.4h | rising | 0 | 0 | cover_now |
-| 4 | FarEye Technologies files its draft red herring prospectus (DRHP) with SEBI for an initial public offering involving an offer for sale (OFS) backed by key investors like Microsoft and DHL. | ipo | 14 | 14 | 5 | 1.5h | steady | 0 | 0 | watch |
-| 5 | Supreet Chemicals makes a positive debut on the stock exchanges following a strong subscription response to its IPO. | ipo | 10 | 10 | 6 | 1.2h | rising | 0 | 0 | watch |
-| 6 | Dixon Technologies shares tank and hit the lower circuit after the company's display manufacturing joint venture with HKC is terminated. | stock | 9 | 7 | 5 | 0.5h | rising | 0 | 0 | cover_now |
-| 7 | Cupid shares crash heavily and hit lower circuits following their debut in the F&O segment, registering massive single-day losses. | stock | 7 | 6 | 2 | 0.5h | rising | 1 | 0 | lesson_angle |
-| 8 | Krishna Buildspace shares list on the stock exchanges with a muted debut and touch lower circuits. | ipo | 6 | 6 | 3 | 1.4h | rising | 0 | 0 | skip |
-| 9 |  | ipo | 7 | 7 | 3 | 3h | steady | 0 | 1 | skip |
-| 10 |  | stock | 8 | 4 | 4 | 2h | rising | 0 | 0 | watch |
-| 11 |  | ipo | 5 | 4 | 1 | 2.9h | rising | 0 | 1 | skip |
-| 12 |  | ipo | 5 | 4 | 1 | 3.2h | rising | 0 | 0 | skip |
-| 13 |  | rbi_macro | 3 | 3 | 0 | 2.9h | rising | 2 | 0 | skip |
-| 14 |  | stock | 3 | 2 | 2 | 0.3h | rising | 1 | 1 | skip |
-| 15 |  | stock | 2 | 2 | 0 | 0.5h | rising | 0 | 0 | skip |
+| 1 | Gold and silver prices in India declined sharply, tracking global cues, geopolitical factors, and profit booking. | gold_silver | 51 | 31 | 21 | 1.8h | steady | 30 | 1 | skip |
+| 2 | Indian stock markets experienced a sharp sell-off, with the Sensex plunging over 600-1300 points and the Nifty falling below the 25,100 mark, driven by late selling and global geopolitical tensions. | market | 25 | 17 | 4 | 1.6h | rising | 0 | 0 | watch |
+| 3 | Sagar Defence Engineering made its stock market debut, listing at a 7% premium over its IPO price. | ipo | 19 | 17 | 8 | 3h | steady | 0 | 0 | skip |
+| 4 | Cupid shares crashed heavily by up to 28% and hit multiple lower circuits following their F&O segment debut. | stock | 16 | 14 | 8 | 1.3h | rising | 3 | 1 | skip |
+| 5 | MoveInSync Technology Solutions filed its draft red herring prospectus (DRHP) with SEBI for an IPO comprising a fresh issue of up to ₹320 crore. | ipo | 12 | 11 | 3 | 1h | rising | 0 | 0 | watch |
+| 6 | Krishna Buildspace shares made a flat to positive debut on the BSE and NSE, trading at a slight 2-3% premium. | ipo | 12 | 12 | 5 | 4.5h | steady | 0 | 0 | skip |
+| 7 | Supreet Chemicals shares successfully listed on the stock exchanges at an 8% to 9% premium following a strong multi-fold subscription. | ipo | 12 | 11 | 6 | 2.8h | steady | 0 | 1 | skip |
+| 8 | Oswal Cables IPO reached its final day of bidding, getting heavily subscribed by over 3x driven by strong retail and NII demand. | ipo | 8 | 8 | 3 | 0.8h | rising | 1 | 1 | skip |
+| 9 | Shriram Food Industry IPO concluded its final day of bidding with strong investor rush and high subscription rates. | ipo | 7 | 6 | 0 | 1.4h | rising | 0 | 1 | skip |
+| 10 | The Reserve Bank of India (RBI) highlighted rising risks from cyber threats, artificial intelligence, and stress in consumer and gold loan books. | rbi_macro | 7 | 4 | 0 | 1.6h | rising | 1 | 0 | watch |
+| 11 | Yes Bank board approved a massive investment of up to ₹53,180 crore by Japan's Sumitomo Mitsui Banking Corporation (SMBC) to acquire a 62% majority stake. | stock | 6 | 4 | 1 | 1.2h | rising | 2 | 1 | cover_now |
+| 12 | Dixon Technologies shares slumped up to 14% after the company terminated its display manufacturing joint venture agreement with HKC Overseas. | stock | 6 | 6 | 2 | 1.9h | steady | 0 | 1 | skip |
+| 13 | Transline Technologies IPO completed its final days of bidding with steady subscription figures from retail and non-institutional investors. | ipo | 6 | 4 | 0 | 3h | rising | 0 | 0 | skip |
+| 14 | Patanjali Foods shares plunged over 23% to a 52-week low ahead of its board meeting regarding a ₹965-crore buyback. | stock | 5 | 4 | 3 | 3h | rising | 0 | 0 | lesson_angle |
+| 15 | Waaree Energies dropped its ₹3,900 crore glass plant project plan in Gujarat while entering a solar glass joint venture and approving fresh investments. | stock | 5 | 4 | 2 | 3.9h | rising | 0 | 0 | watch |
 
-**3. Sagar Defence Engineering makes a solid debut on the stock exchanges, listing at a premium over its IPO issue price.** (cover_now, breaking_news)
-- Why trending: Shares debuted with a 7.1% premium but quickly reversed below the IPO issue price on listing day.
-- Investor angle: Allottees deciding whether to hold or exit, and retail investors tempted to buy on listing day.
-- Short: Sagar Defence 7% प्रीमियम पर खुलते ही issue price से नीचे क्यों फिसला, और listing day पर entry लेने से पहले 2 risk factors क्या जांचें.
+**11. Yes Bank board approved a massive investment of up to ₹53,180 crore by Japan's Sumitomo Mitsui Banking Corporation (SMBC) to acquire a 62% majority stake.** (cover_now, breaking_news)
+- Why trending: Board approved Japan's SMBC acquiring a 62% majority stake via a massive ₹53,180 crore investment.
+- Investor angle: Yes Bank retail shareholders deciding how to respond to the takeover and upcoming open offer.
+- Short: Yes Bank में जापानी बैंक की ₹53,180 Cr डील: Open Offer और शेयरहोल्डर्स के लिए 3 काम की बातें
 
-**6. Dixon Technologies shares tank and hit the lower circuit after the company's display manufacturing joint venture with HKC is terminated.** (cover_now, breaking_news)
-- Why trending: China-based partner HKC terminated their display manufacturing joint venture, triggering a 10% to 14% sell-off.
-- Investor angle: Retail shareholders in Dixon Technologies and EMS theme investors assessing long-term revenue impact.
-- Short: Dixon Technologies 14% क्यों टूटा: HKC के साथ Display JV रद्द होने का कंपनी के भविष्य के कारोबार पर क्या असर पड़ेगा.
-
-**7. Cupid shares crash heavily and hit lower circuits following their debut in the F&O segment, registering massive single-day losses.** (lesson_angle, lesson)
-- Why trending: Stock crashed 20% to hit lower circuit on the very first day of being included in the F&O segment.
-- Investor angle: Retail investors who hold multibagger momentum stocks entering derivatives contracts.
-- Short: F&O में शामिल होते ही Cupid 20% lower circuit पर क्यों आया: किसी शेयर के F&O में आते ही retail investors को 2 बातें क्या समझनी चाहिए.
+**14. Patanjali Foods shares plunged over 23% to a 52-week low ahead of its board meeting regarding a ₹965-crore buyback.** (lesson_angle, lesson)
+- Why trending: Stock fell over 23% to a 52-week low right before a board meeting called to discuss a ₹965 crore buyback.
+- Investor angle: Retail investors assuming buyback announcements always mean guaranteed profits.
+- Short: Buyback की खबर के बाद भी Patanjali 27% क्यों गिरा? पैसा लगाने से पहले यह नियम जान लें
 
 **Plan for this run (best first):**
-1. Story 6 (Dixon Technologies stock), breaking_news: Major retail favorite stock crashed 10-14% today on a terminated joint venture; clear named-company angle.
-2. Story 7 (Cupid shares), lesson: Cupid's 20% crash on F&O debut gives an urgent, high-value lesson on how derivatives entry impacts volatile stocks.
-3. Story 3 (Sagar Defence Engineering IPO listing), breaking_news: Fresh listing-day story where a hyped defense stock slipped below issue price, warning retail against dip-buying blindly.
+1. Story 11 (Yes Bank), breaking_news: Massive search surge in India today regarding SMBC deal approval; breaks major news on a heavily retail-owned stock.
+2. Story 14 (Patanjali Foods), lesson: Teaches our core protective lesson on why buyback headlines can be trap signals during sharp stock drops.
 
-**Unanswered question (lesson idea):** किसी multibagger शेयर के F&O में शामिल होते ही अचानक तेज बिकवाली या lower circuit क्यों लग जाता है?
+**Unanswered question (lesson idea):** Why do stocks crash right when a buyback is announced, and what should retail investors check before buying?
 

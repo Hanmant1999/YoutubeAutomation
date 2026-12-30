@@ -164,3 +164,18 @@ scanned_at,rank,story,subject,category,headlines,outlets,hindi,newest_hours,mome
 2026-12-30T12:14+05:30,13,,RBI forex and oil refiners policy,rbi_macro,3,3,0,2.9,rising,2,0,skip
 2026-12-30T12:14+05:30,14,,IRCTC dividend,stock,3,2,2,0.3,rising,1,1,skip
 2026-12-30T12:14+05:30,15,,Sandisk shares,stock,2,2,0,0.5,rising,0,0,skip
+2026-12-30T19:07+05:30,1,"Gold and silver prices in India declined sharply, tracking global cues, geopolitical factors, and profit booking.",Gold and Silver,gold_silver,51,31,21,1.8,steady,30,1,skip
+2026-12-30T19:07+05:30,2,"Indian stock markets experienced a sharp sell-off, with the Sensex plunging over 600-1300 points and the Nifty falling below the 25,100 mark, driven by late selling and global geopolitical tensions.",Sensex & Nifty,market,25,17,4,1.6,rising,0,0,watch
+2026-12-30T19:07+05:30,3,"Sagar Defence Engineering made its stock market debut, listing at a 7% premium over its IPO price.",Sagar Defence Engineering IPO,ipo,19,17,8,3.0,steady,0,0,skip
+2026-12-30T19:07+05:30,4,Cupid shares crashed heavily by up to 28% and hit multiple lower circuits following their F&O segment debut.,Cupid,stock,16,14,8,1.3,rising,3,1,skip
+2026-12-30T19:07+05:30,5,MoveInSync Technology Solutions filed its draft red herring prospectus (DRHP) with SEBI for an IPO comprising a fresh issue of up to ₹320 crore.,MoveInSync IPO,ipo,12,11,3,1.0,rising,0,0,watch
+2026-12-30T19:07+05:30,6,"Krishna Buildspace shares made a flat to positive debut on the BSE and NSE, trading at a slight 2-3% premium.",Krishna Buildspace IPO,ipo,12,12,5,4.5,steady,0,0,skip
+2026-12-30T19:07+05:30,7,Supreet Chemicals shares successfully listed on the stock exchanges at an 8% to 9% premium following a strong multi-fold subscription.,Supreet Chemicals IPO,ipo,12,11,6,2.8,steady,0,1,skip
+2026-12-30T19:07+05:30,8,"Oswal Cables IPO reached its final day of bidding, getting heavily subscribed by over 3x driven by strong retail and NII demand.",Oswal Cables IPO,ipo,8,8,3,0.8,rising,1,1,skip
+2026-12-30T19:07+05:30,9,Shriram Food Industry IPO concluded its final day of bidding with strong investor rush and high subscription rates.,Shriram Food Industry IPO,ipo,7,6,0,1.4,rising,0,1,skip
+2026-12-30T19:07+05:30,10,"The Reserve Bank of India (RBI) highlighted rising risks from cyber threats, artificial intelligence, and stress in consumer and gold loan books.",RBI Financial Stability Report,rbi_macro,7,4,0,1.6,rising,1,0,watch
+2026-12-30T19:07+05:30,11,"Yes Bank board approved a massive investment of up to ₹53,180 crore by Japan's Sumitomo Mitsui Banking Corporation (SMBC) to acquire a 62% majority stake.",Yes Bank,stock,6,4,1,1.2,rising,2,1,cover_now
+2026-12-30T19:07+05:30,12,Dixon Technologies shares slumped up to 14% after the company terminated its display manufacturing joint venture agreement with HKC Overseas.,Dixon Technologies,stock,6,6,2,1.9,steady,0,1,skip
+2026-12-30T19:07+05:30,13,Transline Technologies IPO completed its final days of bidding with steady subscription figures from retail and non-institutional investors.,Transline Technologies IPO,ipo,6,4,0,3.0,rising,0,0,skip
+2026-12-30T19:07+05:30,14,Patanjali Foods shares plunged over 23% to a 52-week low ahead of its board meeting regarding a ₹965-crore buyback.,Patanjali Foods,stock,5,4,3,3.0,rising,0,0,lesson_angle
+2026-12-30T19:07+05:30,15,"Waaree Energies dropped its ₹3,900 crore glass plant project plan in Gujarat while entering a solar glass joint venture and approving fresh investments.",Waaree Energies,stock,5,4,2,3.9,rising,0,0,watch
