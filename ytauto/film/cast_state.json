@@ -74,6 +74,14 @@
    "32": {
     "score": 3.0,
     "problems": "Severe tearing and missing pieces around the torso, arms and shoulders; duplicate overlapping limbs and distorted scaling on the enlarged head poses. / Severe tearing and overlapping in the limbs, broken joints across multiple poses."
+   },
+   "42": {
+    "score": 0,
+    "problems": "left arm has a strange length; left arm not found; an arm is hidden"
+   },
+   "41": {
+    "score": 3.0,
+    "problems": "Severe tearing and missing body parts in walking and kneeling poses, disjointed floating limbs and poor masking throughout. / Severe tearing and missing body parts across multiple poses, especially the torso and limbs."
    }
   }
  },
@@ -87,6 +95,14 @@
    "31": {
     "score": 4.0,
     "problems": "The puppet has major segmentation issues with floating limbs detached from the torso in walking, pointing, and kneeling poses, as well as missing mid-sections in the legs during movement. / Severe tearing on the arms and torso in several poses, disjointed floating arm parts, and messy seams that bre"
+   },
+   "41": {
+    "score": 0,
+    "problems": "left arm not found; right arm not found"
+   },
+   "42": {
+    "score": 3.5,
+    "problems": "Disjointed arms and hands floating disconnected from the sleeves, messy tearing artifacts on the body during poses, and misaligned facial elements like the blinking overlay. / The puppet has major layering issues and arm detachments in the pointing and kneeling poses, along with distorted clothing c"
    }
   }
  },
@@ -165,6 +181,14 @@
    "32": {
     "score": 3.0,
     "problems": "Major tearing in arm joints, distorted layers on shoulder and sleeve during walk and point poses, causing detached artifacts. / torn arms, distorted layers and missing parts in motion poses"
+   },
+   "41": {
+    "score": 0,
+    "problems": "left arm not found"
+   },
+   "42": {
+    "score": 0,
+    "problems": "left arm has a strange length; left arm not found; an arm is hidden"
    }
   }
  },
