@@ -1,0 +1,3 @@
+CHECK PASSED
+- length 5.8 minutes
+- loudness -13.6 LUFS
