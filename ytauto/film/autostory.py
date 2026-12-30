@@ -293,18 +293,30 @@ Return ONLY JSON: {{"fixes": [{{"chapter": 0, "old": "the whole line exactly as 
     return chapters
 
 
+def pictures(lines: list[str]) -> list[str]:
+    """What the * lines show, as longfilm reads it."""
+    return [ln[1:].split(":", 1)[1].strip() for ln in lines if ln.startswith("*") and ":" in ln]
+
+
 def upload_texts(idea: dict, plan: dict, chapters: list[dict]) -> dict:
     words = list(dict.fromkeys(s for q in SEARCHES for s in autocomplete(q, "hi")[:5]))[:35]
+    drawn = [p for c in chapters for p in pictures(c["lines"])]
     r = generate_json(f"""YouTube upload texts for a long Hindi animated story film. STORY: {json.dumps(idea, ensure_ascii=False)}
 CHAPTERS: {", ".join(c["name"] for c in chapters[1:])}
 LAST LINES: {" / ".join(chapters[-1]["lines"][-6:])}
+DRAWN PICTURES OF THE FILM: {" | ".join(f"{n}. {p}" for n, p in enumerate(drawn, 1))}
 REAL SEARCH PHRASES people type now: {", ".join(words)}
 Return ONLY JSON: {{"titles": ["3 different titles, 45-75 characters: the strongest promise first, honest, no ALL CAPS, at most one emoji"],
 "hook": "2-3 Hindi sentences that open the description without giving away the twist", "about": "2-3 Hindi sentences: what the film is about and who should watch it",
 "tags": ["12-15 tags that truly fit, most important first"], "hashtags": ["3"], "pinned_comment": "one Hindi question people want to answer",
 "thumbnail_lines": ["3 different Hindi texts of 2-4 words each that make people curious"],
+"thumbnail_pictures": [["for the first text: numbers of the 3 best DRAWN PICTURES, best first"], ["for the second text"], ["for the third text"]],
 "thumbnail_people": [["ID left", "emotion", "ID right", "emotion"], ["..."], ["..."]], "thumbnail_places": ["place", "place", "place"]}}
-thumbnail_people use IDs {", ".join(p["id"] for p in plan["people"])} and emotions {", ".join(SAY)}; places: {", ".join(places())}.""", temperature=0.8)
+thumbnail_people use IDs {", ".join(p["id"] for p in plan["people"])} and emotions {", ".join(SAY)}; places: {", ".join(places())}.
+A thumbnail picture shows one or two people near, with a strong feeling, in a moment that raises a question but does not give away the ending. All 9 are different.""",
+                      temperature=0.8)
+    r["thumbnail_pictures"] = [[drawn[int(n) - 1] for n in (row if isinstance(row, list) else [row]) if str(n).isdigit() and 0 < int(n) <= len(drawn)]
+                               for row in r.get("thumbnail_pictures") or []]
     if not r.get("titles"):
         raise RuntimeError("no titles in the upload texts")
     return r
@@ -344,7 +356,8 @@ def make_kit(script: Path) -> Path:
     """The folder to download: video, three thumbnails, and upload.txt with titles, description, tags."""
     import shutil
 
-    from ytauto.film.poster import draw
+    from ytauto.film import art
+    from ytauto.film.poster import draw, on_picture
     film = longfilm.DATA_DIR / "films" / script.name.split(".")[0]
     info_file = script.with_name(script.name.split(".")[0] + ".json")
     info = json.loads(info_file.read_text(encoding="utf-8")) if info_file.exists() else {}
@@ -353,9 +366,17 @@ def make_kit(script: Path) -> Path:
     kit.mkdir(parents=True, exist_ok=True)
     first = next((sc for c in chapters for sc in c["scenes"] if len(sc["actors"]) > 1), chapters[0]["scenes"][-1])
     default = [[list(first["actors"])[0], "cry", list(first["actors"])[-1], "sad"], [list(first["actors"])[-1], "cry"], [list(first["actors"])[0], "shock", list(first["actors"])[-1], "cry"]]
+    drawn = {p["what"]: art.folder(script) / f"{p['key']}.jpg" for p in art.wanted(script) if (art.folder(script) / f"{p['key']}.jpg").exists()}
+    picks = [[drawn.get(str(t).strip()) for t in row] for row in info.get("thumbnail_pictures") or []]
+    used: set[Path] = set()
     lines = (info.get("thumbnail_lines") or [title]) * 3
     spots, known = (info.get("thumbnail_places") or []) + [first["set"]] * 3, longfilm.SETS
     for i in range(3):
+        picture = next((f for f in (picks[i] if i < len(picks) else []) if f and f not in used), None)
+        if picture:
+            used.add(picture)
+            on_picture(kit / f"thumbnail-{i + 1}.jpg", picture, str(lines[i])[:30], i)
+            continue
         try:
             ask = (info.get("thumbnail_people") or default)[i]
         except IndexError:

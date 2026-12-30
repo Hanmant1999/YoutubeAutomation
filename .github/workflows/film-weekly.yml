@@ -1,11 +1,10 @@
 name: Weekly film
 
-# Every Wednesday morning (or Actions > Weekly film > Run workflow): finds a theme people watch now, writes an original story,
+# Every Wednesday evening (or Actions > Weekly film > Run workflow): finds a theme people watch now, writes an original story,
 # renders the chapters on several machines at once and leaves one download: video, 3 thumbnails, titles, description, tags.
 # Nothing is uploaded to YouTube. The script is kept in stories/auto/ so the next films do not repeat it.
 on:
-  schedule:
-    - cron: "20 8 * * 3"        # 13:50 on Wednesday in India: just after Gemini's daily limit starts anew, far from both Shorts runs
+  # No GitHub schedule: it did not start on this repo. The Daily Shorts run starts the film (scripts/start_film.sh).
   push:                         # a changed request file also starts a film
     branches: [main]
     paths: [stories/film-request.env]
@@ -185,14 +184,21 @@ jobs:
         with:
           pattern: chapter-*
           path: parts
+      - uses: actions/download-artifact@v8        # the drawn pictures, for the thumbnails
+        if: ${{ needs.story.outputs.art != '[]' }}
+        continue-on-error: true
+        with:
+          pattern: art-*
+          path: art
       - name: Join the chapters, make thumbnails and upload texts
         run: |
           name=$(basename "$SCRIPT"); name=${name%%.*}
-          mkdir -p "data/films/$name"
+          mkdir -p "data/films/$name/art"
+          find art -name '*.jpg' -exec cp {} "data/films/$name/art/" \; 2>/dev/null || true
           for f in $(find parts -name done.json); do cp -r "$(dirname "$f")" "data/films/$name/"; done
           uv run --frozen ytauto film "$SCRIPT" --workers 4       # finished chapters are only joined
           uv run --frozen ytauto film-kit "$SCRIPT"
-          rm -rf parts; ls -la "data/films/$name/kit"
+          rm -rf parts art; ls -la "data/films/$name/kit"
           { echo "## Your film is ready"; echo "Download **film-$name** under Artifacts below."; echo '```'; cat "data/films/$name/kit/upload.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           echo "KIT=data/films/$name/kit" >> "$GITHUB_ENV"; echo "NAME=$name" >> "$GITHUB_ENV"
       - uses: actions/upload-artifact@v7

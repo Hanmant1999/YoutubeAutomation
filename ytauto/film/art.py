@@ -71,7 +71,7 @@ def wanted(script: Path) -> list[dict]:
             for b in sc["beats"]:
                 if b.get("art"):
                     text, kinds = prompt({"cast": cast}, sc, b["art"])
-                    out.setdefault(key({"cast": cast}, sc, b["art"]), {"prompt": text, "kinds": kinds, "say": b["say"]})
+                    out.setdefault(key({"cast": cast}, sc, b["art"]), {"prompt": text, "kinds": kinds, "say": b["say"], "what": b["art"]["what"]})
     return [{"key": k, **v} for k, v in out.items()]
 
 
@@ -84,7 +84,7 @@ def _reference(kind: str, to: Path, size: tuple[int, int]) -> Path:
     return to
 
 
-def draw(script: Path, part: int, parts: int, sd: str, models: str, hours: float = 5.0) -> int:
+def draw(script: Path, part: int, parts: int, sd: str, models: str, hours: float = 4.5) -> int:
     """Draws every `parts`-th missing picture; stops before the machine's time is up."""
     out, end, n = folder(script), time.time() + hours * 3600, 0
     out.mkdir(parents=True, exist_ok=True)

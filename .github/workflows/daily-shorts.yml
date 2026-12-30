@@ -126,3 +126,17 @@ jobs:
             data/output/*_research.json
           retention-days: 7
           if-no-files-found: ignore
+
+  film:                    # the weekly film: started here after the Shorts, also when they failed
+    needs: shorts
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: write       # starts film-weekly.yml
+    steps:
+      - uses: actions/checkout@v7
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/start_film.sh
