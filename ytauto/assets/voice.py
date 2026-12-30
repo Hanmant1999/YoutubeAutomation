@@ -6,6 +6,7 @@ Hindi voices: hi-IN-MadhurNeural (male), hi-IN-SwaraNeural (female).
 """
 import asyncio
 import subprocess
+import time
 import wave
 from dataclasses import dataclass
 from pathlib import Path
@@ -16,6 +17,7 @@ from ytauto.media import ffmpeg_exe
 
 DEFAULT_VOICE = "hi-IN-MadhurNeural"
 SAMPLE_RATE = 44100
+PAUSES = (3, 8, 20, 40, 60)     # seconds between tries: the free service drops about one request in five on bad days
 
 
 @dataclass
@@ -43,7 +45,15 @@ def synthesize(text: str, out_wav: Path, voice: str = DEFAULT_VOICE, rate: str =
     """Speak `text` into a mono WAV. Returns (duration_seconds, word timings)."""
     out_wav.parent.mkdir(parents=True, exist_ok=True)
     mp3 = out_wav.with_suffix(".mp3")
-    words = asyncio.run(_synth(text, voice, rate, pitch, mp3))
+    for wait in (*PAUSES, None):
+        try:
+            words = asyncio.run(asyncio.wait_for(_synth(text, voice, rate, pitch, mp3), 90))
+            break
+        except Exception as e:  # noqa: BLE001 (dropped connection, no audio, hanging: all pass after a while)
+            if wait is None or not text.strip():
+                raise
+            print(f"  ! voice service: {type(e).__name__}, again in {wait} s", flush=True)
+            time.sleep(wait)
     subprocess.run([ffmpeg_exe(), "-y", "-loglevel", "error", "-i", str(mp3), "-ac", "1", "-ar", str(SAMPLE_RATE),
                     str(out_wav)], check=True)
     mp3.unlink(missing_ok=True)
