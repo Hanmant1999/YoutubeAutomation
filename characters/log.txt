@@ -1,0 +1,193 @@
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  farmer_31: 7.0  The standing, walking and pointing poses look generally clean, but the kneeling pose has a distorted torso/arm connection and tearing around the armpit and clothing. / Minor alignment seams at shoulder joints, overall clean rigging.
+  farmer_32: 6.0  The walking pose has a torn/floating leg, and the pointing pose has an extra separated arm piece awkwardly floating across the chest. / Minor shoulder and hip seams, consistent with acceptable puppet quality.
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  girl_31: left arm has a strange length; right arm has a strange length
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  girl_32: 3.5  The kneeling pose has severe torso tearing and floating arm/body parts, and facial expressions have misalignment. / The arm cuts awkwardly through the clothes during the gesture poses, the knee joints distort heavily, and body seams look messy.
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  boy_31: 7.0  The kneeling pose has messy dirt/shading artifacts on the knee and trousers, and the arm connection on the pointing pose looks a bit rough. / small shoulder and hip seams, clean rigging
+  boy_32: 7.5  Generally clean rigging, though some minor shoulder and hip seam clipping is visible across the walking and pointing poses. / small shoulder and hip seams, clean rigging
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  oldfather_31: marking failed: ValueError no usable marks
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  oldfather_32: 4.0  The kneeling pose shows heavy distortion with missing fabric and disjointed torso, and the facial elements on the crying variant are slightly misaligned. / Missing fabric on the leg in the walking pose, awkward torso separation, and noticeable distortion in the kneeling pose.
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  mother_31: 4.0  Sleeve incorrectly cut with gaps near the shoulder in the walking and pointing poses, exposing the arm background. / broken arm connection during walking pose and missing sleeve piece
+  mother_32: 5.5  Sleeve separation and garment tearing visible on the shoulder/arm joint during the walking pose. / minor shoulder seam misalignment on walking pose, otherwise clean
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  grandmother_31: marking failed: ValueError no usable marks
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  grandmother_32: 3.0  Severe tearing and missing pieces around the torso, arms and shoulders; duplicate overlapping limbs and distorted scaling on the enlarged head poses. / Severe tearing and overlapping in the limbs, broken joints across multiple poses.
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  teacher_32: marking failed: ValueError no usable marks
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  teacher_31: 4.0  The puppet has major segmentation issues with floating limbs detached from the torso in walking, pointing, and kneeling poses, as well as missing mid-sections in the legs during movement. / Severe tearing on the arms and torso in several poses, disjointed floating arm parts, and messy seams that bre
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  moneylender_31: 4.0  torn legs and missing parts in walking and kneeling poses / torn legs and missing parts during walking/kneeling
+  moneylender_32: 5.0  small shoulder clothing artifact in pointing pose / torn waist and legs, arm overlaps and tearing during knee pose
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  officer_31: 7.0  Minor arm and shoulder overlap seams visible during pointing and standing poses. / Minor alignment errors on some facial features and slight seam gaps, but generally well-rigged and usable.
+  officer_32: 7.5  Minor clothing layer seams visible around shoulder and sleeve transitions. / Small standard seams at joints, clean layout, fully acceptable quality for production.
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.1-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  youngman_31: 7.0  Minor arm distortion in kneeling pose, otherwise clean. / Minor arm artifacts during walking and kneeling poses.
+  youngman_32: 4.5  Torn sleeves, shoulder joint misalignment, and glitchy arm segments. / Visible shoulder and sleeve tearing issues in multiple poses.
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  youngwoman_31: 6.5  The walking pose has a severe gap and displacement at the left leg and hip area. The kneeling pose shows significant tearing around the back and leg joint. / Minor arm distortion in the walking pose, but overall clean setup with functional expressions and poses.
+  youngwoman_32: 6.5  The walking pose has some slight deformation and misplaced artifacts around the left arm and shoulder seam. Otherwise cleanly rigged. / Slight arm and shoulder stretching issues during the walking and crouching poses.
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  boss_31: an arm is hidden
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  boss_32: 4.0  The walking pose has clipping issues with the legs and suit, and the kneeling pose shows visible tearing around the torso and shoulder joint. / The kneeling pose is distorted with clipping issues on the torso, and the facial elements on the crying face are misaligned.
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  doctor_31: left arm not found; right arm has a strange length; right arm not found; an arm is hidden
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  doctor_32: 3.0  Major tearing in arm joints, distorted layers on shoulder and sleeve during walk and point poses, causing detached artifacts. / torn arms, distorted layers and missing parts in motion poses
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  clerk_31: 6.0  The walking pose has visible torso distortion and overlapping shirt flaps, and the pointing pose shows slight artifacts at the arm seam. / The standing, walking and pointing poses have noticeable artifacts and broken sleeve seams around the shoulders and torso.
+  clerk_32: 7.0  Overall good construction with minor torso and arm seam artifacts in the walking and pointing poses. / Acceptable rigging with minor shoulder seams, though walking and kneeling poses show slight distortion in the torso area.
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.1-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.5-flash-lite
+  Gemini model used: gemini-3.1-flash-lite
+  Gemini model used: gemini-3.1-flash-lite
+  guard_31: 3.0  The torso is completely detached from the legs in all poses, and the arms are floating separately from the body. / The torso is completely detached from the legs in all poses, and the arms are floating separately from the body.
+  guard_32: 4.0  The left arm is detached from the shoulder in multiple poses, and there is a visible tear/gap at the waist/hip area. / The arm is cut incorrectly in the pointing pose, and there are visible artifacts and tearing around the shoulder and torso joints.
+  place home ready
+  place village ready
+  place farm ready
+  place dryfarm ready
+  place school ready
+  place office ready
+  place hospital ready
+  place street ready
+  place bighouse ready
+  place river ready
+  place cityroom ready
+ready: 6 of 15: farmer, boy, officer, youngman, youngwoman, clerk
