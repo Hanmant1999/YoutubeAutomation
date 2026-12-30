@@ -1,0 +1,86 @@
+title: पिता की पुरानी घड़ी
+
+N narrator f -10 9
+O oldfather_ai m -16 0
+Y youngman_ai m 6 11
+X boss_ai m -10 10
+K clerk_ai m 12 15
+U guard_ai m 2 9
+
+=== -
+@ street_ai morning tense rain rain | X 380 angry ; K 720 worry ; Y 1100 fear
+* X, Y: the tall boss in a drenched black suit points an accusing finger at the shivering young man holding a wet file folder.
+X angry: पुलिस इन्हें अभी ले जाएगी, कैलाश। हमारी कंपनी में बेईमानी की कोई जगह नहीं है।
+* K: the clerk with glasses nervously clutches a soaked brown ledger, glancing sideways with an uneasy expression.
+K worry: जी सर, मैंने ख़ुद देखा है। तिजोरी से पाँच लाख रुपये यश के बस्ते में मिले हैं।
+* Y: the young man in a soaking blue shirt raises his trembling hands, rain streaming down his face with desperate tears.
+Y fear: सर, मैंने कुछ नहीं चुराया! मैं तो बस यहाँ हिसाब का काम सीखने आया था!
+> O x:1950 to:1450
+* O: the frail old father with drenched grey hair stumbles across the muddy street, his hands outstretched in sheer terror.
+O cry: साहब, रुकिए! मेरे बेटे पर हाथ मत लगाइए! यश ने ज़िंदगी में कभी एक चवन्नी भी नहीं चुराई!
+. 1.4
+* O, X: the old father falls to his knees in the mud before the stern boss, pleading with folded wet hands.
+X angry: हिसाब के आंकड़े झूठ नहीं बोलते, बुज़ुर्ग। आपका बेटा जेल जाएगा।
+* Y, O: the handcuffed young man struggles forward, tears mixing with rain as his silver pocket watch slips from his fingers.
+{sfx=boom hold=0.8} Y cry: बाबूजी, आप बारिश में मत भीगिए! मेरी कसम, पीछे हट जाइए!
+* O: the old man looks down at the brass pocket watch resting in a puddle, its glass face cracked but ticking loudly.
+N कीचड़ में गिरी उस पुरानी घड़ी की टिक-टिक, तूफ़ान के शोर में भी साफ़ सुनाई दे रही थी।
+* O, Y: close view of the father clutching the wet pocket watch against his chest, staring at his son with heartbreaking tenderness.
+O tender: हिम्मत मत हार बेटा! जब तक तेरा बाप ज़िंदा है, तेरी सच्चाई पर कोई दाग़ नहीं लगने दूँगा।
+X angry: ले जाओ इसे! यहाँ तमाशा मत बनाओ!
+
+=== छुपा हुआ पसीना
+@ cityroom_ai night lonely - | U 450 neutral ; Y 850 sad
+* U, Y: the security guard hands a thick accounts folder to the exhausted young man sitting beside an antique pocket watch.
+U neutral: यह दफ़्तर की रात वाली फ़ाइलें हैं, यश बाबू। चेहरा इतना उतरा हुआ क्यों है?
+* Y: the young man looks down at an empty lunchbox and his open textbook under the dim lamp.
+Y sad: बस परीक्षा की तैयारी है, उमाकांत जी। दिन में पढ़ाई और रात में नौकरी, सब ठीक हो जाएगा।
+N यश रात को डिलीवरी चलाकर बाबूजी के दिल की दवा के पैसे जोड़ रहा था।
+@ office_ai morning tender room | U 400 neutral ; O 950 sad
+* O, U: the frail old father in a worn grey kurta receives a wet mop and bucket from the uniformed security guard.
+U tender: ओंकार काका, आज सीने में दर्द तो नहीं? बैठ जाओ, मैं कर दूँगा फ़र्श साफ़।
+* O: the tired old father smiles gently, wiping sweat from his wrinkled brow with the edge of his cotton kurta.
+O tender: नहीं उमाकांत भाई, यश की कॉलेज फ़ीस भरनी है। मैं गाँव में हाथ पर हाथ रखकर कैसे बैठता?
+O tender: यश की माँ ज़िंदा होती तो कहती, औलाद की तरक्की ही माँ-बाप का सबसे बड़ा आराम है।
+N ओंकार ने बेटे से कहा था कि वह पेंशन पर जी रहा है, पर सच इस झाड़ू में था।
+@ office_ai morning tense room | O 450 shock ; Y 1050 shock
+* Y, O: the young man drops his ledger files in utter shock, discovering his own father on knees wiping the tiled floor.
+{sfx=boom hold=1.0} Y cry: बाबूजी? आप... आप यहाँ फ़र्श पोंछ रहे हैं? आप तो गाँव में थे!
+. 1.5
+* O, Y: the father quickly hides the wet rag behind his back, hanging his head in deep shame and tearful love.
+O cry: यश! तू इस वक़्त दफ़्तर में? तूने तो कहा था तेरी सिर्फ़ दिन की नौकरी है!
+* Y, O: the son hugs his crying father tightly against his chest, tears wetting the old man's grey shoulders.
+Y cry: मैं आपकी दवा के लिए रात भर जागता रहा, बाबूजी! और आप इस उम्र में यहाँ फ़र्श साफ़ कर रहे हैं?
+* O, Y: the father places the ticking antique pocket watch between their clasped hands, smiling through rolling tears.
+O tender: वक़्त कैसा भी हो, ईमानदारी की सुई नहीं रुकती, बेटा। हमारा पसीना कभी मैला नहीं होता।
+> K x:1950 to:1450
+* K: the clerk in beige shirt peeks from behind a dark wooden partition, eyes narrowing with a suspicious and cunning grin.
+K worry: अच्छा, तो यह सफ़ाईवाला इसका बाप है! अब कंपनी के ग़बन का सारा इल्ज़ाम इस लड़के पर डालना आसान होगा।
+
+=== घड़ी की गवाही
+@ street_ai morning tense rain rain | X 380 angry ; K 720 neutral ; Y 1050 sad ; O 1400 cry
+* O, X: the weeping father clings to the director's sleeve in the rain, pleading while the clerk nervously clutches a brown file.
+O cry: साहब, मेरे बेटे ने कभी बेईमानी नहीं सीखी! भगवान के लिए उस पर भरोसा कीजिए!
+K neutral: सर, पुलिस गाड़ी आ चुकी है। इसे तुरंत थाने भेजिए, वरना कंपनी का नाम ख़राब होगा।
+* Y: the young man looks toward the dark office entrance, his ears perking up as a distinct mechanical chime echoes faintly.
+{sfx=boom hold=0.8} Y shock: सुनिए! यह आवाज़... यह बाबूजी की पुरानी जेब घड़ी की घंटी है!
+X shock: क्या बकवास है? घड़ी का यह संगीत दफ़्तर के अंदर से आ रहा है!
+@ office_ai morning tense room | X 380 angry ; K 720 fear ; U 1050 neutral
+> O x:1950 to:1400
+* X, K: the stern boss points directly at the clerk's locked wooden desk as a rhythmic antique chime chimes loudly from inside.
+X angry: कैलाश, तुम्हारी बंद दराज़ से यह आवाज़ क्यों आ रही है? तुरंत चाबी निकालो!
+K fear: सर, वो... वो तो सिर्फ़ पुरानी रसीदें हैं! उसमें कुछ भी नहीं है, सर!
+* U: the strong security guard steps forward with an iron crowbar, forcing open the wooden desk drawer with a sharp crack.
+{sfx=boom hold=0.6} U angry: लीजिए साहब! दराज़ का ताला टूट गया!
+* X, K: the boss pulls out bundles of missing banknotes, the altered accounts ledger, and the shining brass pocket watch from the open drawer.
+X angry: यह तो वही पाँच लाख रुपये हैं! और यह असली बहीखाता! तुमने यश के बस्ते में पैसे छुपाए थे!
+* K: the clerk drops to the floor in panic, covering his face in guilt before the furious director.
+K cry: मुझे माफ़ कर दीजिए साहब! कर्ज़ बहुत बढ़ गया था, इसलिए मैंने यश के बस्ते में पैसे रखकर उसे फंसा दिया!
+@ office_ai morning hope - | X 380 happy ; Y 780 happy ; O 1200 tender
+* X, Y: the boss hands a signed corporate employment letter to the young man, placing a warm hand on his shoulder.
+X happy: यश, तुम्हारी ईमानदारी ने इस कंपनी का मान रख लिया। आज से तुम हमारे हेड अकाउंटेंट हो।
+* O, X: the boss gently presents an envelope and a clean shawl to the emotional old father with deep respect.
+X tender: और ओंकार जी, आपने इस दफ़्तर को सिर्फ़ साफ़ नहीं किया, अपनी सच्चाई से संवारा है। यह आपकी इज़्ज़त की पेंशन है।
+* O, Y: father and son hold the ticking antique pocket watch together toward the morning light, their faces glowing with pure pride.
+O tender: देखा बेटा, सच को साबित होने में थोड़ा वक़्त ज़रूर लगता है, पर ईमानदारी कभी नहीं हारती।
+N पसीने की हर बूँद का हिसाब हो चुका था, और बाप-बेटे का सिर आज गर्व से ऊँचा था।

@@ -1,0 +1,101 @@
+{
+ "title": "पिता की पुरानी घड़ी",
+ "summary": "Gentle father O quietly sweeps corporate floors at night in office_ai under security guard U, telling his village that he lives comfortably on a pension so son Y can study corporate finance with dignity. Y keeps O's loudly ticking antique pocket watch beside him in cityroom_ai, promising to replace his father's hardships with ease upon graduation. The story takes an unforeseen turn when Y discovers O's mop and broom hidden behind office_ai, revealing that Y has secretly been skipping his own meals to work night shifts as an unpaid delivery driver to buy O's heart medicine. Despair strikes when company boss X accuses Y of embezzling corporate funds after deceitful clerk K conceals an audit deficit, leaving Y facing police custody on street_ai while O stands weeping in the rain. Hearing O's distinct watch chime from inside clerk K's locked drawer during an inspection, Y and O expose K's fraudulent deficit, winning Y a legitimate analyst role before boss X and retiring O with dignity.",
+ "twist": "Both father and son were secretly doing menial labor to spare each other pain—neither knew the other was skipping meals and scrubbing floors in the same city.",
+ "people": [
+  {
+   "id": "O",
+   "name": "Onkar",
+   "role": "Gentle, self-sacrificing father",
+   "wants": "To support his son's corporate education without ever letting his son know he cleans floors",
+   "speaks": "Softly and with deep affection, carrying a tired but dignified rural cadence"
+  },
+  {
+   "id": "Y",
+   "name": "Yash",
+   "role": "Hardworking son and finance trainee",
+   "wants": "To earn an honest analyst position and buy his ailing father's heart medicine",
+   "speaks": "Earnest, determined, and deeply respectful toward his father"
+  },
+  {
+   "id": "X",
+   "name": "Mr. Xavier",
+   "role": "Stern corporate managing director",
+   "wants": "Uncompromising integrity and accurate audits within his company",
+   "speaks": "Crisp, commanding, and strictly professional"
+  },
+  {
+   "id": "K",
+   "name": "Kailash",
+   "role": "Deceitful senior accounts clerk",
+   "wants": "To conceal his embezzlement of company funds by pinning blame on trainees",
+   "speaks": "Nervous, overly formal, and shifting blame with quick excuses"
+  },
+  {
+   "id": "U",
+   "name": "Umakant",
+   "role": "Night-shift security guard",
+   "wants": "To maintain building protocol while discreetly helping old Onkar",
+   "speaks": "Gruff and duty-bound, yet warm-hearted when out of earshot of superiors"
+  }
+ ],
+ "titles": [
+  "पिता की पुरानी घड़ी: एक गरीब बाप-बेटे की रुला देने वाली कहानी",
+  "बाप का छुपा हुआ पसीना और बेटे का सच | Emotional Hindi Kahani",
+  "ईमानदारी का इम्तिहान: एक लाचार पिता और बेबस बेटे का संघर्ष"
+ ],
+ "hook": "गाँव में सबको लगता था कि बूढ़े ओंकार बाबू शहर में चैन की पेंशन काट रहे हैं, ताकि उनका बेटा यश शहर में इज़्ज़त की पढ़ाई कर सके। पर शहर की चकाचौंध में एक ऐसी सच्चाई छिपी थी, जिससे यश पूरी तरह अनजान था। जब तक एक पुरानी घड़ी की टिक-टिक ने सब कुछ बदल नहीं दिया...",
+ "about": "यह कहानी एक पिता और बेटे के उस अनकहे त्याग की है, जहाँ दोनों एक-दूसरे की खातिर चुपचाप दर्द सहते रहे। अगर आपको सच्ची पारिवारिक भावनाएँ और ईमानदारी की जीत पर बनी प्रेरणादायक कहानियाँ पसंद हैं, तो यह फ़िल्म आपकी आँखें नम कर देगी।",
+ "tags": [
+  "emotional story in hindi",
+  "hindi kahani emotional",
+  "heart touching story hindi",
+  "motivational story in hindi for students",
+  "garib ki kahani",
+  "emotional story in hindi cartoon",
+  "hindi kahani motivational",
+  "cartoon stories in hindi",
+  "इमोशनल स्टोरी इन हिंदी",
+  "garib ki kahaniyan",
+  "hindi movie emotional kahani",
+  "baap bete ki emotional story",
+  "cartoon in hindi story",
+  "heart touching story hindi movie"
+ ],
+ "hashtags": [
+  "#EmotionalHindiKahani",
+  "#HeartTouchingStory",
+  "#HindiStories"
+ ],
+ "pinned_comment": "क्या आपने कभी अपने माता-पिता की ख़ुशी के लिए अपना कोई बड़ा दर्द छुपाया है? अपनी राय कमेंट्स में ज़रूर साझा करें।",
+ "thumbnail_lines": [
+  "बाप का छुपा सच",
+  "घड़ी की गवाही",
+  "ईमानदारी की जीत"
+ ],
+ "thumbnail_people": [
+  [
+   "O",
+   "cry",
+   "Y",
+   "shock"
+  ],
+  [
+   "K",
+   "fear",
+   "Y",
+   "angry"
+  ],
+  [
+   "O",
+   "tender",
+   "X",
+   "happy"
+  ]
+ ],
+ "thumbnail_places": [
+  "office_ai",
+  "street_ai",
+  "cityroom_ai"
+ ]
+}
