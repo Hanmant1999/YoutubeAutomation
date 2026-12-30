@@ -18,7 +18,8 @@ from PIL import Image
 from ytauto.config import DATA_DIR
 from ytauto.film import cutout
 
-SIZE, STEPS, REF = (1024, 576), 4, (432, 768)
+SIZE, STEPS = (1024, 576), 4
+REF = {1: (432, 768), 2: (320, 576)}      # smaller references for two people: every reference makes the drawing slower
 STYLE = "2D cartoon animation film still, clean thick dark outlines, bright flat colours, cinematic composition, no text. "
 LIGHT = {"day": "in daylight", "morning": "in soft morning light", "sunset": "in warm sunset light", "night": "at night, dark blue moonlight",
          "storm": "at night in heavy rain"}
@@ -74,11 +75,11 @@ def wanted(script: Path) -> list[dict]:
     return [{"key": k, **v} for k, v in out.items()]
 
 
-def _reference(kind: str, to: Path) -> Path:
+def _reference(kind: str, to: Path, size: tuple[int, int]) -> Path:
     im = cutout.whole(kind)
-    im.thumbnail((REF[0] - 24, REF[1] - 24))
-    paper = Image.new("RGB", REF, (255, 255, 255))
-    paper.paste(im, ((REF[0] - im.width) // 2, REF[1] - im.height - 12), im)
+    im.thumbnail((size[0] - 24, size[1] - 24))
+    paper = Image.new("RGB", size, (255, 255, 255))
+    paper.paste(im, ((size[0] - im.width) // 2, size[1] - im.height - 12), im)
     paper.save(to)
     return to
 
@@ -94,7 +95,7 @@ def draw(script: Path, part: int, parts: int, sd: str, models: str, hours: float
         if t0 > end:
             print(f"  time is up: {len(jobs) - n} pictures left out")
             break
-        refs = [a for k in j["kinds"] for a in ("-r", str(_reference(k, out / f"_{k}.png")))]
+        refs = [a for k in j["kinds"] for a in ("-r", str(_reference(k, out / f"_{k}.png", REF[len(j["kinds"])])))]
         png = out / f"_{j['key']}.png"
         r = subprocess.run([sd, "--diffusion-model", f"{models}/klein.gguf", "--vae", f"{models}/vae.safetensors", "--llm", f"{models}/qwen.gguf",
                             "-p", j["prompt"], "--cfg-scale", "1.0", "--sampling-method", "euler", "--steps", str(STEPS), "-W", str(SIZE[0]),
