@@ -1,0 +1,108 @@
+{
+ "title": "डाकिया की अमानत",
+ "summary": "Greedy landlord S ousts retired village postman O from his modest quarters by falsely accusing him of misplacing an archival land packet decades earlier. O's worried daughter A, an aspiring legal clerk, vows to unearth the truth while enduring the village's disdain. While sifting through forgotten municipal archives with weary clerk K, A discovers the missing parcel was deliberately suppressed by S because it designated the pasture as common village property. Crisis hits when S files an eviction injunction, triggering O's collapse in the dim hospital corridor while their belongings are discarded in the mud. Standing firm before the sub-district council, A matches the postal dispatch receipts to the hidden deed, restoring her father's spotless integrity and saving the community grounds.",
+ "twist": "The missing parcel was never lost in the post; the landlord S had bribed a former official to intercept it, leaving the innocent postman to bear the village's shame for thirty years.",
+ "people": [
+  {
+   "id": "O",
+   "name": "ओमकार",
+   "role": "सेवानिवृत्त गांव का डाकिया और अनन्या के पिता",
+   "wants": "अपने जीवन भर की ईमानदारी और सम्मान की रक्षा करना",
+   "speaks": "धीमी, नम्र और थकी हुई आवाज़ में बोलता है"
+  },
+  {
+   "id": "S",
+   "name": "सोहनलाल",
+   "role": "घमंडी और लालची गांव का ज़मींदार",
+   "wants": "गांव की चरगाह ज़मीन पर कब्ज़ा करना और अपनी चोरी छुपाना",
+   "speaks": "कड़वे, रौबदार और अहंकारी स्वर में बात करता है"
+  },
+  {
+   "id": "A",
+   "name": "अनन्या",
+   "role": "ओमकार की बेटी और कानून की पढ़ाई कर रही छात्रा",
+   "wants": "अपने पिता को बेगुनाह साबित करना और असली दस्तवेज़ खोजना",
+   "speaks": "स्पष्ट, साहसी और तर्कपूर्ण भाषा में बोलती है"
+  },
+  {
+   "id": "K",
+   "name": "कांति प्रसाद",
+   "role": "सरकारी रिकॉर्ड रूम का थका हुआ क्लर्क",
+   "wants": "नियमों का पालन करते हुए शांति से अपनी नौकरी पूरी करना",
+   "speaks": "धीमी, झिझकती और विनोदी शैली में बात करता है"
+  },
+  {
+   "id": "OF",
+   "name": "अधिकारी सुनीता",
+   "role": "उप-मंडल परिषद की कड़क और निष्पक्ष महिला अधिकारी",
+   "wants": "कानून और न्याय के आधार पर सही फैसला सुनाना",
+   "speaks": "गंभीर, औपचारिक और सधे हुए शब्दों में बोलती है"
+  },
+  {
+   "id": "F",
+   "name": "फ़कीरा",
+   "role": "गांव का गरीब किसान",
+   "wants": "गांव की साझा चरगाह ज़मीन को ज़मींदार से बचाना",
+   "speaks": "सरल, चिंताग्रस्त और देहाती बोली में बोलता है"
+  }
+ ],
+ "titles": [
+  "बेगुनाह डाकिया और बेटी का संघर्ष 🔔 | डाकिया की अमानत",
+  "पिता के सम्मान के लिए लड़ी बेटी | Emotional Story in Hindi",
+  "30 साल बाद सच हुआ उजागर | Heart Touching Hindi Kahani"
+ ],
+ "hook": "एक सच्चे और ईमानदार रिटायर्ड डाकिया पर जब गांव के ज़मींदार ने झूठा आरोप लगाया, तो उसकी पूरी दुनिया उजड़ गई। पिता के सम्मान को बचाने के लिए उसकी बेटी ने हर मुश्किल का सामना करते हुए न्याय की लड़ाई लड़ने का फैसला किया। क्या एक गरीब बेटी सरकारी दफ्तरों के पन्नों से अपने पिता की बेगुनाही का सच ढूँढ पाएगी?",
+ "about": "यह फिल्म एक पिता और बेटी के अटूट प्यार, ईमानदारी और न्याय के लिए किए गए संघर्ष की एक बेहद भावनात्मक कहानी है। अगर आप दिल को छू लेने वाली और प्रेरणादायक हिंदी एनिमेशन कहानियां देखना पसंद करते हैं, तो यह कहानी आपके लिए ही है।",
+ "tags": [
+  "emotional story in hindi",
+  "baap beti emotional story",
+  "hindi kahani emotional",
+  "motivational story in hindi cartoon",
+  "garib ki kahani",
+  "heart touching story hindi",
+  "cartoon in hindi story",
+  "hindi kahaniyan purani",
+  "baap beti ki emotional story",
+  "hindi movie emotional kahani",
+  "dahiya ki amanat",
+  "baap aur beti ki emotional story",
+  "moral stories in hindi",
+  "imandari ki kahani"
+ ],
+ "hashtags": [
+  "#HindiKahani",
+  "#EmotionalStory",
+  "#BaapBeti"
+ ],
+ "pinned_comment": "क्या आपको भी लगता है कि ईमानदारी की जीत हमेशा होती है? कमेंट में अपनी राय ज़रूर लिखें!",
+ "thumbnail_lines": [
+  "पिता का खोया सम्मान",
+  "सच की घंटी बजी",
+  "बेटी का साहसी कदम"
+ ],
+ "thumbnail_people": [
+  [
+   "S",
+   "angry",
+   "O",
+   "sad"
+  ],
+  [
+   "O",
+   "cry",
+   "A",
+   "worry"
+  ],
+  [
+   "A",
+   "happy",
+   "O",
+   "tender"
+  ]
+ ],
+ "thumbnail_places": [
+  "village_ai",
+  "hospital_ai",
+  "office_ai"
+ ]
+}
