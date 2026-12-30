@@ -23,7 +23,7 @@ PAUSES = (3,) * 24 + (20,) * 5
 # Measured on GitHub on 30 Dec 2026: Madhur 22 of 30 (7 of 36 that morning), Brian 30 of 30. Brian is a man who speaks Hindi too, a little
 # faster and quieter than Madhur: rate and volume are evened out below.
 STANDIN = {"hi-IN-MadhurNeural": "en-US-BrianMultilingualNeural"}
-STANDIN_RATE, STANDIN_VOLUME = -7, 1.28
+STANDIN_RATE, STANDIN_VOLUME = -7, 1.6
 TRIES_BEFORE_STANDIN = 6
 _down: set[str] = set()                                    # voices given up for the rest of this run
 
