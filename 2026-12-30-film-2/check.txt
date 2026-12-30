@@ -1,0 +1,4 @@
+CHECK PASSED
+- length 4.9 minutes
+- loudness -14.3 LUFS
+- frame 30: text cut off
