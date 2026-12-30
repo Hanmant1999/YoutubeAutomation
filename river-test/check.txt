@@ -1,3 +1,4 @@
 CHECK PASSED
 - length 5.8 minutes
 - loudness -13.6 LUFS
+- frame 26: stray head of the old man cut off at the bottom left corner
