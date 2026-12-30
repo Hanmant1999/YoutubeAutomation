@@ -1,40 +1,46 @@
-# 24-hour trend brief (29 Dec 2026 19:04 IST, evening run, after the market closed)
+# 24-hour trend brief (30 Dec 2026 07:03 IST, morning run, before the market opens)
 
-623 headlines scanned from the last 24 hours, grouped into stories.
+727 headlines scanned from the last 24 hours, grouped into stories.
 
-**Mood:** Market sentiment turned cautious on Tuesday evening as Nifty closed below the 25,300 mark due to rising crude oil prices and continuous foreign fund selling. Meanwhile, retail enthusiasm remains concentrated in the primary market, with investors actively tracking Day 2 subscription levels and grey market premiums for open IPOs.
+**Mood:** Indian equity markets are heading into Wednesday's session under cautious sentiment as crude oil price pressures and currency weakness weigh on the benchmark indices. Meanwhile, retail interest remains sharply centered on IPO action and year-end portfolio positioning.
 
 | # | Story | Category | Headlines | Outlets | Hindi | Newest | Momentum | YT Shorts | Ours (7d) | Verdict |
 |---:|---|---|---:|---:|---:|---:|---|---:|---:|---|
-| 1 | Gold and silver prices witness sharp corrections and volatility in domestic and global markets | gold_silver | 61 | 29 | 14 | 0.5h | rising | 31 | 2 | skip |
-| 2 | Indian stock markets decline as Sensex and Nifty drop due to rising crude oil prices and foreign fund outflows | market | 39 | 30 | 10 | 0.9h | rising | 0 | 0 | lesson_angle |
-| 3 | FarEye files DRHP for an IPO backed by major investors like Microsoft and DHL | ipo | 16 | 16 | 2 | 2.4h | rising | 0 | 0 | watch |
-| 4 | Shriram Food Industry IPO gains strong retail and non-institutional investor response on Day 2 | ipo | 8 | 8 | 3 | 0.1h | rising | 0 | 0 | cover_now |
-| 5 | Oswal Cables IPO progresses through its second day of bidding with moderate subscription | ipo | 8 | 7 | 5 | 0.7h | rising | 0 | 1 | skip |
-| 6 | NSE announces the addition of several new stocks to its Futures and Options (F&O) segment | market | 7 | 7 | 1 | 2.5h | rising | 0 | 1 | skip |
-| 7 | Transline Technologies IPO sees steady subscription numbers on Day 2 | ipo | 7 | 7 | 4 | 0.3h | steady | 3 | 0 | skip |
-| 8 | India's gold loan book records significant growth as demand for loans against gold rises | personal_finance | 5 | 5 | 1 | 0.4h | rising | 31 | 2 | skip |
-| 9 | Bandhan Bank detects a cybersecurity incident while confirming banking services remain unaffected | stock | 7 | 7 | 2 | 6.9h | fading | 0 | 0 | skip |
-| 10 | Conceptia Technologies IPO achieves massive oversubscription on its opening days | ipo | 5 | 4 | 2 | 0.8h | rising | 3 | 0 | watch |
-| 11 | Assetz plans to launch a ₹1,200 crore IPO in the second quarter of 2027 | ipo | 4 | 4 | 1 | 3.9h | rising | 0 | 0 | skip |
-| 12 | Ecofuel Systems makes a weak debut on the SME platform, leaving investors with losses | ipo | 5 | 5 | 2 | 4.1h | steady | 0 | 0 | watch |
-| 13 | Anjali LabTech makes a stellar debut on the stock exchanges with massive listing gains | ipo | 6 | 5 | 2 | 7.3h | fading | 2 | 1 | skip |
-| 14 | Solar Industries secures massive defence export orders worth ₹3,400 crore | stock | 2 | 2 | 0 | 2.1h | rising | 0 | 0 | watch |
-| 15 | Raajmarg InvIT prepares to file papers for a large-scale FPO to acquire highway stretches | ipo | 2 | 2 | 1 | 3h | rising | 0 | 0 | skip |
+| 1 | Gold and silver prices experience mixed trends and fluctuations across Indian and global markets. | gold_silver | 45 | 22 | 17 | 0.7h | steady | 34 | 2 | cover_now |
+| 2 | Indian stock markets (Sensex and Nifty) decline amid pressures from rising crude oil prices, rupee depreciation, and global concerns. | market | 32 | 22 | 16 | 2.6h | steady | 0 | 0 | cover_now |
+| 3 | FarEye files draft papers with SEBI for an IPO, backed by major investors like Microsoft and DHL. | ipo | 18 | 18 | 4 | 4h | steady | 0 | 0 | cover_now |
+| 4 | Shriram Food Industry IPO gains strong momentum on Day 2 with high subscription rates from QIB and retail investors. | ipo | 6 | 6 | 2 | 4h | steady | 0 | 1 | skip |
+| 5 | Oswal Cables IPO sees moderate to strong retail demand on Day 2 of its bidding process. | ipo | 6 | 6 | 3 | 12.7h | fading | 0 | 1 | skip |
+| 6 | SEBI Chairman highlights that India's IPO market has raised over ₹1.6 lakh crore in the first eight months, showcasing strong corporate confidence. | ipo | 6 | 6 | 4 | 8.1h | fading | 0 | 1 | skip |
+| 7 | Cyient DLM shares witness a massive crash, plunging significantly over multiple trading sessions. | stock | 6 | 5 | 1 | 17.3h | fading | 0 | 1 | skip |
+| 8 | Assetz plans to launch a ₹1,200 crore IPO in Q2 2027, filing updated papers in January. | ipo | 4 | 4 | 1 | 13.3h | fading | 0 | 0 | watch |
+| 9 | Neptune Holidays IPO makes a flat market debut with marginal gains for investors. | ipo | 4 | 4 | 3 | 13.8h | fading | 0 | 0 | skip |
+| 10 | Ecofuel Systems India shares list at a discount and hit lower circuits on their SME debut. | ipo | 4 | 4 | 2 | 16.2h | fading | 0 | 0 | skip |
+| 11 | Transline Technologies IPO reaches Day 2 with steady subscription bids and investor interest. | ipo | 4 | 4 | 1 | 10.3h | fading | 3 | 0 | watch |
+| 12 | Rigetti Computing shares rally following the deployment of India's largest working quantum system. | stock | 3 | 2 | 2 | 3.2h | steady | 0 | 0 | watch |
+| 13 | BSE announces a 15% additional exposure margin on 22 Futures and Options stocks starting January 1. | market | 4 | 3 | 0 | 11.9h | fading | 0 | 1 | skip |
+| 14 | Emami shares jump nearly 9% on heavy trading volumes to reach multi-week highs. | stock | 3 | 3 | 0 | 15.2h | fading | 0 | 0 | skip |
+| 15 | Tata Trusts to meet following ultimatums and deadlines set by the Maharashtra Charity Commissioner to resolve trustee disputes. | stock | 3 | 2 | 0 | 10.2h | fading | 0 | 0 | skip |
 
-**2. Indian stock markets decline as Sensex and Nifty drop due to rising crude oil prices and foreign fund outflows** (lesson_angle, lesson)
-- Why trending: Surging crude oil prices and continued foreign institutional investor outflows pulled Sensex down 337 points and dragged Nifty below 25,300.
-- Investor angle: Equity SIP investors and short-term equity holders seeing daily red in their portfolios.
-- Short: Nifty 25,300 के नीचे फिसला: क्रूड और FII सेलिंग के बीच नए निवेशक अपने पोर्टफोलियो में क्या चेक करें?
+**1. Gold and silver prices experience mixed trends and fluctuations across Indian and global markets.** (cover_now, breaking_news)
+- Why trending: Fluctuations in global markets driven by a firmer US dollar and anticipation around upcoming US Fed minutes.
+- Investor angle: Retail gold buyers and Sovereign Gold Bond/ETF holders tracking precious metal price trends before trading.
+- Short: Gold और Silver में जारी उतार-चढ़ाव: खरीदारी या SIP से पहले डॉलर और Fed मिनट्स का असर समझें।
 
-**4. Shriram Food Industry IPO gains strong retail and non-institutional investor response on Day 2** (cover_now, breaking_news)
-- Why trending: Shriram Food Industry IPO saw its Day 2 subscription surge to 5.71 times led by strong bidding from retail and non-institutional participants.
-- Investor angle: Retail IPO bidders deciding whether to commit application money before the issue closes.
-- Short: Shriram Food Industry IPO Day 2 पर 5.7x सब्सक्राइब: आखिरी दिन से पहले GMP और फाइनेंशियल्स कैसे चेक करें?
+**2. Indian stock markets (Sensex and Nifty) decline amid pressures from rising crude oil prices, rupee depreciation, and global concerns.** (cover_now, breaking_news)
+- Why trending: Selling pressure across sectors driven by elevated crude oil prices and ongoing depreciation of the Indian rupee.
+- Investor angle: Nifty/Sensex index investors, mutual fund SIP holders, and intraday equity traders.
+- Short: बाज़ार खुलने से पहले Nifty पर दबाव: Crude और Rupee में उतार-चढ़ाव के बीच 3 ज़रूरी बातें।
+
+**3. FarEye files draft papers with SEBI for an IPO, backed by major investors like Microsoft and DHL.** (cover_now, lesson)
+- Why trending: Logistics SaaS firm FarEye filed draft red herring prospectus (DRHP) with SEBI for an IPO involving share sales by Microsoft and DHL.
+- Investor angle: Prospective tech IPO investors evaluating venture-backed enterprise software offerings.
+- Short: FarEye ने SEBI के पास DRHP फाइल किया: टेक IPOs में OFS और फाइनेंशियल्स जांचने का सही तरीका।
 
 **Plan for this run (best first):**
-1. Story 4 (Shriram Food Industry IPO), breaking_news: Massive 27,000%+ breakout in search interest today; covers Day 2 status with clear checks for retail bidders before Day 3.
-2. Story 2 (Sensex and Nifty Market Fall), lesson: Evening post-market breakdown explaining why Nifty lost 25,300 and giving new investors a calm checklist instead of panic selling.
+1. Story 2 (Sensex & Nifty Market Drop), breaking_news: Urgent pre-market update addressing investor anxiety around index pressure and macro triggers before the 9:15 AM opening bell.
+2. Story 3 (FarEye IPO), lesson: Fresh DRHP filing backed by Microsoft allows us to educate first-time tech IPO applicants on DRHP evaluation.
+3. Story 1 (Gold & Silver Prices), breaking_news: High morning search interest around daily bullion rates explained with macro context rather than simple price reporting.
 
-**Unanswered question (lesson idea):** लाखों निवेशक सर्च कर रहे हैं कि साल के आखिरी दिनों और 1 जनवरी 2027 को शेयर बाज़ार खुला रहेगा या बंद, लेकिन कोई भी चैनल इसका 15-सेकंड का स्पष्ट ट्रेडिंग कैलेंडर नहीं दे रहा।
+**Unanswered question (lesson idea):** Retail investors are heavily searching whether the stock market is open or closed around year-end, missing simple clarity on exchange settlement holidays.
 
