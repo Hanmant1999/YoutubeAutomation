@@ -1,0 +1,40 @@
+# made by ytauto/film/autorig.py from a FLUX.1-schnell (Apache-2.0) picture
+base: officer
+image: officer_ai.png
+arm_images: {n: officer_ai_arm_n.png, f: officer_ai_arm_f.png}
+mirror: false
+rest_arms: true
+joints:
+  head: [148, 5]
+  neck: [185, 286]
+  pelvis: [198, 639]
+  shoulder_n: [176, 322]
+  elbow_n: [115, 414]
+  wrist_n: [98, 523]
+  hand_n: [81, 576]
+  hip_n: [142, 682]
+  knee_n: [158, 889]
+  ankle_n: [174, 1096]
+  toe_n: [151, 1139]
+  shoulder_f: [177, 314]
+  elbow_f: [312, 454]
+  wrist_f: [416, 544]
+  hand_f: [512, 556]
+  hip_f: [253, 682]
+  knee_f: [240, 888]
+  ankle_f: [227, 1094]
+  toe_f: [238, 1143]
+head_scale: 1.0
+ink: 1.1
+width: {head: 126, torso: 107, thigh: 66, shin: 54, foot: 42}
+face:
+  eyes:
+  - [140, 189]
+  - [228, 177]
+  eye: [27, 24]
+  mouth: [193, 242]
+  mouth_w: 25
+  mouth_h: 26
+id: OF
+voice: [f, 0, 11]
+about: woman government officer, 28, bun, glasses, navy blazer; confident. Can be a grown-up poor girl

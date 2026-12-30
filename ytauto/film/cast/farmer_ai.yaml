@@ -1,0 +1,40 @@
+# made by ytauto/film/autorig.py from a FLUX.1-schnell (Apache-2.0) picture
+base: man
+image: farmer_ai.png
+arm_images: {n: farmer_ai_arm_n.png, f: farmer_ai_arm_f.png}
+mirror: true
+rest_arms: true
+joints:
+  head: [261, 2]
+  neck: [277, 214]
+  pelvis: [273, 611]
+  shoulder_n: [355, 254]
+  elbow_n: [434, 399]
+  wrist_n: [449, 425]
+  hand_n: [505, 441]
+  hip_n: [324, 649]
+  knee_n: [326, 800]
+  ankle_n: [328, 951]
+  toe_n: [373, 1037]
+  shoulder_f: [206, 254]
+  elbow_f: [127, 397]
+  wrist_f: [104, 430]
+  hand_f: [74, 447]
+  hip_f: [222, 649]
+  knee_f: [222, 797]
+  ankle_f: [222, 944]
+  toe_f: [179, 1036]
+head_scale: 1.08
+ink: 1.1
+width: {head: 95, torso: 119, thigh: 59, shin: 48, foot: 37}
+face:
+  eyes:
+  - [247, 114]
+  - [293, 116]
+  eye: [19, 13]
+  mouth: [271, 162]
+  mouth_w: 17
+  mouth_h: 18
+id: F
+voice: [m, -8, 7]
+about: village farmer, 35, moustache, cream kurta; a poor, kind father or honest worker

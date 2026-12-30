@@ -1,0 +1,40 @@
+# made by ytauto/film/autorig.py from a FLUX.1-schnell (Apache-2.0) picture
+base: young_woman
+image: youngwoman_ai.png
+arm_images: {n: youngwoman_ai_arm_n.png, f: youngwoman_ai_arm_f.png}
+mirror: false
+rest_arms: true
+joints:
+  head: [264, 3]
+  neck: [267, 202]
+  pelvis: [260, 605]
+  shoulder_n: [215, 255]
+  elbow_n: [175, 374]
+  wrist_n: [87, 372]
+  hand_n: [23, 345]
+  hip_n: [226, 643]
+  knee_n: [228, 791]
+  ankle_n: [229, 939]
+  toe_n: [188, 1019]
+  shoulder_f: [321, 254]
+  elbow_f: [329, 397]
+  wrist_f: [431, 391]
+  hand_f: [504, 414]
+  hip_f: [295, 643]
+  knee_f: [291, 792]
+  ankle_f: [287, 940]
+  toe_f: [326, 1011]
+head_scale: 1.14
+ink: 1.1
+width: {head: 90, torso: 95, thigh: 58, shin: 48, foot: 37}
+face:
+  eyes:
+  - [249, 117]
+  - [316, 130]
+  eye: [20, 17]
+  mouth: [273, 168]
+  mouth_w: 18
+  mouth_h: 19
+id: W
+voice: [f, 12, 13]
+about: young woman, 22, long braid, orange kurta; soft smile; daughter, sister or young wife

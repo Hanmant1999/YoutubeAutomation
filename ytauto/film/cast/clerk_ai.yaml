@@ -1,0 +1,40 @@
+# made by ytauto/film/autorig.py from a FLUX.1-schnell (Apache-2.0) picture
+base: clerk
+image: clerk_ai.png
+arm_images: {n: clerk_ai_arm_n.png, f: clerk_ai_arm_f.png}
+mirror: false
+rest_arms: true
+joints:
+  head: [269, 13]
+  neck: [280, 401]
+  pelvis: [288, 725]
+  shoulder_n: [188, 446]
+  elbow_n: [119, 591]
+  wrist_n: [99, 662]
+  hand_n: [25, 717]
+  hip_n: [227, 768]
+  knee_n: [228, 947]
+  ankle_n: [230, 1127]
+  toe_n: [192, 1165]
+  shoulder_f: [378, 448]
+  elbow_f: [447, 591]
+  wrist_f: [467, 659]
+  hand_f: [544, 716]
+  hip_f: [349, 768]
+  knee_f: [348, 948]
+  ankle_f: [347, 1128]
+  toe_f: [403, 1164]
+head_scale: 1.0
+ink: 1.1
+width: {head: 175, torso: 152, thigh: 66, shin: 54, foot: 42}
+face:
+  eyes:
+  - [253, 251]
+  - [369, 239]
+  eye: [39, 31]
+  mouth: [327, 345]
+  mouth_w: 23
+  mouth_h: 24
+id: K
+voice: [m, 12, 15]
+about: office clerk, 45, glasses, beige shirt; tired, bound by rules, sometimes comic

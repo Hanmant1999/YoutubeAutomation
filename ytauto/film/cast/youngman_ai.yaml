@@ -1,0 +1,40 @@
+# made by ytauto/film/autorig.py from a FLUX.1-schnell (Apache-2.0) picture
+base: young_man
+image: youngman_ai.png
+arm_images: {n: youngman_ai_arm_n.png, f: youngman_ai_arm_f.png}
+mirror: true
+rest_arms: true
+joints:
+  head: [255, 3]
+  neck: [264, 211]
+  pelvis: [256, 538]
+  shoulder_n: [339, 257]
+  elbow_n: [385, 401]
+  wrist_n: [417, 449]
+  hand_n: [499, 451]
+  hip_n: [298, 577]
+  knee_n: [294, 768]
+  ankle_n: [291, 959]
+  toe_n: [337, 1036]
+  shoulder_f: [189, 257]
+  elbow_f: [138, 402]
+  wrist_f: [98, 447]
+  hand_f: [15, 450]
+  hip_f: [213, 577]
+  knee_f: [219, 766]
+  ankle_f: [225, 955]
+  toe_f: [162, 1034]
+head_scale: 1.11
+ink: 1.1
+width: {head: 93, torso: 120, thigh: 59, shin: 48, foot: 37}
+face:
+  eyes:
+  - [233, 128]
+  - [285, 128]
+  eye: [19, 13]
+  mouth: [258, 172]
+  mouth_w: 13
+  mouth_h: 14
+id: Y
+voice: [m, 6, 11]
+about: young man, 24, blue shirt, dark trousers; son, job seeker, or the grown-up boy

@@ -1,0 +1,40 @@
+# made by ytauto/film/autorig.py from a FLUX.1-schnell (Apache-2.0) picture
+base: boy
+image: boy_ai.png
+arm_images: {n: boy_ai_arm_n.png, f: boy_ai_arm_f.png}
+mirror: true
+rest_arms: true
+joints:
+  head: [230, 2]
+  neck: [237, 453]
+  pelvis: [238, 695]
+  shoulder_n: [318, 495]
+  elbow_n: [347, 603]
+  wrist_n: [396, 700]
+  hand_n: [460, 723]
+  hip_n: [302, 738]
+  knee_n: [309, 903]
+  ankle_n: [316, 1069]
+  toe_n: [384, 1131]
+  shoulder_f: [156, 496]
+  elbow_f: [130, 603]
+  wrist_f: [96, 697]
+  hand_f: [29, 726]
+  hip_f: [175, 738]
+  knee_f: [176, 905]
+  ankle_f: [178, 1072]
+  toe_f: [103, 1129]
+head_scale: 1.0
+ink: 1.1
+width: {head: 203, torso: 130, thigh: 65, shin: 53, foot: 42}
+face:
+  eyes:
+  - [148, 323]
+  - [309, 312]
+  eye: [47, 49]
+  mouth: [233, 392]
+  mouth_w: 27
+  mouth_h: 28
+id: B
+voice: [f, 32, 17]
+about: village schoolboy, 10, light blue shirt, brown shorts; bright and curious
