@@ -1,40 +1,46 @@
-# 24-hour trend brief (30 Dec 2026 19:07 IST, evening run, after the market closed)
+# 24-hour trend brief (31 Dec 2026 07:02 IST, morning run, before the market opens)
 
-676 headlines scanned from the last 24 hours, grouped into stories.
+720 headlines scanned from the last 24 hours, grouped into stories.
 
-**Mood:** Market sentiment turned sharply cautious after a late sell-off dragged Nifty below 25,100, while stock-specific volatility hit F&O newcomers like Cupid and Patanjali. Retail investors are seeking clarity on major corporate developments like Yes Bank's massive deal with SMBC and sudden crashes in popular stocks.
+**Mood:** Market sentiment turned cautious on the final trading day of 2026 after Nifty slipped below 25,100 amid broad-based selling in banking and auto stocks. Retail investors are heavily searching whether markets remain open for New Year's Day while closely monitoring bullion price drops and IPO allotment updates.
 
 | # | Story | Category | Headlines | Outlets | Hindi | Newest | Momentum | YT Shorts | Ours (7d) | Verdict |
 |---:|---|---|---:|---:|---:|---:|---|---:|---:|---|
-| 1 | Gold and silver prices in India declined sharply, tracking global cues, geopolitical factors, and profit booking. | gold_silver | 51 | 31 | 21 | 1.8h | steady | 30 | 1 | skip |
-| 2 | Indian stock markets experienced a sharp sell-off, with the Sensex plunging over 600-1300 points and the Nifty falling below the 25,100 mark, driven by late selling and global geopolitical tensions. | market | 25 | 17 | 4 | 1.6h | rising | 0 | 0 | watch |
-| 3 | Sagar Defence Engineering made its stock market debut, listing at a 7% premium over its IPO price. | ipo | 19 | 17 | 8 | 3h | steady | 0 | 0 | skip |
-| 4 | Cupid shares crashed heavily by up to 28% and hit multiple lower circuits following their F&O segment debut. | stock | 16 | 14 | 8 | 1.3h | rising | 3 | 1 | skip |
-| 5 | MoveInSync Technology Solutions filed its draft red herring prospectus (DRHP) with SEBI for an IPO comprising a fresh issue of up to ₹320 crore. | ipo | 12 | 11 | 3 | 1h | rising | 0 | 0 | watch |
-| 6 | Krishna Buildspace shares made a flat to positive debut on the BSE and NSE, trading at a slight 2-3% premium. | ipo | 12 | 12 | 5 | 4.5h | steady | 0 | 0 | skip |
-| 7 | Supreet Chemicals shares successfully listed on the stock exchanges at an 8% to 9% premium following a strong multi-fold subscription. | ipo | 12 | 11 | 6 | 2.8h | steady | 0 | 1 | skip |
-| 8 | Oswal Cables IPO reached its final day of bidding, getting heavily subscribed by over 3x driven by strong retail and NII demand. | ipo | 8 | 8 | 3 | 0.8h | rising | 1 | 1 | skip |
-| 9 | Shriram Food Industry IPO concluded its final day of bidding with strong investor rush and high subscription rates. | ipo | 7 | 6 | 0 | 1.4h | rising | 0 | 1 | skip |
-| 10 | The Reserve Bank of India (RBI) highlighted rising risks from cyber threats, artificial intelligence, and stress in consumer and gold loan books. | rbi_macro | 7 | 4 | 0 | 1.6h | rising | 1 | 0 | watch |
-| 11 | Yes Bank board approved a massive investment of up to ₹53,180 crore by Japan's Sumitomo Mitsui Banking Corporation (SMBC) to acquire a 62% majority stake. | stock | 6 | 4 | 1 | 1.2h | rising | 2 | 1 | cover_now |
-| 12 | Dixon Technologies shares slumped up to 14% after the company terminated its display manufacturing joint venture agreement with HKC Overseas. | stock | 6 | 6 | 2 | 1.9h | steady | 0 | 1 | skip |
-| 13 | Transline Technologies IPO completed its final days of bidding with steady subscription figures from retail and non-institutional investors. | ipo | 6 | 4 | 0 | 3h | rising | 0 | 0 | skip |
-| 14 | Patanjali Foods shares plunged over 23% to a 52-week low ahead of its board meeting regarding a ₹965-crore buyback. | stock | 5 | 4 | 3 | 3h | rising | 0 | 0 | lesson_angle |
-| 15 | Waaree Energies dropped its ₹3,900 crore glass plant project plan in Gujarat while entering a solar glass joint venture and approving fresh investments. | stock | 5 | 4 | 2 | 3.9h | rising | 0 | 0 | watch |
+| 1 | Indian stock markets suffer a sharp fall, dragging Sensex and Nifty down amid heavy selling in banking, metal, and auto stocks | market | 30 | 24 | 15 | 4h | steady | 0 | 0 | cover_now |
+| 2 | Gold and silver prices decline sharply, hitting multi-week lows due to dollar strength and Fed rate hike fears | gold_silver | 27 | 22 | 1 | 0.9h | steady | 31 | 1 | watch |
+| 3 | Sagar Defence Engineering makes its stock market debut, listing at a premium before witnessing profit-booking | ipo | 21 | 18 | 12 | 8.6h | fading | 1 | 0 | skip |
+| 4 | Cupid shares crash and hit lower circuits following their entry into the F&O segment | stock | 15 | 12 | 6 | 0.5h | steady | 5 | 2 | skip |
+| 5 | Supreet Chemicals lists on the stock exchanges at a solid premium following strong IPO subscription numbers | ipo | 14 | 12 | 7 | 11.1h | fading | 1 | 1 | skip |
+| 6 | Oswal Cables IPO sees robust demand, getting fully subscribed on its final day of bidding | ipo | 11 | 11 | 4 | 1.3h | steady | 3 | 1 | skip |
+| 7 | RBI's latest Financial Stability Report flags cyber risks, rising gold loan stress, and capital vulnerabilities in NBFCs | rbi_macro | 14 | 9 | 0 | 1.8h | steady | 2 | 0 | lesson_angle |
+| 8 | India's IPO market reaches historic highs, raising massive capital in 2026 with broader retail and institutional participation | ipo | 11 | 10 | 3 | 1.1h | steady | 0 | 0 | cover_now |
+| 9 | Krishna Buildspace shares make a flat-to-positive debut on the stock exchanges after its IPO | ipo | 11 | 11 | 6 | 16.5h | fading | 1 | 0 | skip |
+| 10 | MoveInSync Technology Solutions files its DRHP with SEBI to launch an IPO comprising a fresh issue of ₹320 crore | ipo | 9 | 9 | 2 | 13.8h | fading | 0 | 0 | skip |
+| 11 | Transline Technologies IPO draws strong investor interest and heavy subscriptions on the final day | ipo | 8 | 7 | 3 | 6.3h | fading | 1 | 0 | skip |
+| 12 | Dixon Technologies stock plunges nearly 10% after the cancellation of its display manufacturing joint venture with HKC | stock | 7 | 7 | 5 | 13.9h | fading | 0 | 1 | skip |
+| 13 | Shriram Food Industry IPO closes with massive subscription driven by robust non-institutional investor demand | ipo | 5 | 5 | 1 | 0.8h | steady | 1 | 1 | skip |
+| 14 | Japan's SMBC to acquire a majority 62% stake in Yes Bank with an investment of up to ₹53,180 crore | stock | 6 | 5 | 0 | 7h | fading | 4 | 1 | skip |
+| 15 | Maharaja Polyfab shares list flat at the issue price on the BSE SME platform | ipo | 6 | 5 | 3 | 11.1h | fading | 0 | 0 | skip |
 
-**11. Yes Bank board approved a massive investment of up to ₹53,180 crore by Japan's Sumitomo Mitsui Banking Corporation (SMBC) to acquire a 62% majority stake.** (cover_now, breaking_news)
-- Why trending: Board approved Japan's SMBC acquiring a 62% majority stake via a massive ₹53,180 crore investment.
-- Investor angle: Yes Bank retail shareholders deciding how to respond to the takeover and upcoming open offer.
-- Short: Yes Bank में जापानी बैंक की ₹53,180 Cr डील: Open Offer और शेयरहोल्डर्स के लिए 3 काम की बातें
+**1. Indian stock markets suffer a sharp fall, dragging Sensex and Nifty down amid heavy selling in banking, metal, and auto stocks** (cover_now, breaking_news)
+- Why trending: Late-session heavy selling in banking, metal, and auto stocks dragged Nifty below the crucial 25,100 support level just before the year-end session.
+- Investor angle: Nifty and Sensex index investors, mutual fund SIP holders, and intraday equity traders.
+- Short: Nifty 25,100 के नीचे फिसला; आज बाज़ार खुलने से पहले नए निवेशक 3 सेक्टर्स और सपोर्ट लेवल्स समझें।
 
-**14. Patanjali Foods shares plunged over 23% to a 52-week low ahead of its board meeting regarding a ₹965-crore buyback.** (lesson_angle, lesson)
-- Why trending: Stock fell over 23% to a 52-week low right before a board meeting called to discuss a ₹965 crore buyback.
-- Investor angle: Retail investors assuming buyback announcements always mean guaranteed profits.
-- Short: Buyback की खबर के बाद भी Patanjali 27% क्यों गिरा? पैसा लगाने से पहले यह नियम जान लें
+**7. RBI's latest Financial Stability Report flags cyber risks, rising gold loan stress, and capital vulnerabilities in NBFCs** (lesson_angle, lesson)
+- Why trending: The RBI published its latest Financial Stability Report warning of cyber resilience vulnerabilities and rising gold loan stress.
+- Investor angle: Bank account holders, digital banking users, and NBFC retail investors.
+- Short: RBI की FSR रिपोर्ट में बैंकों पर साइबर चेतावनी; अपनी बचत और डीमैट अकाउंट सुरक्षित रखने के 3 तरीके।
+
+**8. India's IPO market reaches historic highs, raising massive capital in 2026 with broader retail and institutional participation** (cover_now, top_list)
+- Why trending: Official 2026 data revealed Indian companies raised a record ₹1.93 lakh crore via IPOs across 128 listings.
+- Investor angle: Retail investors pursuing listing gains who need an objective look at primary market performance.
+- Short: 2026 में IPOs ने बनाया ₹1.93 लाख करोड़ का रिकॉर्ड; नए निवेशक 2027 से पहले ये 3 सबक ज़रूर समझें।
 
 **Plan for this run (best first):**
-1. Story 11 (Yes Bank), breaking_news: Massive search surge in India today regarding SMBC deal approval; breaks major news on a heavily retail-owned stock.
-2. Story 14 (Patanjali Foods), lesson: Teaches our core protective lesson on why buyback headlines can be trap signals during sharp stock drops.
+1. Story 1 (Sensex and Nifty market crash), breaking_news: Sensex and Nifty fell sharply right before the year-end morning session, demanding calm pre-market sectoral context for retail investors.
+2. Story 7 (RBI Financial Stability Report), lesson: Directly addresses rising retail search interest around bank cyber risks using RBI's latest Financial Stability Report data.
+3. Story 8 (India IPO market 2026 record), top_list: Provides a timely year-end reality check on 2026's record ₹1.93 lakh crore IPO market to prepare retail investors for 2027.
 
-**Unanswered question (lesson idea):** Why do stocks crash right when a buyback is announced, and what should retail investors check before buying?
+**Unanswered question (lesson idea):** Millions are searching whether Indian stock markets are open on New Year's Day 2027, but no outlet clearly explains how settlement schedules and exchange trading calendars work on January 1.
 
