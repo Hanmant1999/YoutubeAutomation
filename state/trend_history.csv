@@ -194,3 +194,17 @@ scanned_at,rank,story,subject,category,headlines,outlets,hindi,newest_hours,mome
 2026-12-31T07:02+05:30,13,Shriram Food Industry IPO closes with massive subscription driven by robust non-institutional investor demand,Shriram Food Industry IPO,ipo,5,5,1,0.8,steady,1,1,skip
 2026-12-31T07:02+05:30,14,"Japan's SMBC to acquire a majority 62% stake in Yes Bank with an investment of up to ₹53,180 crore",Yes Bank SMBC stake acquisition,stock,6,5,0,7.0,fading,4,1,skip
 2026-12-31T07:02+05:30,15,Maharaja Polyfab shares list flat at the issue price on the BSE SME platform,Maharaja Polyfab IPO listing,ipo,6,5,3,11.1,fading,0,0,skip
+2026-12-31T19:03+05:30,1,"Indian stock markets end 2026 on a positive note with Sensex and Nifty bouncing back in the final session, though the indices snap a 10-year winning streak for the year.",Sensex / Nifty,market,43,32,19,0.3,rising,0,0,watch
+2026-12-31T19:03+05:30,2,"Cupid Limited shares crash significantly following its F&O debut, wiping out billions in market value and drawing heavy investor reactions.",Cupid Limited,stock,20,15,9,1.1,rising,7,1,skip
+2026-12-31T19:03+05:30,3,"India's IPO market reaches a record high in 2026 raising nearly Rs 2 lakh crore, with a robust pipeline of mega listings expected in 2027.",IPOs 2026-2027,ipo,18,15,1,0.5,rising,0,0,watch
+2026-12-31T19:03+05:30,4,"US imposes a 15% tariff on refined copper imports, triggering a massive surge in copper prices and a strong rally in Indian metal stocks like Hindustan Copper, Polycab, and KEI Industries.",Copper & Metal Stocks,stock,15,8,6,2.0,steady,0,0,cover_now
+2026-12-31T19:03+05:30,5,"Allotment status and updates for multiple current IPOs including Shriram Food Industry, Oswal Cables, and Transline Technologies.",IPO Allotments,ipo,15,8,1,1.7,steady,0,0,skip
+2026-12-31T19:03+05:30,6,"Yes Bank board approves a massive investment deal up to Rs 53,180 crore by Japan's SMBC, though shares slip amid investor concerns.",Yes Bank,stock,10,9,8,2.6,steady,7,1,watch
+2026-12-31T19:03+05:30,7,RBI flags rising stress in gold loans and issues warnings regarding debt mutual funds breaching risk thresholds.,RBI,rbi_macro,6,4,0,0.5,rising,0,0,watch
+2026-12-31T19:03+05:30,8,Indian Rupee touches multi-year lows against the US dollar amid oil shocks and foreign capital outflows.,Indian Rupee,rbi_macro,4,3,1,2.6,rising,0,0,watch
+2026-12-31T19:03+05:30,9,"SEBI overhauls the SME IPO framework and notifies new regulations, including a minimum application size cut to Rs 1 lakh.",SEBI,rbi_macro,3,3,0,1.5,rising,0,0,cover_now
+2026-12-31T19:03+05:30,10,"Smallcap mutual funds dominate 2026 return charts, while experts analyze investor trends and strategies for 2027.",Mutual Funds,personal_finance,3,3,0,0.5,rising,0,0,watch
+2026-12-31T19:03+05:30,11,MoveInSync files draft papers with SEBI for a Rs 320 crore initial public offering.,MoveInSync IPO,ipo,3,3,0,5.6,steady,0,0,skip
+2026-12-31T19:03+05:30,12,"IRCTC sets record date for dividend payouts, drawing investor attention to the railway PSU stock.",IRCTC,stock,3,3,1,6.0,steady,0,0,watch
+2026-12-31T19:03+05:30,13,"Vedanta Aluminium announces a massive Rs 3,400 crore share buyback opening on January 1, offering returns to investors.",Vedanta Aluminium,stock,2,1,1,4.3,rising,0,0,watch
+2026-12-31T19:03+05:30,14,"BHEL secures significant order wins from Odisha Power Generation Corporation and LRDE, boosting stock momentum.",BHEL,stock,2,1,0,5.2,steady,0,0,skip
