@@ -113,9 +113,7 @@ jobs:
 
       - name: Build the Shorts
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
-          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_STORY: ${{ secrets.GEMINI_API_KEY_STORY }}   # the other keys are only for the daily Shorts
           POLLINATIONS_TOKEN: ${{ secrets.POLLINATIONS_TOKEN }}
           IN_FILE: ${{ inputs.story_file }}
           IN_TEXT: ${{ inputs.story_text }}
@@ -131,8 +129,8 @@ jobs:
           PYTHONIOENCODING: utf-8
           PYTHONUNBUFFERED: "1"
         run: |
-          if [ -z "$GEMINI_API_KEY" ]; then
-            echo "::error::Secret GEMINI_API_KEY is not set (Settings > Secrets and variables > Actions)"; exit 1
+          if [ -z "$GEMINI_API_KEY_STORY" ]; then
+            echo "::error::Secret GEMINI_API_KEY_STORY is not set (Settings > Secrets and variables > Actions)"; exit 1
           fi
           if [ -n "$IN_FILE" ]; then
             # accept "stories/x.md", "x.md" or just "x"

@@ -44,9 +44,7 @@ jobs:
       sha: ${{ steps.s.outputs.sha }}
       art: ${{ steps.s.outputs.art }}
     env:
-      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-      GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
-      GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+      GEMINI_API_KEY_STORY: ${{ secrets.GEMINI_API_KEY_STORY }}   # the other keys are only for the daily Shorts
       YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
       GEMINI_PATIENCE_MIN: "180"
       PYTHONIOENCODING: utf-8
@@ -68,6 +66,7 @@ jobs:
             MINUTES=0
             [ -f "$SCRIPT" ] || { echo "::error::$SCRIPT not found"; ls stories; exit 1; }
           else
+            [ -n "$GEMINI_API_KEY_STORY" ] || { echo "::error::Secret GEMINI_API_KEY_STORY is not set (Settings > Secrets and variables > Actions)"; exit 1; }
             uv run --frozen ytauto film-story --minutes "$MINUTES" --theme "$THEME"
             SCRIPT=$(ls -t stories/auto/*.film.txt | head -1)
             git config user.name "github-actions[bot]"
@@ -210,9 +209,7 @@ jobs:
       - name: Check the film and keep a small preview (frames, thumbnails, texts) on the film-previews branch
         continue-on-error: true
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
-          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_STORY: ${{ secrets.GEMINI_API_KEY_STORY }}   # the other keys are only for the daily Shorts
           GEMINI_PATIENCE_MIN: "25"
           MINUTES: ${{ needs.story.outputs.minutes }}
         run: |

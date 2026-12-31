@@ -139,6 +139,9 @@ def main() -> None:
                     help="only continue series already started on YouTube (what the daily run uses)")
 
     args = p.parse_args()
+    if args.cmd in ("story", "story-upload", "character") or args.cmd.startswith("film"):
+        from ytauto.story.gemini import story_keys_only
+        story_keys_only()                                  # the other Gemini keys are reserved for the daily Shorts
 
     if args.cmd == "check":
         from ytauto.config import load_niche, youtube_api_key

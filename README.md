@@ -165,8 +165,8 @@ If a run ever fails with "sign-in expired", repeat steps 2 and 3.
 part. Download the **story-shorts-N** artifact: `part01.mp4 ...`, `metadata.md` (copy-paste ready),
 `screenplay.json` and the character images. The metadata is also shown on the run page itself.
 
-**One-time setup:** repo secret `GEMINI_API_KEY` (free key from https://aistudio.google.com/apikey).
-Optional: `GEMINI_API_KEY_1` and `GEMINI_API_KEY_2`, used in this order when the first key reaches its usage limit.
+**One-time setup:** repo secret `GEMINI_API_KEY_STORY` (free key from https://aistudio.google.com/apikey). Stories and films use only this key.
+`GEMINI_API_KEY`, `GEMINI_API_KEY_1` and `GEMINI_API_KEY_2` are for the daily Shorts, used in this order when one reaches its usage limit.
 Optional: `POLLINATIONS_TOKEN` (free account at https://enter.pollinations.ai) for faster, watermark-free images.
 
 **Pictures** (workflow input, or `--pictures`): `mixed` (default) = offline characters + AI backgrounds; `offline` = no
@@ -193,7 +193,7 @@ folder so GitHub Actions has it, and only use pictures you may use commercially.
 
 **Full-length 16:9 cartoon** (offline engine): `uv run ytauto film stories/aakhri-chitthi.film.yaml`.
 
-**Locally:** add `GEMINI_API_KEY=...` to `.env`, then
+**Locally:** add `GEMINI_API_KEY_STORY=...` to `.env`, then
 `uv sync --extra story` and `uv run ytauto story --file stories/x.md --language Hindi --style "2D cartoon"`.
 To change lines, edit `data/stories/<name>/screenplay.json` and re-run with `--screenplay <that file>`
 (the images are reused).

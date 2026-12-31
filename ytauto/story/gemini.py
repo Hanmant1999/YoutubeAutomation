@@ -3,7 +3,8 @@
 Model names change often, so by default the client asks the API which models exist and
 picks the newest "flash" text model. Set GEMINI_MODEL to force one.
 
-Keys: GEMINI_API_KEY, then GEMINI_API_KEY_1 and GEMINI_API_KEY_2. A usage limit (HTTP 429) moves on to the next key
+Keys: the Shorts and the channel's own jobs use GEMINI_API_KEY, then GEMINI_API_KEY_1 and GEMINI_API_KEY_2. Stories and films use
+only GEMINI_API_KEY_STORY (story_keys_only(), called by ytauto/cli.py): neither side ever touches the other's quota. A usage limit (HTTP 429) moves on to the next key
 at once; any other temporary error is tried again with exponential backoff (8, 16, 32 seconds). A model that hangs or stays
 overloaded is asked last for the next 20 minutes, so that the following requests do not wait for it again.
 """
@@ -25,21 +26,29 @@ class GeminiError(RuntimeError):
 
 
 KEY_NAMES = ("GEMINI_API_KEY", "GEMINI_API_KEY_1", "GEMINI_API_KEY_2")
+STORY_KEY_NAMES = ("GEMINI_API_KEY_STORY",)
+_names = KEY_NAMES
 TRIES, BACKOFF = 4, 8                                      # tries per model; seconds before the 2nd try, doubled each time
 _busy: dict[str, float] = {}                                # model: when it last hung or stayed overloaded
 BUSY_FOR = 20 * 60
 _rejected: set[str] = set()                                # keys Google refused in this run (invalid, blocked)
 
 
+def story_keys_only() -> None:
+    """From now on this run uses the key for stories and films, never the ones reserved for the daily Shorts."""
+    global _names
+    _names = STORY_KEY_NAMES
+
+
 def api_keys() -> list[tuple[str, str]]:
     """(name, key) of every usable key, in the order they are used."""
     found: dict[str, str] = {}
-    for name in KEY_NAMES:
+    for name in _names:
         key = os.getenv(name, "").strip()
         if key:
             found.setdefault(key, name)
     if not found:
-        raise GeminiError("GEMINI_API_KEY is not set (GitHub: repo secret; laptop: add it to .env)")
+        raise GeminiError(f"{_names[0]} is not set (GitHub: repo secret; laptop: add it to .env)")
     keys = [(name, key) for key, name in found.items() if key not in _rejected]
     if not keys:
         raise GeminiError(f"Gemini rejected every API key ({', '.join(found.values())})")
