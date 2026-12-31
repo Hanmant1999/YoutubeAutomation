@@ -18,7 +18,7 @@ from ytauto.story.gemini import generate_json
 from ytauto.story.seo import autocomplete
 
 HERE, AUTO = Path(__file__).parent, Path("stories/auto")
-WORDS_PER_MINUTE = 99                      # measured on "बाबूजी का झूठ", pauses included
+WORDS_PER_MINUTE = 118                     # spoken words, pauses included; measured on the 28-minute film of 30 December 2026
 SEARCHES = ["emotional story in hindi", "hindi kahani emotional", "motivational story in hindi", "baap beti emotional story",
             "maa beta emotional kahani", "gareeb ki kahani", "heart touching story hindi", "family drama story hindi animated"]
 FALLBACK = ["a parent's hidden sacrifice", "a poor child who becomes an officer", "a greedy relative and a family's land",
@@ -39,7 +39,8 @@ HOW IT LOOKS. The people are still drawings: they stand and talk, the camera goe
 or hold anything. EVERY ACTION, OBJECT, MEMORY AND STRONG FEELING IS THEREFORE SHOWN BY A * PICTURE: {pics} pictures per chapter, spread evenly,
 at least one in every scene, always for the most dramatic lines. How to write one: 15 to 35 English words that say what is SEEN in one single
 moment: who does what, with which body position, face and object, and how near we are. Before the colon the IDs of the people in it: none, one
-or two, never more; call them "the old man", "the girl", never by name. No writing, no papers that must be read, no split picture, nothing cruel.
+or two, never more; call them "the old man", "the girl", never by name. EVERYBODY who is seen or touched must have an ID there (a daughter
+helping her father = both IDs): a person without an ID is drawn as a stranger. A thing alone (a lamp, a letter) has no ID. No writing, no papers that must be read, no split picture, nothing cruel.
 What is said must fit what the picture shows.
 RULES. 2 to 4 people in a scene, at least 260 apart. 2 to 4 scenes per chapter, each chapter about {words} words of speech.
 A line is one or two short sentences, at most 28 words, in simple spoken Hindi (Devanagari, numbers written as words, commas
@@ -243,8 +244,8 @@ ALREADY WRITTEN (the last chapters): {_text(done[-3:]) if done else "nothing yet
 Write chapters {k} to {k + len(part) - 1} ({names}). Chapter "-" is the opening: about 110 words, no title. Continue exactly from what is written; keep names, facts and promises consistent.
 {"End the last chapter with one line that turns the motif around, then the narrator asks viewers to write a name in the comments and to subscribe." if k + batch >= len(plan["chapters"]) else "End each chapter on its open question."}
 Return ONLY JSON: {{"chapters": [{{"lines": ["one format line", "..."]}}]}} with exactly {len(part)} chapters."""
-        new, bad = [], ["nothing written"]
-        for _ in range(4):
+        new, bad, best = [], ["nothing written"], None
+        for n_try in range(4):
             r = generate_json(prompt if not new else f"""{prompt}
 YOUR LAST VERSION: {json.dumps([c['lines'] for c in new], ensure_ascii=False)}
 FIX EXACTLY THESE PROBLEMS and return all {len(part)} chapters again:\n- """ + "\n- ".join(bad[:15]), expect="chapters", temperature=0.8)
@@ -252,17 +253,66 @@ FIX EXACTLY THESE PROBLEMS and return all {len(part)} chapters again:\n- """ + "
             bad = problems(title, ids, new, work)
             if len(new) != len(part):
                 bad.append(f"exactly {len(part)} chapters are needed")
-            total = sum(len(" ".join(c["lines"]).split()) for c in new)
-            if total < 0.55 * words * len(part):
-                bad.append(f"far too short: about {words} words of speech per chapter are needed")
+            if not bad:
+                short = [f"chapter '{c['name']}' has only {n} spoken words, about {words} are needed: add dialogue and events, not repetition"
+                         for c in new if c["name"] != "-" and (n := spoken(c["lines"])) < 0.8 * words]
+                best = min(best, (len(short), n_try, new), key=lambda b: b[:2]) if best else (len(short), n_try, new)
+                bad = short
             if not bad:
                 break
             print(f"  chapters {k}-{k + len(part) - 1}: {len(bad)} problems, asking again: {bad[0][:120]}")
         else:
-            raise RuntimeError("the script still breaks the format:\n  " + "\n  ".join(bad[:10]))
+            if not best:
+                raise RuntimeError("the script still breaks the format:\n  " + "\n  ".join(bad[:10]))
+            new = best[2]                                            # correct, only shorter than asked
         done += new
         print(f"  chapters {k}-{k + len(part) - 1} written")
     return done
+
+
+def spoken(lines: list[str]) -> int:
+    """Words that are heard: no pictures, scenes, names or directions."""
+    said = (re.match(r"(?:\{[^}]*\}\s*)?(?:N\s+|[A-Z]+[^:]{0,20}:\s*)(.*)", ln) for ln in lines if ln[:1] not in "*@>.")
+    return sum(len(m[1].split()) for m in said if m)
+
+
+def name_people(ids: list[str], chapters: list[dict], title: str, work: Path) -> int:
+    """Everybody in a picture needs an ID, or the drawing shows a stranger. A second look at every * line; returns how many were changed."""
+    table, n = cast_table(), 0
+    at = [(c, i) for c in chapters for i, ln in enumerate(c["lines"]) if ln.startswith("*")]
+    who = "\n".join(f"{i}: {table[i]['about']}" for i in ids)
+    rows = "\n".join(f"{k}. {c['lines'][i][1:].strip()}   (next line: {next((x for x in c['lines'][i + 1:] if x[:1] not in '*.'), '')[:110]})" for k, (c, i) in enumerate(at, 1))
+    try:
+        r = generate_json(f"""Pictures of an animated film, each: number. IDs: what is seen. An artist draws exactly the people whose IDs are given, from their portraits.
+A person who is in the text without an ID is drawn as a stranger. That is the mistake to find.
+PEOPLE:
+{who}
+PICTURES:
+{rows}
+For every picture decide who is visible. Correct it when a visible or touched person has no ID (a daughter helping her father needs both), when an
+ID is not visible at all (only an object is seen: no ID), or when more than two people are visible (rewrite it so that the one or two most important
+are seen; no crowd, no police, no strangers). When the text only says that somebody looks at or speaks to a person who need not be seen, keep one ID and
+remove the other person from the text. Prefer both people when the moment is between them. 15-35 English words, no names, IDs in the order in which the text mentions them.
+Return ONLY JSON with the corrected pictures: {{"fixes": [{{"n": 1, "ids": ["ID"], "what": "..."}}]}}""", expect="fixes", temperature=0.2)
+    except Exception as e:  # noqa: BLE001
+        print(f"  ! pictures not checked for missing people ({type(e).__name__})")
+        return 0
+    for x in r["fixes"]:
+        try:
+            c, i = at[int(x["n"]) - 1]
+            old, what = c["lines"][i][1:].split(":", 1)[1].strip(), str(x["what"]).strip()
+            if what.rstrip(".").lower() == old.rstrip(".").lower():
+                what = old
+            new = f"* {', '.join(x['ids'])}: {what}"
+        except (KeyError, ValueError, IndexError, TypeError):
+            continue
+        if len(x["ids"]) > 2 or int(x["n"]) < 1 or new == c["lines"][i]:
+            continue
+        trial = {"name": c["name"], "lines": c["lines"][:i] + [new] + c["lines"][i + 1:]}
+        if not problems(title, ids, [trial], work):
+            c["lines"], n = trial["lines"], n + 1
+    print(f"  people corrected in {n} of {len(at)} pictures")
+    return n
 
 
 def edit(idea: dict, plan: dict, chapters: list[dict], work: Path) -> list[dict]:
@@ -338,6 +388,7 @@ def make_story(minutes: float, theme: str = "") -> Path:
     chapters = write(idea, plan, max(120, round((total - 110) / n)), work)
     print("4/5 second reading", flush=True)
     chapters = edit(idea, plan, chapters, work)
+    name_people([p["id"] for p in plan["people"]], chapters, idea["title"], work)
     print("5/5 upload texts", flush=True)
     texts = upload_texts(idea, plan, chapters)
     name = f"{dt.date.today():%Y-%m-%d}-film"

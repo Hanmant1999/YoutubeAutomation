@@ -80,9 +80,9 @@ jobs:
           echo "minutes=$MINUTES" >> "$GITHUB_OUTPUT"
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           echo "chapters=$(python3 -c "import json;print(json.dumps(list(range($n))))")" >> "$GITHUB_OUTPUT"
-          echo "art=$(uv run --frozen ytauto film-art list "$SCRIPT" --parts 16 | tail -1)" >> "$GITHUB_OUTPUT"
+          echo "art=$(uv run --frozen ytauto film-art list "$SCRIPT" --parts 32 | tail -1)" >> "$GITHUB_OUTPUT"
 
-  art:                          # the pictures of what is being told (* lines), shared by up to 16 machines
+  art:                          # the pictures of what is being told (* lines), in up to 32 shares, 16 machines at a time
     needs: story
     if: ${{ needs.story.outputs.art != '[]' }}
     runs-on: ubuntu-24.04

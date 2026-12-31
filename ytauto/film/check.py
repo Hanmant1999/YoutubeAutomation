@@ -15,7 +15,7 @@ def check_film(mp4: Path, minutes: float, out: Path) -> bool:
     total = int(h) * 3600 + int(m) * 60 + float(s)
     loud = re.findall(r"I:\s+(-?[\d.]+) LUFS", r)
     bad, notes = [], [f"length {total / 60:.1f} minutes", f"loudness {loud[-1] if loud else '?'} LUFS"]
-    if minutes and total < 0.6 * minutes * 60:
+    if minutes and total < 0.8 * minutes * 60:
         bad.append(f"shorter than asked ({minutes:g} minutes)")
     if "Audio:" not in r:
         bad.append("no sound")

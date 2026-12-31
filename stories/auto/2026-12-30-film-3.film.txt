@@ -10,7 +10,7 @@ OF officer_ai f 0 11
 
 === -
 @ street_ai night tense rain rain | S 300 angry ; C 750 sad ; W 1200 cry
-* S, C: a wealthy fat landlord throwing brass pots and bedding onto a flooded road while an old coolie desperately gathers them
+* S, C: A wealthy fat landlord throwing household items onto a flooded road while an old railway coolie desperately gathers them.
 N मूसलाधार बारिश में ज़मींदार हरिराम ने बूढ़े रतन की गृहस्थी सड़क पर फेंक दी।
 S angry: साल भर से मुफ़्त में रह रहे हो! आज ही खाली करो यह मकान!
 * C: an old frail coolie sitting in muddy water, pressing his hands together and weeping
@@ -35,22 +35,22 @@ N क्या प्रिया अपने पिता की बेगु�
 * C: an old coolie in a red shirt trembling under a heavy trunk on his shoulder near a rain-soaked train
 N हर रात स्टेशन के गीले पत्थरों पर, रतन अपने घुटनों के असहनीय दर्द को दाँतों तले दबा लेता।
 C sad: बस एक चक्कर और... दो बड़े बक्से हैं। आज रात तेरी किताबों के पैसे बन जाएँगे।
-* W: a young woman offering a warm steel glass of tea to her exhausted father on the station platform
+* W, C: a young woman offering a warm steel glass of tea to her exhausted father on the station platform
 W tender: बाबूजी, चाय पी लीजिए। आपकी धोती का कोना भीग रहा है, अब सामान नीचे रखिए।
 C tender: तू इतनी रात गए यहाँ क्यों आई? स्टेशन की हवा बहुत ठंडी है, घर जा बिटिया।
 * C: the old coolie pressing a warm herbal poultice against his knee joint, wincing in quiet pain
 C sad: हड्डियों में ज़रा सी टीस है, पर तेरी पढ़ाई के आगे यह दर्द कुछ भी नहीं।
-* W: the young woman tenderly touching her father's calloused hands with tears in her eyes
+* W, C: the young woman tenderly touching her father's calloused hands with tears in her eyes
 W tender: आपकी ये सूजी हुई उँगलियाँ देखकर मेरा मन भर आता है। मैं कल से सिलाई का काम भी करूँगी।
 C tender: ना! सिलाई नहीं। तू वोकेशनल सेंटर जाएगी। यह कुली का बिल्ला मेरे साथ ही ख़त्म होगा।
 . 1.5
 @ home_ai night tender room | C 450 tender ; W 1050 happy
 * C, W: inside a dim mud room, an old father resting on a cot while his daughter sits on the floor studying
 N उस कच्ची कोठरी की दीवारों ने कई साल से केवल तंगी और दुआएँ देखी थीं।
-* W: close view of a small brass kerosene lamp casting golden light over thick vocational textbooks
+* : close view of a small brass kerosene lamp casting golden light over thick vocational textbooks
 N देर रात तक पीतल का छोटा दीया जलता रहता, जो उनकी मेहनत का साक्षी था।
 W happy: बाबूजी, आज शिक्षक ने कहा कि अगर परीक्षा में अच्छे अंक आए, तो दफ़्तर में नौकरी पक्की है।
-* C: the old father leaning against the mud wall, watching his studying daughter with immense pride
+* C, W: the old father leaning against the mud wall, watching his studying daughter with immense pride
 C tender: शहर के बड़े दफ़्तर में तू कुर्सी पर बैठेगी, तो मेरे सारे छाले अपने आप सूख जाएँगे।
 W happy: फिर आपको यह लाल कमीज़ कभी नहीं पहननी पड़ेगी। हम आपके जोड़ों का पक्का इलाज करवाएँगे।
 * W: the young woman writing neatly into a notebook by the warm flame of the brass lamp
@@ -63,17 +63,17 @@ N क्या रतन अपनी बढ़ती बीमारी के 
 * S: a heavy landlord in fine silk entering a humble mud doorway, kicking aside a brass tumbler
 N सुबह का सन्नाटा ज़मींदार हरिराम की भारी पदचाप से दहल उठा।
 {sfx=boom hold=0.6} S angry: रतन! बाहर निकल! बहुत दिन हो गए तेरी मुफ़्तख़ोरी को, आज फ़ैसला होगा!
-* C: an old man pleading with folded hands before the landlord, his eyes wide with disbelief
+* C, S: an old man pleading with folded hands before the landlord, his eyes wide with disbelief
 C sad: मालिक, यह क्या कह रहे हैं? स्टेशन से लौटते ही हर महीने की पहली तारीख़ को पाँच सौ दिए हैं!
 S angry: मुँह मत चला! नकद का कोई वजूद नहीं होता। मेरे पास सरकारी रसीदें हैं!
 * S: the arrogant landlord brandishing paper receipts stamped in official purple ink
 S angry: यह देख, नगर पालिका क्लर्क की मुहर लगी है। तीन साल से एक धेला जमा नहीं हुआ!
-* W: the young woman trying to snatch the receipts to examine the official seal
+* W, S: The young woman trying to snatch the receipts to examine the official seal from the landlord.
 W worry: यह सरासर झूठ है! बाबूजी ने अपनी दवा छोड़-छोड़कर आपका किराया हमेशा पहले चुकाया है।
 S angry: लड़की, अपनी ज़बान संभाल! चल गाँव वालों के सामने, वहीं तेरी हेकड़ी निकालता हूँ!
 . 1.5
 @ village_ai day tense wind | S 300 angry ; C 650 sad ; K 1050 worry ; W 1400 worry
-* S: the landlord standing under a massive village banyan tree, shouting and pointing at the old coolie
+* S, C: the landlord standing under a massive village banyan tree, shouting and pointing at the old coolie
 N गाँव के बरगद की छाँव में हरिराम ने सारे मोहल्ले को इकट्ठा कर लिया।
 S angry: भाइयों, देखो इस बेईमान को! मेरी ज़मीन पर बैठा है और उल्टे मुझे ही चोर बता रहा है!
 * K: a tired clerk in spectacles sweating under the midday sun, nervously adjusting his collar
@@ -82,18 +82,18 @@ K worry: देखिए, इन कागज़ों पर सरकारी
 C sad: काका, सुखदेव भैया, आप सब जानते हैं। मैंने कभी किसी का एक पैसा नहीं दबाया!
 * K: the clerk staring down at the ground in shame while clutching an official leather register
 N कागज़ पर लगी लाल मुहर देखकर गाँव का कोई भी इंसान बूढ़े के हक़ में बोलने आगे नहीं आया।
-* W: the young woman standing tall before the landlord, her fist clenched in defiance
+* W, S: the young woman standing tall before the landlord, her fist clenched in defiance
 W worry: मुहरें बिकाऊ हो सकती हैं, पर मेरे पिता का पसीना झूठा नहीं है! हम इस मुहर की जाँच कराएँगे!
 N रतन बिना किसी लिखित रसीद के अपनी ईमानदारी कैसे साबित करेगा?
 
 === दफ्तरी दीवार
 @ office_ai day tense room | K 420 worry ; C 880 sad ; W 1300 worry
-* K: the tired clerk with glasses sitting behind a dusty government desk stacked high with red-tape files
+* K, W: The tired clerk with glasses sitting behind a dusty government desk while the young woman stands before him.
 N सरकारी दफ़्तर की सीलन भरी दीवारों के बीच, प्रिया अपने बीमार पिता को लेकर पहुँची।
-* C: the frail old coolie leaning with trembling hands against the edge of the clerk wooden desk
+* C, K: the frail old coolie leaning with trembling hands against the edge of the clerk wooden desk
 C sad: बाबूजी, ज़रा पुराना रजिस्टर देख लीजिए। मैंने अपने पसीने की कमाई से, हर महीने का किराया चुकाया है।
 K worry: रोज़ सौ लोग यही रोना रोते हैं। कागज़ पर सरकारी लाल मुहर लगी है, वही अंतिम सत्य है।
-* W: the young woman leaning forward with fierce determination, pointing at the open register
+* W, K: The young woman leaning forward with fierce determination, pointing at the open register before the clerk.
 W worry: आप सिर्फ़ इस मुहर की तारीख़ मिला लीजिए। जिस दिन की यह रसीद है, उस दिन हमारे गाँव में सरकारी छुट्टी थी!
 * K: the clerk pushing his spectacles up his nose with trembling fingers, visibly startled by her words
 K worry: मुझे मेरा काम सिखाने की ज़रूरत नहीं है। मुहर नगर पालिका की है, कोई फ़र्ज़ी ठप्पा नहीं!
@@ -105,7 +105,7 @@ K worry: यहाँ नियमों से काम चलता है, �
 K angry: अपना यह तमाशा तुरंत बंद करो! अगर यहाँ शोर मचाया, तो सीधे पुलिस को बुलाकर अंदर करवा दूँगा!
 * C: the old father stumbling backward clutching his chest, his eyes filled with helplessness and shame
 C sad: बाबूजी, हम ग़रीबों की लाचारी पर इतना मत बिगड़िए। सच की एक छोटी सी जाँच करवा लीजिए।
-* W: the young woman supporting her stumbling father by his arm, staring bitterly at the bureaucrat
+* W, C: the young woman supporting her stumbling father by his arm, staring bitterly ahead
 W worry: सच की जाँच से आप इतना क्यों कतरा रहे हैं? किसी के लालच के आगे अपनी आँखें मूँद ली हैं क्या?
 * K: the clerk slamming a thick cardboard file shut, turning his face away in cold dismissal
 K angry: चपरासी, इन दोनों को बाहर निकालो! यहाँ कोई जाँच-पड़ताल नहीं होगी, जाओ यहाँ से!
@@ -118,19 +118,19 @@ N क्या कैलाश की सरकारी मुहर के आ
 * C: the old coolie lying on a simple rope cot, pressing a wet cloth to his aching forehead
 N दफ़्तर से अपमानित होकर लौटने के बाद, रतन की बची हुई हिम्मत भी टूट गई।
 C sad: मेरा शरीर अब जवाब दे रहा है बिटिया। ज़मींदार हमें इस कच्ची छत से भी बेदख़ल कर देगा।
-* W: the young woman sitting on the floor beside the cot, gently rubbing her father swollen knees
+* W, C: the young woman sitting on the floor beside the cot, gently rubbing her father swollen knees
 W tender: आप हिम्मत मत हारिए बाबूजी। जब तक मैं ज़िंदा हूँ, कोई आपको अपनी ही चौखट से बेघर नहीं कर सकता।
 * C: the old father turning his face toward the mud wall, silent tears soaking his faded pillow
 C sad: जीवन भर स्टेशन पर भारी बक्से ढोए, कभी बेईमानी नहीं की। फिर भी बुढ़ापे में चोर का कलंक लग गया।
-* W: the young woman pressing her father tired feet, fighting back her own overwhelming sorrow
+* W, C: the young woman pressing her father tired feet, fighting back her own overwhelming sorrow
 W tender: कलंक उनके माथे पर लगेगा, जिन्होंने धोखे से यह मुहर लगवाई है। आप बस अपनी आँखें मूँदकर आराम कीजिए।
 . 1.4
 @ home_ai night tender room | C 400 sad ; W 1100 worry
-* W: a small brass kerosene lamp kept lit during late-night study sessions on a low wooden stool
+* : a small brass kerosene lamp kept lit during late-night study sessions on a low wooden stool
 N रात के सन्नाटे में फिर वही पीतल का छोटा दीया जल उठा, जो अब संघर्ष की गवाही दे रहा था।
 * W: the young woman closely examining a torn yellowed slip against the warm light of the lamp
 W worry: मुहर की स्याही एकदम ताज़ा है, पर रसीद का कागज़ बहुत पुराना। कुछ तो ऐसा है जो हमसे छूट रहा है।
-* C: the old father watching his daughter from the cot, his tired face reflecting the soft yellow glow
+* C, W: the old father watching his daughter from the cot, his tired face reflecting the soft yellow glow
 C sad: सो जा बिटिया, बहुत रात बीत चुकी है। इस घने अंधेरे से लड़ने के लिए तेरी यह छोटी सी लौ बहुत कमज़ोर है।
 * W: the young woman holding the brass lamp high, her face glowing with quiet, unshakable courage
 W worry: जब तक यह दीया जल रहा है बाबूजी, यह घर कभी अंधेरे में नहीं डूबेगा। मैं सारा सच ढूँढकर रहूँगी।
@@ -139,13 +139,13 @@ N प्रिया को ज़मींदार की धोखाधड�
 
 === दफ्तर का सन्नाटा
 @ office_ai day lonely room | U 450 neutral ; W 1150 worry
-* U: a uniformed security guard standing near a tall metal cabinet, watching the young woman with quiet curiosity
+* U, W: a uniformed security guard standing near a tall metal cabinet, watching the young woman with quiet curiosity
 N अगले दिन प्रिया फिर उसी सरकारी दफ़्तर पहुँची, उम्मीद की एक टूटी डोर थामे।
 * W: the young woman searching through discarded piles of paperwork near the office corridor corner
 W worry: काश कोई मुझे उस रात की हाज़िरी वाली डायरी देखने दे। वहीं पर सारा सच दर्ज होगा।
-* U: the security guard stepping closer with a stern expression, glancing nervously at the empty corridor
+* U, W: The security guard stepping closer with a stern expression, glancing nervously at the young woman.
 U neutral: बिटिया, यहाँ रोज़ क्यों चक्कर काट रही हो? बड़े साहब ने देख लिया तो सिपाही बुलाकर बाहर करवा देंगे।
-* W: the young woman looking up with tearful yet earnest eyes, her hands folded before the guard
+* W, U: the young woman looking up with tearful yet earnest eyes, her hands folded before the guard
 W worry: मेरे बूढ़े पिता को जाली कागज़ दिखाकर निकाला जा रहा है, चाचा। क्या ग़रीब के लिए इंसाफ़ का कोई रास्ता नहीं?
 * U: the guard lowering his gaze with deep inner turmoil, clutching his wooden baton tightly
 U neutral: कागज़ की जंग सिर्फ़ कागज़ से ही लड़ी जाती है। शाम को दफ़्तर छूटने के बाद, बाहर नीम के पेड़ के पास मिलना।
@@ -169,7 +169,7 @@ N दफ़्तर के वीरान गलियारे में, उ
 W worry: चाचा, आपने कहा था कि रात में रिकॉर्ड बदले गए। क्या कोई ऐसा पक्का सबूत है जिससे यह बात साबित हो सके?
 * U: the security guard clutching his wooden stick, his face drawn with intense guilt and worry
 U worry: उस रात जो मैंने देखा, उसने मेरी रातों की नींद छीन ली है। मैं वर्दी पहनकर भी एक बड़े गुनाह का गवाह बन गया।
-* W: the young woman looking up with pleading eyes, her hands clasped together in desperate appeal
+* W, U: The young woman looking up with pleading eyes, her hands clasped together in desperate appeal to the guard.
 W worry: अगर आप चुप रहे, तो मेरे बीमार पिता बेघर हो जाएँगे। सच को सामने लाने में हमारी मदद कीजिए चाचा।
 U worry: ज़मींदार हरिराम बहुत ताक़तवर है बिटिया। अगर उसे पता चला, तो वह मेरी नौकरी और जान दोनों ले लेगा।
 W worry: सच के रास्ते में डर तो आएगा, पर किसी बेगुनाह का आशियाना उजड़ते देखना उससे भी बड़ा गुनाह है।
@@ -186,7 +186,7 @@ U worry: देख, इस वीडियो में हरिराम स�
 W worry: हे भगवान! इसमें तो कैलाश बाबू की लाल मुहर और तारीख़ भी साफ़ दिखाई दे रही है। यह तो सबसे बड़ा सुराग है!
 U worry: मैंने यह वीडियो अपने डर की वजह से छुपाकर रखा था, ताकि वक़्त आने पर कोई मुझे झूठा न कह सके।
 W worry: यह सिर्फ़ सुराग नहीं चाचा, यह मेरे पिता के स्वाभिमान की वापसी की सबसे बड़ी चाबी है।
-* U: the guard carefully handing a tiny black memory chip into the young woman open palm
+* U, W: the guard carefully handing a tiny black memory chip into the young woman open palm
 U worry: यह मेमोरी कार्ड तू संभालकर अपने पास रख ले। इसे किसी ईमानदार अफ़सर तक पहुँचाना अब तेरी ज़िम्मेदारी है।
 * W: the young woman tightly clutching the memory card against her chest with determined, tear-filled eyes
 W worry: मैं इसे सीधे बड़े अधिकारियों के सामने रखूंगी। आपका यह उपकार हम जीवन भर नहीं भूलेंगे।
@@ -201,7 +201,7 @@ N क्या यह डिजिटल सबूत अदालत और अ
 * S: the arrogant landlord with a gold chain standing on the pillared courtyard, pointing an angry cane
 N अगले ही दिन हरिराम की हवेली के बाहर अफ़वाहों की आग भड़क उठी।
 S angry: उमेश! मुझे ख़बर मिली है कि तू उस कुली की छोकरी से दफ़्तर के बाहर लंबी-लंबी बातें कर रहा था!
-* U: the uniformed security guard bowing his head slightly in tension, standing rigid before the landlord
+* U, S: the uniformed security guard bowing his head slightly in tension, standing rigid before the landlord
 U worry: मालिक, वह सिर्फ़ अपनी फ़ाइल के बारे में पूछने आई थी। मैंने उसे फटकार कर दफ़्तर से बाहर भगा दिया।
 * S: the angry landlord stepping aggressively forward, his face flushed with rage and arrogance
 S angry: ज़बान मत लड़ा! अगर मेरे काम में टांग अड़ाने की ज़रा भी जुर्रत की, तो नौकरी तो जाएगी ही, जान भी नहीं बचेगी!
@@ -213,7 +213,7 @@ U worry: जी मालिक, जैसा आप कहें। मैं �
 * S: the landlord walking down the dusty village lane, his heavy silver-tipped walking stick thumping the ground
 N शाम होते ही हरिराम सीधे रतन की झोंपड़ी पर जा धमका।
 S angry: रतन! कल सुबह तक अगर यह झोंपड़ी खाली नहीं की, तो तेरा सारा कबाड़ सड़क पर फेंकवा दूँगा!
-* C: the frail old coolie trembling on his weak knees outside his humble mud doorway, pleading desperately
+* C, S: The frail old coolie trembling on his weak knees outside his humble mud doorway, pleading desperately to the landlord.
 C sad: मालिक, सरकारी दफ़्तर में अभी हमारी दरख्वास्त की जाँच चल रही है। हमें कुछ दिन की मोहलत दे दीजिए।
 * S: the wealthy landlord shouting with a cruel sneer, waving a signed paper aggressively in the air
 S angry: कैसी जाँच और किसकी मोहलत! जब सरकारी मुहर मेरी रसीद पर है, तो तू इस ज़मीन का चोर साबित हो चुका है!
@@ -229,7 +229,7 @@ U worry: बिटिया, ज़मींदार को हमारे ऊ
 W worry: चाचा, क्या उस ज़ालिम की धमकियों से डरकर आप पीछे हट जाएँगे?
 U worry: मुझे अपनी जान का डर नहीं बिटिया, पर वह आदमी बहुत ख़तरनाक है। वह किसी भी वक़्त तुम पर हमला करवा सकता है।
 W worry: अगर हम डर गए तो सच्चाई हमेशा के लिए दफ़्न हो जाएगी। हमें हिम्मत से काम लेना होगा।
-* U: the security guard clenching his fist with firm resolve, nodding solemnly to the brave girl
+* U: The security guard clenching his fist with firm resolve, nodding solemnly.
 U worry: तू सही कहती है। मैं अपनी गवाही से कभी पीछे नहीं हटूंगा, चाहे वह मेरी नौकरी ही क्यों न छीन ले।
 . 1.2
 N क्या ज़मींदार के ज़ुल्म के आगे प्रिया का हौसला पस्त हो जाएगा?
@@ -253,12 +253,12 @@ W angry: यह अन्याय हम बर्दाश्त नहीं 
 * C: the exhausted old coolie collapsing face down in the rain puddles beside the wet railway platform tracks
 N भीगती रात में, बेघर हुआ रतन स्टेशन के गीले चबूतरे पर गिर पड़ा।
 C cry: सब कुछ लुट गया बिटिया। इतनी उम्र में कभी किसी के आगे हाथ नहीं फैलाया, और आज बेघर होकर गिर पड़ा।
-* W: the desperate daughter rushing to her fallen father side in the dark stormy railway station
+* W, C: the desperate daughter rushing to her fallen father side in the dark stormy railway station
 W worry: बाबूजी, हिम्मत मत हारिए। आप ज़रा इस बेंच का सहारा लीजिए, मैं आपके लिए पानी लेकर आती हूँ।
 * C: the old coolie lying on the wet stone platform, tears streaming down his rain-drenched wrinkled face
 C cry: मेरी पगड़ी की लाज धूल में मिल गई बिटिया। इस घोर अपमान के बाद मैं गाँव वालों को अपना मुँह कैसे दिखाऊँगा?
 W worry: अपमान उनका हुआ है जिन्होंने एक बेबस बूढ़े पर ज़ुल्म ढाया है। आपकी ईमानदारी पर कोई दाग़ नहीं लगा सकता।
-* W: a small brass kerosene lamp kept lit during late-night study sessions lying tipped over in muddy water with a flickering flame
+* : a small brass kerosene lamp kept lit during late-night study sessions lying tipped over in muddy water with a flickering flame
 N कीचड़ में गिरा वो पीतल का दीया, अब बुझने की कगार पर था, जैसे उनकी बची-खुची उम्मीदें दम तोड़ रही हों।
 C cry: यह दर्द अब बर्दाश्त नहीं होता बिटिया। मेरे जोड़ों की तकलीफ़ से ज़्यादा यह बेइज़्ज़ती मेरे सीने को चीर रही है।
 * W: the brave young woman cupping her hands around the tiny trembling flame of the brass lamp
@@ -309,9 +309,9 @@ N क्या अधिकारी सुनीता एक गरीब ल�
 N सरकारी दफ़्तर में अधिकारी सुनीता ने प्रिया और उमेश को अपने कमरे में बुलाया।
 OF neutral: कहिए, आप दोनों इतनी हड़बड़ी में मेरे दफ़्तर में क्यों आए हैं?
 W worry: मैडम, ज़मींदार हरिराम ने हमारी जाली रसीदें बनवाकर हमें ज़बरदस्ती बेघर कर दिया है।
-* W: the young woman placing a small black memory card onto the wooden office table with a steady hand
+* W, OF: The young woman placing a small black memory card onto the wooden office table before the officer.
 W worry: यह उस साज़िश का वीडियो सबूत है, जो रात के अंधेरे में इसी दफ़्तर के अंदर रची गई थी।
-* OF: the woman officer adjusting her glasses, looking sternly at the security guard and the girl
+* OF, U: The woman officer adjusting her glasses, looking sternly at the security guard.
 OF neutral: इसी दफ़्तर के अंदर? क्या कोई सरकारी कर्मचारी भी इस साज़िश में शामिल था?
 U worry: जी मैडम, मैंने अपनी आँखों से ज़मींदार को क्लर्क कैलाश बाबू को नक़द नोट थमाते देखा था।
 * OF: the woman officer plugging the card into a desktop monitor, watching the shadowy video closely
@@ -321,7 +321,7 @@ OF neutral: यह तो वाक़ई देर रात की रिक�
 * K: the tired office clerk with glasses entering the office room, sweating heavily and clutching a folder
 N अधिकारी ने तुरंत चपरासी को भेजकर क्लर्क कैलाश को अपने कमरे में तलब किया।
 K worry: मैडम, आपने मुझे अचानक याद किया? क्या फ़ाइलों में कोई गड़बड़ी पाई गई है?
-* OF: the woman officer pointing a stern finger at the glowing computer screen on her desk
+* OF, K: The woman officer pointing a stern finger at the computer screen while looking at the clerk.
 OF neutral: कैलाश बाबू, ज़रा इधर आइए और देखिए कि रात के ग्यारह बजे आप इस दफ़्तर में क्या कर रहे थे!
 * K: the clerk staring at the video playback with wide horror-filled eyes, his hands shaking violently
 K worry: यह... यह तो... मैडम, मैं तो बस पुरानी फ़ाइलों की धूल साफ़ करने रुका था।
@@ -349,7 +349,7 @@ W worry: क्या अब मेरे बाबूजी को उनका
 * OF: the woman officer writing decisively on an official sheet of paper with a red pen
 N अधिकारी सुनीता ने बिना किसी देरी के अपनी मेज पर रखी लाल स्याही की कलम उठाई।
 OF angry: मैं इस फ़र्ज़ी बेदख़ली के आदेश को तुरंत रद्द करती हूँ। कैलाश, तुम्हें आज से ही निलंबित किया जाता है!
-* W: the young woman smiling warmly through tears of happiness, folding her hands toward the officer
+* W, OF: the young woman smiling warmly through tears of happiness, folding her hands toward the officer
 W happy: आपका बहुत-बहुत धन्यवाद मैडम! आपने एक लाचार बाप के स्वाभिमान को धूल में मिलने से बचा लिया।
 * OF: the woman officer picking up the desk phone receiver to make an urgent telephone call
 OF angry: हेलो, पुलिस स्टेशन? ज़मींदार हरिराम के ख़िलाफ़ साज़िश और धोखाधड़ी का गैर-ज़मानती वारंट जारी करो!
@@ -362,13 +362,13 @@ N कानून के शिकंजे में फंसने पर ज
 @ bighouse_ai day tense wind | S 480 angry ; OF 1160 neutral
 * S, OF: the fat landlord standing in front of his big village mansion, looking shocked as the woman officer presents an official paper
 N अधिकारी सुनीता पुलिस बल के साथ ज़मींदार हरिराम की हवेली पर पहुँचीं।
-* OF: the woman officer pointing sternly at the police car parked near the mansion gates
+* OF, S: The woman officer pointing sternly at the landlord near the mansion gates.
 OF neutral: हरिराम जी, जाली काग़ज़ात बनाने और सरकारी रिकॉर्ड बदलने के जुर्म में आपको गिरफ़्तार किया जाता है।
 * S: the landlord waving his hands angrily, his face red with indignation and fear
 S angry: यह सरासर झूठ है! मेरी बनाई रसीदें असली हैं, तुम मुझे गिरफ़्तार नहीं कर सकतीं!
 * OF: the woman officer standing firm with folded arms, looking cold and decisive
 OF neutral: दफ़्तर का असली रजिस्टर और आपकी देर रात की वीडियो रिकॉर्डिंग सब सच बयाँ कर चुके हैं।
-* S: the angry landlord being escorted by police officers towards the waiting vehicle
+* S: The angry landlord being escorted towards the waiting vehicle.
 S angry: यह नहीं हो सकता! एक मामूली कुली की बेटी मुझे जेल नहीं भिजवा सकती!
 . 1.2
 @ village_ai day hope wind | C 300 happy ; W 700 happy ; U 1150 happy
@@ -380,7 +380,7 @@ C happy: बिटिया! क्या सचमुच हमारा आश
 W happy: हाँ बाबूजी, ज़मींदार जेल चला गया है और मैडम ने हमारे घर की मुहर हटा दी है।
 * U, C: the security guard in uniform folding his hands respectfully before the old father
 U happy: रतन काका, मुझे माफ़ कर दीजिए। देर से ही सही, पर सत्य की जीत हो गई।
-* C: the old man smiling warmly and placing a hand on the guard's shoulder
+* C, U: the old man smiling warmly and placing a hand on the guard's shoulder
 C happy: तुम्हारा बहुत-बहुत शुक्रिया उमेश। तुमने अपनी नौकरी की परवाह किए बिना सच का साथ दिया।
 * W: the young woman standing tall and proud in the village lane, looking at the crowd
 W happy: सत्य थोड़ा देर से सामने आता है, पर किसी ईमानदार की हिम्मत कभी पराजित नहीं हो सकती।
@@ -391,7 +391,7 @@ N क्या इस जीत के बाद रतन और प्रि�
 @ home_ai day tender room | C 480 happy ; W 1160 happy
 * C, W: inside the cozy mud house, the old father resting on a cot while his daughter hands him medicine
 N कुछ ही महीनों में, प्रिया ने अपना वोकेशनल कोर्स पूरा कर लिया और गाँव में अपनी नई कार्यशाला शुरू की।
-* W: the young woman smiling tenderly as she hands her father a glass of clean water
+* W, C: the young woman smiling tenderly as she hands her father a glass of clean water
 W happy: बाबूजी, अब आपको स्टेशन पर भारी सामान ढोने की कोई ज़रूरत नहीं है। आपका इलाज अब समय पर होगा।
 * C: the gentle old father smiling proudly with tears of gratitude in his eyes
 C happy: तेरी मेहनत और हौसले ने मुझे नया जीवन दिया है बिटिया। मुझे तुझ पर बहुत गर्व है।
@@ -405,13 +405,13 @@ W happy: उमेश चाचा, मैंने गाँव की अन�
 U happy: तेरी यह पहल पूरे गाँव की बेटियों के लिए उम्मीद की नई किरण बनेगी बिटिया।
 . 1.2
 @ home_ai night hope room | W 480 happy ; C 1160 happy
-* W, C: inside the warm room at night, the small brass kerosene lamp burning brightly beside books on the desk
+* : inside the warm room at night, the small brass kerosene lamp burning brightly beside books on the desk
 N रात के सन्नाटे में पढ़ाई के दौरान जलने वाला वही पीतल का छोटा दीया, अब स्वाभिमान का प्रतीक बन गया।
 * W: the young woman looking thoughtfully at the steady yellow flame of the brass lamp
 W happy: जो दीया कभी मुसलाधार बारिश में बुझने की कगार पर था, आज वही हमारे नए घर में रोशनी फैला रहा है।
 * C: the old father touching the brass lamp gently with a warm smile on his face
 C happy: जब तक मेहनत और सच्चाई की लौ ज़िंदा है, रोशनी की कोई किरण कभी नहीं बुझ सकती।
-* W: close view of the small brass kerosene lamp glowing brightly on the polished desk
+* : close view of the small brass kerosene lamp glowing brightly on the polished desk
 N इस जलती हुई लौ ने साबित कर दिया कि घने से घना अंधेरा भी सत्य के उजाले को मिटा नहीं सकता।
 . 1.8
 N दोस्तों, अगर इस बेटी के साहस और पिता के त्याग ने आपके दिल को छू लिया हो, तो कमेंट्स में "रोशनी" ज़रूर लिखें और चैनल को सब्सक्राइब करें।
