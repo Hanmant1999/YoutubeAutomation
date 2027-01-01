@@ -208,3 +208,18 @@ scanned_at,rank,story,subject,category,headlines,outlets,hindi,newest_hours,mome
 2026-12-31T19:03+05:30,12,"IRCTC sets record date for dividend payouts, drawing investor attention to the railway PSU stock.",IRCTC,stock,3,3,1,6.0,steady,0,0,watch
 2026-12-31T19:03+05:30,13,"Vedanta Aluminium announces a massive Rs 3,400 crore share buyback opening on January 1, offering returns to investors.",Vedanta Aluminium,stock,2,1,1,4.3,rising,0,0,watch
 2026-12-31T19:03+05:30,14,"BHEL secures significant order wins from Odisha Power Generation Corporation and LRDE, boosting stock momentum.",BHEL,stock,2,1,0,5.2,steady,0,0,skip
+2027-01-01T07:13+05:30,1,"Sensex and Nifty end 2026 on a strong note with a 703-point jump, snapping a decade-long winning streak annually",Sensex and Nifty,market,45,33,17,0.3,steady,0,0,cover_now
+2027-01-01T07:13+05:30,2,"Gold and silver prices surge on year's last trading session amid global cues, though facing yearly volatility",gold and silver,gold_silver,37,23,13,0.2,steady,27,1,watch
+2027-01-01T07:13+05:30,3,"India's IPO market hits record highs in 2026 with nearly Rs 2 lakh crore raised, and a massive pipeline expected in 2027",IPO market 2026-2027,ipo,15,12,5,0.9,steady,0,0,cover_now
+2027-01-01T07:13+05:30,4,Trump's 15% tariff on refined copper triggers a massive rally in copper and metal stocks like Hindustan Copper and Hindalco,copper and metal stocks,stock,12,10,7,9.2,fading,0,0,skip
+2027-01-01T07:13+05:30,5,Cupid shares crash significantly over two sessions following F&O debut and heavy selling pressure,Cupid,stock,10,8,5,5.1,steady,12,1,watch
+2027-01-01T07:13+05:30,6,Global markets slip as oil prices and Treasury yields jump on geopolitical tensions surrounding Iran,global markets and oil surge,global,7,6,1,2.6,rising,2,0,watch
+2027-01-01T07:13+05:30,7,"NPCI defers the 30% UPI market share cap deadline to December 2027, benefiting apps like PhonePe and Google Pay",UPI market share cap,rbi_macro,7,7,0,3.1,steady,0,1,skip
+2027-01-01T07:13+05:30,8,Transline Technologies IPO allotment status checked online via registrar and exchanges,Transline Technologies IPO,ipo,6,6,3,0.8,steady,1,0,watch
+2027-01-01T07:13+05:30,9,"SEBI notifies sweeping IPO reforms, including a Rs 1 lakh minimum application size for SME investors",SEBI IPO and SME reforms,rbi_macro,6,6,2,9.3,fading,0,1,skip
+2027-01-01T07:13+05:30,10,Yes Bank shares tumble following a major deal announcement and concerns over Japanese control/share sale,Yes Bank,stock,6,6,5,17.2,fading,7,1,skip
+2027-01-01T07:13+05:30,11,Titan and Kalyan Jewellers face selling pressure and store growth projections as gold price volatility impacts jewellers,Titan and Kalyan Jewellers,stock,3,3,0,0.1,rising,0,0,cover_now
+2027-01-01T07:13+05:30,12,Conceptia Technologies IPO heavily subscribed on the final day by NIIs and other investors,Conceptia Technologies IPO,ipo,4,4,2,1.1,steady,0,1,watch
+2027-01-01T07:13+05:30,13,Oswal Cables IPO subscription and allotment status updates for investors,Oswal Cables IPO,ipo,5,5,2,13.7,fading,3,1,skip
+2027-01-01T07:13+05:30,14,Premier Industrial Corporation and Aggcon Equipments file draft red herring prospectus (DRHP) with SEBI for their IPOs,Premier Industrial and Aggcon Equipments IPO,ipo,5,5,1,11.7,fading,0,0,skip
+2027-01-01T07:13+05:30,15,RBI Financial Stability Report flags rising stress and volatility in gold loans and household borrowing,RBI Financial Stability Report,rbi_macro,5,5,0,9.9,fading,1,0,skip

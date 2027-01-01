@@ -1,39 +1,46 @@
-# 24-hour trend brief (31 Dec 2026 19:03 IST, evening run, after the market closed)
+# 24-hour trend brief (01 Jan 2027 07:13 IST, morning run, before the market opens)
 
-579 headlines scanned from the last 24 hours, grouped into stories.
+737 headlines scanned from the last 24 hours, grouped into stories.
 
-**Mood:** Market sentiment ended 2026 on a calm note as benchmark indices bounced on the final trading session despite ending their decade-long yearly winning streak. Retail investors are eagerly scanning the 2027 holiday calendar while closely tracking volatile moves in metal stocks and shifting IPO listing rules.
+**Mood:** Retail investors are entering 2027 with excitement over long-term index milestones, but confusion is widespread regarding whether the stock market is trading today on New Year's Day. At the same time, high gold rates and upcoming mega IPOs have new demat account holders actively searching where to deploy fresh capital.
 
 | # | Story | Category | Headlines | Outlets | Hindi | Newest | Momentum | YT Shorts | Ours (7d) | Verdict |
 |---:|---|---|---:|---:|---:|---:|---|---:|---:|---|
-| 1 | Indian stock markets end 2026 on a positive note with Sensex and Nifty bouncing back in the final session, though the indices snap a 10-year winning streak for the year. | market | 43 | 32 | 19 | 0.3h | rising | 0 | 0 | watch |
-| 2 | Cupid Limited shares crash significantly following its F&O debut, wiping out billions in market value and drawing heavy investor reactions. | stock | 20 | 15 | 9 | 1.1h | rising | 7 | 1 | skip |
-| 3 | India's IPO market reaches a record high in 2026 raising nearly Rs 2 lakh crore, with a robust pipeline of mega listings expected in 2027. | ipo | 18 | 15 | 1 | 0.5h | rising | 0 | 0 | watch |
-| 4 | US imposes a 15% tariff on refined copper imports, triggering a massive surge in copper prices and a strong rally in Indian metal stocks like Hindustan Copper, Polycab, and KEI Industries. | stock | 15 | 8 | 6 | 2h | steady | 0 | 0 | cover_now |
-| 5 | Allotment status and updates for multiple current IPOs including Shriram Food Industry, Oswal Cables, and Transline Technologies. | ipo | 15 | 8 | 1 | 1.7h | steady | 0 | 0 | skip |
-| 6 | Yes Bank board approves a massive investment deal up to Rs 53,180 crore by Japan's SMBC, though shares slip amid investor concerns. | stock | 10 | 9 | 8 | 2.6h | steady | 7 | 1 | watch |
-| 7 | RBI flags rising stress in gold loans and issues warnings regarding debt mutual funds breaching risk thresholds. | rbi_macro | 6 | 4 | 0 | 0.5h | rising | 0 | 0 | watch |
-| 8 | Indian Rupee touches multi-year lows against the US dollar amid oil shocks and foreign capital outflows. | rbi_macro | 4 | 3 | 1 | 2.6h | rising | 0 | 0 | watch |
-| 9 | SEBI overhauls the SME IPO framework and notifies new regulations, including a minimum application size cut to Rs 1 lakh. | rbi_macro | 3 | 3 | 0 | 1.5h | rising | 0 | 0 | cover_now |
-| 10 | Smallcap mutual funds dominate 2026 return charts, while experts analyze investor trends and strategies for 2027. | personal_finance | 3 | 3 | 0 | 0.5h | rising | 0 | 0 | watch |
-| 11 | MoveInSync files draft papers with SEBI for a Rs 320 crore initial public offering. | ipo | 3 | 3 | 0 | 5.6h | steady | 0 | 0 | skip |
-| 12 | IRCTC sets record date for dividend payouts, drawing investor attention to the railway PSU stock. | stock | 3 | 3 | 1 | 6h | steady | 0 | 0 | watch |
-| 13 | Vedanta Aluminium announces a massive Rs 3,400 crore share buyback opening on January 1, offering returns to investors. | stock | 2 | 1 | 1 | 4.3h | rising | 0 | 0 | watch |
-| 14 | BHEL secures significant order wins from Odisha Power Generation Corporation and LRDE, boosting stock momentum. | stock | 2 | 1 | 0 | 5.2h | steady | 0 | 0 | skip |
+| 1 | Sensex and Nifty end 2026 on a strong note with a 703-point jump, snapping a decade-long winning streak annually | market | 45 | 33 | 17 | 0.3h | steady | 0 | 0 | cover_now |
+| 2 | Gold and silver prices surge on year's last trading session amid global cues, though facing yearly volatility | gold_silver | 37 | 23 | 13 | 0.2h | steady | 27 | 1 | watch |
+| 3 | India's IPO market hits record highs in 2026 with nearly Rs 2 lakh crore raised, and a massive pipeline expected in 2027 | ipo | 15 | 12 | 5 | 0.9h | steady | 0 | 0 | cover_now |
+| 4 | Trump's 15% tariff on refined copper triggers a massive rally in copper and metal stocks like Hindustan Copper and Hindalco | stock | 12 | 10 | 7 | 9.2h | fading | 0 | 0 | skip |
+| 5 | Cupid shares crash significantly over two sessions following F&O debut and heavy selling pressure | stock | 10 | 8 | 5 | 5.1h | steady | 12 | 1 | watch |
+| 6 | Global markets slip as oil prices and Treasury yields jump on geopolitical tensions surrounding Iran | global | 7 | 6 | 1 | 2.6h | rising | 2 | 0 | watch |
+| 7 | NPCI defers the 30% UPI market share cap deadline to December 2027, benefiting apps like PhonePe and Google Pay | rbi_macro | 7 | 7 | 0 | 3.1h | steady | 0 | 1 | skip |
+| 8 | Transline Technologies IPO allotment status checked online via registrar and exchanges | ipo | 6 | 6 | 3 | 0.8h | steady | 1 | 0 | watch |
+| 9 | SEBI notifies sweeping IPO reforms, including a Rs 1 lakh minimum application size for SME investors | rbi_macro | 6 | 6 | 2 | 9.3h | fading | 0 | 1 | skip |
+| 10 | Yes Bank shares tumble following a major deal announcement and concerns over Japanese control/share sale | stock | 6 | 6 | 5 | 17.2h | fading | 7 | 1 | skip |
+| 11 | Titan and Kalyan Jewellers face selling pressure and store growth projections as gold price volatility impacts jewellers | stock | 3 | 3 | 0 | 0.1h | rising | 0 | 0 | cover_now |
+| 12 | Conceptia Technologies IPO heavily subscribed on the final day by NIIs and other investors | ipo | 4 | 4 | 2 | 1.1h | steady | 0 | 1 | watch |
+| 13 | Oswal Cables IPO subscription and allotment status updates for investors | ipo | 5 | 5 | 2 | 13.7h | fading | 3 | 1 | skip |
+| 14 | Premier Industrial Corporation and Aggcon Equipments file draft red herring prospectus (DRHP) with SEBI for their IPOs | ipo | 5 | 5 | 1 | 11.7h | fading | 0 | 0 | skip |
+| 15 | RBI Financial Stability Report flags rising stress and volatility in gold loans and household borrowing | rbi_macro | 5 | 5 | 0 | 9.9h | fading | 1 | 0 | skip |
 
-**4. US imposes a 15% tariff on refined copper imports, triggering a massive surge in copper prices and a strong rally in Indian metal stocks like Hindustan Copper, Polycab, and KEI Industries.** (cover_now, breaking_news)
-- Why trending: The US government announced a 15% tariff on refined copper imports, sparking an international surge in copper prices and lifting domestic metal names.
-- Investor angle: Shareholders of wire, cable, and metal companies like Polycab, RR Kabel, and Hindustan Copper evaluating margin impacts.
-- Short: Polycab और Hindustan Copper में तेज़ी क्यों आई? US tariff और कॉपर की लागत का गणित समझें।
+**1. Sensex and Nifty end 2026 on a strong note with a 703-point jump, snapping a decade-long winning streak annually** (cover_now, breaking_news)
+- Why trending: Indian markets wrapped up 2026 with a 703-point rally while brokerages rolled out aggressive 2027 index targets amid high retail searches for January 1 trading hours.
+- Investor angle: Direct equity and mutual fund SIP investors planning their asset allocation and entry points for the new calendar year.
+- Short: नए साल 2027 के पहले दिन बाजार के अहम संकेत और 25,500 के स्तर पर नए निवेशकों को क्या मॉनिटर करना चाहिए।
 
-**9. SEBI overhauls the SME IPO framework and notifies new regulations, including a minimum application size cut to Rs 1 lakh.** (cover_now, lesson)
-- Why trending: SEBI revised the regulatory framework for SME IPOs, officially lowering the minimum application ticket size to ₹1 lakh.
-- Investor angle: First-time retail applicants wishing to participate in SME issues with lower capital outlay.
-- Short: SEBI का नया नियम: SME IPO में अब ₹1 लाख से एंट्री, अप्लाई करने से पहले लिक्विडिटी रिस्क समझें।
+**3. India's IPO market hits record highs in 2026 with nearly Rs 2 lakh crore raised, and a massive pipeline expected in 2027** (cover_now, lesson)
+- Why trending: NSE annual data revealed near ₹2 lakh crore raised in 2026 with reports showing over 220 companies queuing for 2027.
+- Investor angle: Retail IPO bidders seeking to allocate capital across primary market issues in the coming year.
+- Short: 2027 में ₹4 लाख करोड़ के IPOs की कतार: अंधाधुंध Apply करने के बजाय ड्राफ्ट पेपर्स में 3 चीजें कैसे जांचें।
+
+**11. Titan and Kalyan Jewellers face selling pressure and store growth projections as gold price volatility impacts jewellers** (cover_now, breaking_news)
+- Why trending: Brokerage earnings previews highlighted store expansion plans while gold price volatility created margin pressure for jewellery retailers.
+- Investor angle: Retail holders of consumer and jewellery stocks like Titan and Kalyan Jewellers.
+- Short: Titan और Kalyan Jewellers: सोने की रिकॉर्ड कीमतों का इन कंपनियों के मुनाफे और स्टोर बिक्री पर क्या असर होता है।
 
 **Plan for this run (best first):**
-1. Story 4 (Copper & Metal Stocks), breaking_news: Explains the sudden rally in widely held cable and metal stocks like Polycab due to US copper tariffs without stock recommendations.
-2. Story 9 (SEBI), lesson: Directly impacts our core retail IPO audience by explaining SEBI's new ₹1 lakh ticket size rule and the liquidity precautions required.
+1. Story 1 (Sensex and Nifty), breaking_news: Capitalises on soaring searches about market trading status on Jan 1 while giving a calm, objective roadmap for 2027 market cues.
+2. Story 3 (IPO market 2026-2027), lesson: Targets our channel's strongest category (IPOs) by showing first-time investors how to filter 2027's record primary market queue.
+3. Story 11 (Titan and Kalyan Jewellers), breaking_news: Fresh analysis on popular retail stocks Titan and Kalyan Jewellers, explaining the real link between high gold prices and jewellery company margins.
 
-**Unanswered question (lesson idea):** Millions are searching whether stock markets are open on January 1, 2027, but no outlet explains how clearing holidays affect T+1 settlement and demat credits.
+**Unanswered question (lesson idea):** Is the Indian stock market open or closed on 1st January 2027, and does regular trading occur on New Year's Day?
 
