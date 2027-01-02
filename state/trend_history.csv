@@ -253,3 +253,18 @@ scanned_at,rank,story,subject,category,headlines,outlets,hindi,newest_hours,mome
 2027-01-02T07:02+05:30,13,FPI QSF pays Rs 27.63 lakh to settle a disclosure delay case with market regulator SEBI.,SEBI Settlement,rbi_macro,3,3,0,7.4,fading,1,0,skip
 2027-01-02T07:02+05:30,14,SEBI officially withdraws the additional disclosure framework for FPIs and ODI subscribers with immediate effect.,SEBI FPI Norms,rbi_macro,4,2,1,9.2,fading,1,0,skip
 2027-01-02T07:02+05:30,15,Coal India reports a strong operational update with December production and offtake showing robust year-on-year growth.,Coal India,stock,2,2,0,16.1,fading,0,1,skip
+2027-01-02T19:04+05:30,1,"US-Israel strikes on Iran escalate West Asian tensions, impacting global crude oil prices, gold-silver safe haven demand, and Indian stock markets",Iran war and crude oil,global,37,17,10,0.7,rising,4,0,cover_now
+2027-01-02T19:04+05:30,2,Gold and silver prices witness massive volatility and record highs amid geopolitical tensions and weak rupee,Gold and silver prices,gold_silver,33,21,16,0.2,steady,30,0,watch
+2027-01-02T19:04+05:30,3,"Indian stock markets witness a volatile start to 2027, wrapping up a weak 2026 with subdued trading and institutional selling",Indian Stock Market 2026-2027 Outlook,market,23,16,11,1.2,steady,2,0,watch
+2027-01-02T19:04+05:30,4,Quick commerce unicorn Zepto raises ₹444.36 crore in the first tranche of its pre-IPO placement from 10 investors,Zepto,ipo,10,9,4,3.0,rising,0,1,skip
+2027-01-02T19:04+05:30,5,"BSE retains the world's largest IPO exchange crown in 2026, hosting 276 issues and raising ₹2.17 lakh crore",BSE IPO record 2026,ipo,8,7,3,3.2,steady,0,0,watch
+2027-01-02T19:04+05:30,6,"National Stock Exchange (NSE) announces Q3FY27 board meeting schedule for February 9, sparking dividend speculations post-IPO plans",NSE Q3 results and dividend,stock,6,6,2,1.5,rising,1,0,watch
+2027-01-02T19:04+05:30,7,"Top brokerage firms release stock picks, sector outlooks, and multi-bagger recommendations for investors entering 2027",2027 Stock Market Picks and Outlook,stock,8,4,3,1.4,rising,2,0,lesson_angle
+2027-01-02T19:04+05:30,8,FII and DII investment trends in Indian equities show mixed institutional flows at the start of 2027,FII and DII market flows,market,5,5,3,2.4,rising,0,0,skip
+2027-01-02T19:04+05:30,9,SEBI scraps additional disclosure norms and FPI ownership requirements for Foreign Portfolio Investors with immediate effect,SEBI FPI disclosure rules,rbi_macro,6,4,3,3.0,steady,1,0,watch
+2027-01-02T19:04+05:30,10,Cupid Limited shares face heavy selling pressure and volatility following Q3 forecasts and F&O debut,Cupid Limited,stock,5,2,0,2.5,steady,10,2,skip
+2027-01-02T19:04+05:30,11,"NPCI extends the UPI market share cap deadline to December 2027, providing relief to PhonePe and Google Pay",UPI market share cap deadline,rbi_macro,4,4,0,6.2,fading,0,0,skip
+2027-01-02T19:04+05:30,12,"Tata Sons considers major corporate restructuring, IPO plans, and share buybacks amid internal stakeholder discussions",Tata Sons IPO and restructuring,ipo,4,2,3,5.1,steady,0,0,watch
+2027-01-02T19:04+05:30,13,"BYD expands aggressively in international markets, becoming Brazil's fourth-largest automaker by nearly doubling market share",BYD global expansion,global,4,4,0,6.2,fading,0,0,skip
+2027-01-02T19:04+05:30,14,"New tax rules, compliance trackers, and income tax department transaction monitoring take effect in January 2027",Income Tax rules and compliance 2027,personal_finance,3,2,0,5.2,steady,0,0,skip
+2027-01-02T19:04+05:30,15,"Public sector banks including Bank of India revise MCLR lending rates upward, impacting home and loan EMIs",MCLR rate hikes by banks,personal_finance,2,2,1,5.6,steady,0,0,skip
